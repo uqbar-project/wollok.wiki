@@ -6,7 +6,3 @@ It's currently in a "work-in-progress" state, so please be patient :P Eventually
 * [[Language Reference|LanguageReference]]: documentation about the wollok language (if you want to be a wollok programmer :))
 * [[IDE]]: documentation about the development environment.
 * [[Development]]: information for developing the wollok language itself (if you want to contribute to wollok)
-
-
-# Running Tests
-Test suites are no longer necessary. To run all the tests, just right-click on `org.uqbarproject.wollok.test` project and run as JUnit tests
