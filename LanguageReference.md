@@ -1,24 +1,22 @@
 # Wollok - Language Reference #
 ![wollok64.png](https://bitbucket.org/repo/annz6R/images/1431350970-wollok64.png)
 
-This page contains documentation about the wollok programming language.
-
-# Index
-
-[TOC]
+This is the Wollok programming language reference guide.
 
 # Wollok Files #
 
-A wollok file (.wlk) can represent one of the following concepts:
+Wollok has currently three kinds of files which represents different concepts:
 
-* a **Wollok Program**
-* a **Wollok Library / Module**
-* a **Wollok Test**
+* a **Wollok Program** (.wpgm)
+* a **Wollok Library / Module** (.wlk)
+* a **Wollok Test** (.wtest)
+
+We will discuss each of them in the following sections
 
 # Wollok Programs #
 
 It's an executable piece of code as a set of statements (actually expressions) that will be executed one after the other.
-This can be thought as a "main" entry point to a program.
+This can be thought as a "main" entry point to a program in other languages.
 Example:
 
 ```
@@ -204,13 +202,32 @@ They don't need further explanation.
 
 Besides the predefined objects that we have seen, being an OOP language means that the programmer should be able to create their own objects.
 
-This can be done through a special object literal syntax.
-Let's see, the simplest example:
+This can be done in two slightly different ways:
+* Object Literals
+* Named objects
 
+## Named Objects ##
+
+There's a special language construction to define an object and assign a global name to it.
 
 ```
 #!xtend
-val myObject = object {}
+object myObject {
+    // code here
+}
+this.println(myObject)
+```
+
+## Object Literals ##
+The other options is to use object literals which allow you to create a new object without any global reference to it.
+Instead you can assign the resulting object to a new variable (or an existing one).
+Therefore having more control on the object's scope.
+
+```
+#!xtend
+val myObject = object {
+    // code here
+}
 this.println(myObject)
 ```
 
@@ -232,7 +249,7 @@ Within the object's braces we can define methods. For example we will represent 
 
 val aBird = object {
     method fly(meters) {
-        'flyed ' + meters +  ' meters'
+        return 'flyed ' + meters +  ' meters'
     }
 }
 
@@ -293,7 +310,7 @@ val aBird = object {
         energy += grams
     }
     method getEnergy() {
-        energy
+        return energy
     }
 }
 
@@ -348,7 +365,7 @@ val aBird = object {
         energy += grams
     }
     method getEnergy() {
-        energy
+        return energy
     }
     // NEW ONE 
     method flyAndThenEat(metersToFly, gramsToEat) {
@@ -381,7 +398,7 @@ val aBird = object {
         energy += food.energy()     // a "food" is something that provides "energy"
     }
     method getEnergy() {
-        energy
+        return energy
     }
 }
 ```
@@ -392,11 +409,11 @@ Then we can have two other objects representing specific food:
 ```
 #!xtend
 val birdseed = object {
-    method energy() { 5 } 
+    method energy() { return 5 } 
 }
 
 val rice = object {
-    method energy() { 2 }
+    method energy() { return 2 }
 }
 
 aBird.eat(birdseed)
@@ -612,7 +629,7 @@ class Bird {
         energy += food.energy
     }
     method getEnergy() {
-        energy
+        return energy
     }
 }
 ```
@@ -708,7 +725,7 @@ class Bird {
     }
 
     method energyGain(food) {
-        food.getEnergy()
+        return food.getEnergy()
     }
 
 }
@@ -824,9 +841,9 @@ For example (in wollok this would be actually implemented in different files, si
 
 This are the inferred types:
 
-* bird :  types to Bird
-* duck : types to SwimmingBird
-* flier : types to { fly() }, meaning "any object that understands the message fly with no parameters". This is basically the common messages present both in Bird and Superman classes. The type system infers this because our reference "flier" is being assigned to "bird" an "new Superman()" in our program. Then, sending any message besides "fly()" will end up in a compilation failure.
+* bird : types to **Bird**
+* duck : types to **SwimmingBird**
+* flier : types to **{ fly() }**, meaning "any object that understands the message fly with no parameters". This is basically the common messages present both in Bird and Superman classes. The type system infers this because our reference "flier" is being assigned to "bird" an "new Superman()" in our program. Then, sending any message besides "fly()" will end up in a compilation failure.
 
 This will compile
 
@@ -940,7 +957,81 @@ To avoid writing FQN names all over the code, you can use imports as described i
 
 ## Exception Handling Mechanism ##
 
-// TODO
+Woolly provides a quite standard exception mechanism similar to those in Java or Python.
+An exception is an object that represents condition for which a piece of code cannot continue executing, therefore it **raises an exception (by throwing one of this objects)**.
+Eventually other part of the code could be interested in handling this kind of condition in order to recover, retry, workaround it, etc.
+
+So this are the two basic operations one can do with exceptions:
+* **throw**: throws an exception object up the stack trace until someone will catch it (next)
+* **catch**: gather an exception that was being thrown up the stack, so you can have code to handle it.
+
+### Throw ###
+
+Here's a sample code for throw statement
+
+```!xtend
+class MyException extends wollok.lang.Exception {}
+class A {
+	method m1() { 
+		throw new MyException()
+	}
+}
+```
+
+Here method m1() always throw a new exception instance of MyException.
+Notices that you cannot throw any object. They must be instances of a **wollok.lang.Exception* subclass.
+
+
+### Try-Catch ###
+
+Here is a sample code to catch an exception:
+
+```!xtend
+program p {
+	val a = new A()
+	var counter = 0
+
+	try {
+		a.m1()
+		counter = counter + 1
+	}
+	catch e : MyException {
+		this.println("Exception raised!") // OK!
+		e.printStackTrace()
+	}
+}
+```
+
+This program catches any MyException raised but the code inside the **try** block.
+(NOTE: the code within the catch here could actually be considered a 'bad practice', depending on the context of the program. One should be very careful writing catch code that just logs the error.)
+
+### Then Always ###
+
+Besides the "catch" block a try could have an "always" block whose code will always be executed no matter if there was or wasn't any exception thrown.
+
+```!xtend
+try {
+	a.m1()
+}
+catch e : MyException
+	this.println("Exception raised!") // OK!
+then always
+	counter = counter + 1
+}
+```
+
+### Multiple Catch's ###
+
+A try block can have more than one catch, in case you need to handle different types of exception in different ways:
+
+```!xtend
+try 
+	a.m1()
+catch e : MySubclassException
+	result = 3
+catch e : MyException
+	result = 2
+```
 
 ## Operators Overloading ##
 
