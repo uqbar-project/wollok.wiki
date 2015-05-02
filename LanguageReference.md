@@ -20,8 +20,6 @@ This can be thought as a "main" entry point to a program in other languages.
 Example:
 
 ```
-#!xtend
-
 program helloWorld {
    this.println("Hello World!")
 }
@@ -39,8 +37,6 @@ Note that here we use the term "change" but applied to the "reference" and not t
 What actually changes is the pointer, meaning that now the reference points to another object.
 
 ```
-#!xtend
-
 var age = 10
 age = 11
 age = age + 1
@@ -49,8 +45,6 @@ age = age + 1
 A **Value** is a reference which is initialized to point to an object, and which cannot be redirected (changed) to point to other object. It's kind of a "constant".
 
 ```
-#!xtend
-
 val adultAge = 21
 
 adultAge = 18  // THIS WON'T COMPILE !
@@ -65,8 +59,6 @@ There are two kinds of comments:
 Samples:
 
 ```
-#!xtend
-
 val adultAge = 21   // a single line comment
 
 /*
@@ -86,8 +78,6 @@ Numbers are immutable, but they understand several messages that returns new num
 
 
 ```
-#!xtend
-
 val a = 1
 var b = a + 10  // add
 b = b - 1       // substract
@@ -101,7 +91,6 @@ In addition wollok also supports **postfix operators** as well as the **plus equ
 This are all just shortcuts for other expressions (shown here as comments to the right of the lines)
 
 ```
-#!xtend
 b++             // b = b + 1
 b--             // b = b - 1
 
@@ -119,8 +108,6 @@ Again these are immutable objects, but understand some operations that are evalu
 
 
 ```
-#!xtend
-
 val fact = true and true
 val isTrue = true
 val isFalse = false
@@ -147,7 +134,6 @@ Strings can be delimited either with single or double quotes.
 
 
 ```
-#!xtend
 val aString = "hello"
 val another = 'world'
 ```
@@ -156,7 +142,6 @@ They are also immutable objects, but support operations which returns new string
 
 
 ```
-#!xtend
 val helloWorld = aString + another + " !"
 ```
 
@@ -165,8 +150,6 @@ val helloWorld = aString + another + " !"
 The following expressions are meant to compare objects and are evaluated to boolean values:
 
 ```
-#!xtend
-
 val one = 1
 val two = 2
 
@@ -188,8 +171,6 @@ There are also expressions to compare objects (commonly numbers)
 
 
 ```
-#!xtend
-
 val willBeTrue = 23 < 24      // lesser than
 val willBeTrue = 23 <= 24     // lesser or equals than
 val willBeTrue = 24 > 10      // greater than
@@ -211,7 +192,6 @@ This can be done in two slightly different ways:
 There's a special language construction to define an object and assign a global name to it.
 
 ```
-#!xtend
 object myObject {
     // code here
 }
@@ -224,7 +204,6 @@ Instead you can assign the resulting object to a new variable (or an existing on
 Therefore having more control on the object's scope.
 
 ```
-#!xtend
 val myObject = object {
     // code here
 }
@@ -235,7 +214,6 @@ Of course this is a very silly example, since this object won't understand any m
 You will see this in the console
 
 ```
-#!xtend
 anObject{}
 ```
 
@@ -245,8 +223,6 @@ Within the object's braces we can define methods. For example we will represent 
 
 
 ```
-#!xtend
-
 val aBird = object {
     method fly(meters) {
         return 'flyed ' + meters +  ' meters'
@@ -267,8 +243,6 @@ There's also no need for a **return** statemente. The return value is inferred f
 Our bird doesn't do much so, we will add "state" to it, in the form of instance variables. And some methods that will mutate that state.
 
 ```
-#!xtend
-
 val aBird = object {
     var energy = 0
     method fly(meters) {
@@ -292,15 +266,11 @@ This is not valid
 
 
 ```
-#!xtend
-
 aBird.energy
 ```
 Instead if you want to access the bird's energy, it must publish that information in the form of a new method.
 
 ```
-#!xtend
-
 val aBird = object {
     var energy = 0
     method fly(meters) {
@@ -331,8 +301,6 @@ The syntax to send messages is always:
 
 
 ```
-#!xtend
-
 object.messageName(param1, param2, ...)
 ```
 
@@ -341,8 +309,6 @@ ALWAYS !
 you **CANNOT** write any of this variants:
 
 ```
-#!xtend
-
 messageName(param1, param2)        // missing the object (receiver of the message)
 object.messageName                 // missing parenthesis
 ```
@@ -354,8 +320,6 @@ So, what if I'm in an object and I want to send a message to myself to reuse an 
 Then there's a special keyword to refer to yourself (object) called **this**
 
 ```
-#!xtend
-
 val aBird = object {
     var energy = 0
     method fly(meters) {
@@ -387,8 +351,6 @@ This means that if two objects understand the same message, then nothing else is
 For example, we'll change our Bird in order to add the concept of Food, instead of just eating some grams (number).
 
 ```
-#!xtend
-
 val aBird = object {
     var energy = 0
     method fly(meters) {
@@ -407,7 +369,6 @@ Here a "food" then is any object that understands the "energy" message, and retu
 Then we can have two other objects representing specific food:
 
 ```
-#!xtend
 val birdseed = object {
     method energy() { return 5 } 
 }
@@ -429,8 +390,6 @@ In wollok the "if" is not a statement (controlling the flow), but an expression.
 Example using it as flow control
 
 ```
-#!xtend
-
 if (this.isRaining()) {
     this.goHome(this.getCar())
 }
@@ -441,7 +400,6 @@ else
 Example using it as an expression:
 
 ```
-#!xtend
 val transport = if (this.isRaining()) this.getCar() else this.getByke()
 this.goHome(transport)
 ```
@@ -452,14 +410,12 @@ Wollok provides literals for List objects.
 The syntax is:
 
 ```
-#!xtend
 #[ element1, element2, ..., elementN ]
 ```
 
 For example
 
 ```
-#!xtend
 val numbers = #[2, 23, 25]
 
 numbers.size() == 3   // true !
@@ -490,8 +446,6 @@ Here's an example:
 
 
 ```
-#!xtend
-
 val helloWorld = [ "helloWorld" ]
 val response = helloWorld.apply()		
 
@@ -503,8 +457,6 @@ The first line defines a closure that doesn't take any parameter. The second one
 Here one that receives a parameter
 
 ```
-#!xtend
-
 val helloWorld = [to | "hello " + to ]
 val response = helloWorld.apply("world")
 
@@ -513,8 +465,6 @@ this.assertEquals("hello world", response)
 So, the syntax for closures is:
 
 ```
-#!xtend
-
 [param1, param2, ..., paramN | /* code */ ]
 
 ```
@@ -524,8 +474,6 @@ This makes it really powerful.
 Here is a silly example:
 
 ```
-#!xtend
-
 var to = "world"
 val helloWorld = ["hello " + to ]
 			
@@ -548,8 +496,6 @@ For example, in order to perform a given logic on each element, there's the **fo
 
 
 ```
-#!xtend
-
 val numbers = #[23, 2, 1]
 
 var sum = 0
@@ -562,7 +508,6 @@ There's also a short way to write it in case you are sending a message with a si
 So the previous example would be:
 
 ```
-#!xtend
 numbers.forEach [n | sum += n]
 ```
 
@@ -570,7 +515,6 @@ To evaluate if all elements comply a given condition, there's a "forAll"
 
 
 ```
-#!xtend
 val numbers = #[23, 2, 1]
 			
 var allPositives = numbers.forAll([n | n > 0])
@@ -581,7 +525,6 @@ this.assert(allPositives)
 **filter** returns a new collection which only has the elements that are evaluated to true.
 
 ```
-#!xtend
 val numbers = #[23, 2, 1]
 			
 var greaterThanOneElements = numbers.filter([n | n > 1])
@@ -592,7 +535,6 @@ this.assert(greaterThanOneElements.size() == 2)
 **map** returns a new collection whose elements are the result of performing a trasnformation on each element of the original collection through the given closure.
 
 ```
-#!xtend
 val numbers = #[10, 20, 30]
 			
 var halfs = numbers.map([n | n / 2])
@@ -617,8 +559,6 @@ Here's a sample:
 
 
 ```
-#!xtend
-
 class Bird {
     var energy = 0
 
@@ -637,8 +577,6 @@ Then you create new objects by instantiating the class
 
 
 ```
-#!xtend
-
 val aBird = new Bird()
 aBird.fly(23)
 ```
@@ -655,8 +593,6 @@ Example
 
 
 ```
-#!xtend
-
 class SwimmingBird extends Bird {
 
    method swim(meters) {
@@ -680,8 +616,6 @@ In wollok there's no **abstract** keyword, just a method without a body.
 
 
 ```
-#!xtend
-
 class MyClass {
 
    method anAbstractMethod(param)
@@ -699,8 +633,6 @@ Subclasses might override already defined methods in any superclass. To do that 
 
 
 ```
-#!xtend
-
 class EfficientBird extends Bird {
 
     override method fly(meters) {
@@ -712,8 +644,6 @@ class EfficientBird extends Bird {
 If while overriding you also need to invoke the original method, then you can use the **super** keyword:
 
 ```
-#!xtend
-
 class Bird {
     var energy = 0
 
@@ -757,7 +687,6 @@ Polymorphism with classes work in the same way as with objects. Two classes are 
 the same message sent from a third object.
 
 ```
-#!xtend
 package birds {
 
    class Bird {
@@ -777,7 +706,6 @@ package birds {
 Then:
 
 ```
-#!xtend
     val plane = new Plane()
     val bird = new Bird()
 
@@ -794,8 +722,6 @@ Still our compiler is able to check whether the message sending is valid.
 Now, besides classes, there could be polymorphism between classes and objects.
 Examples
 ```
-#!xtend
-
     val boomerang = object {
           method fly(to) {
                // ... goes, and then goes back here
@@ -816,8 +742,6 @@ All of this without type annotations (you don't need to specify types for parame
 For example (in wollok this would be actually implemented in different files, since you cannot define classes within a program, you are forced to split them from the program. But here it allows us to see it all together)
 
 ```
-#!xtend
-  
    class Bird {
        method fly() { ... }
        method eat() { ... }
@@ -848,14 +772,12 @@ This are the inferred types:
 This will compile
 
 ```
-#!xtend
 flier.fly()
 ```
 
 While this won't compile
 
 ```
-#!xtend
 flier.eat()
 // or
 flier. throwLaserFromEyes()
@@ -864,7 +786,6 @@ flier. throwLaserFromEyes()
 And this compiles fine:
 
 ```
-#!xtend
 flier = object {
     method fly() { ... }
     method anotherMethod() { ... }
@@ -883,8 +804,6 @@ Wollok provides a set of rules and language construction in order to promote mod
 A package is logical unit that groups together several classes.
 
 ```
-#!xtend
-
 package birds {
 
    class Bird {
@@ -904,8 +823,6 @@ A single java file can actually define more than one package
 
 
 ```
-#!xtend
-
 package birds {
     // ...
 }
@@ -925,8 +842,6 @@ That introduces what is called a class **fully qualified name** (or FQN).
 Example:
 
 ```
-#!xtend
-
 package birds {
 
    class SwimmingBird {
@@ -969,7 +884,7 @@ So this are the two basic operations one can do with exceptions:
 
 Here's a sample code for throw statement
 
-```!xtend
+```
 class MyException extends wollok.lang.Exception {}
 class A {
 	method m1() { 
@@ -986,7 +901,7 @@ Notices that you cannot throw any object. They must be instances of a **wollok.l
 
 Here is a sample code to catch an exception:
 
-```!xtend
+```
 program p {
 	val a = new A()
 	var counter = 0
@@ -1009,7 +924,7 @@ This program catches any MyException raised but the code inside the **try** bloc
 
 Besides the "catch" block a try could have an "always" block whose code will always be executed no matter if there was or wasn't any exception thrown.
 
-```!xtend
+```
 try {
 	a.m1()
 }
@@ -1024,7 +939,7 @@ then always
 
 A try block can have more than one catch, in case you need to handle different types of exception in different ways:
 
-```!xtend
+```
 try 
 	a.m1()
 catch e : MySubclassException
