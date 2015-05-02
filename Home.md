@@ -1,4 +1,4 @@
-# Wellcome !
+# Welcome !
 
 This wiki contains documentation for the Wollok programming language.
 It's currently in a "work-in-progress" state, so please be patient :P Eventually here you will find tutorials, code, and concepts of the language, as well as a reference guide.
