@@ -1,0 +1,959 @@
+# Wollok - Language Reference #
+![wollok64.png](https://bitbucket.org/repo/annz6R/images/1431350970-wollok64.png)
+
+This page contains documentation about the wollok programming language.
+
+# Index
+
+[TOC]
+
+# Wollok Files #
+
+A wollok file (.wlk) can represent one of the following concepts:
+
+* a **Wollok Program**
+* a **Wollok Library / Module**
+* a **Wollok Test**
+
+# Wollok Programs #
+
+It's an executable piece of code as a set of statements (actually expressions) that will be executed one after the other.
+This can be thought as a "main" entry point to a program.
+Example:
+
+```
+#!xtend
+
+program helloWorld {
+   this.println("Hello World!")
+}
+```
+
+This program just prints "Hello World!" to the console.
+Further sections will explain all parts of the "this.println(...)" expression. For now, you can think of it as if it was an out-of-the-box function available to programs. Or as another instruction.
+
+# References: Variables and Values #
+
+In wollok (as in many other languages) there are two types of references: variables and values.
+
+A **Variable** is a reference whose value can be changed at any time in the code. That's why it's called "variable" :)
+Note that here we use the term "change" but applied to the "reference" and not to the pointed object.
+What actually changes is the pointer, meaning that now the reference points to another object.
+
+```
+#!xtend
+
+var age = 10
+age = 11
+age = age + 1
+```
+
+A **Value** is a reference which is initialized to point to an object, and which cannot be redirected (changed) to point to other object. It's kind of a "constant".
+
+```
+#!xtend
+
+val adultAge = 21
+
+adultAge = 18  // THIS WON'T COMPILE !
+```
+
+# Comments #
+
+There are two kinds of comments: 
+* single line comments using a double slash symbol (//)
+* multi-line comments starting with /* and ending with */
+
+Samples:
+
+```
+#!xtend
+
+val adultAge = 21   // a single line comment
+
+/*
+ multiple lines
+ comments
+ */
+adultAge = 18
+```
+
+# Basic objects #
+
+Here we will introduce the basic objects that comes out-of-the-box with wollok
+
+## Numbers ##
+
+Numbers are immutable, but they understand several messages that returns new numbers, like mathematic operations to add, substract, etc.
+
+
+```
+#!xtend
+
+val a = 1
+var b = a + 10  // add
+b = b - 1       // substract
+b = b * 2       // multiply
+b = b / 2       // divide
+b = b % 2       // module
+b = b ** 3      // raised to (3 in this case)
+```
+
+In addition wollok also supports **postfix operators** as well as the **plus equals** operation (among other variantes).
+This are all just shortcuts for other expressions (shown here as comments to the right of the lines)
+
+```
+#!xtend
+b++             // b = b + 1
+b--             // b = b - 1
+
+b += 2          // b = b + 2
+b -= 1          // b = b - 1
+b *= 3          // b = b * 3
+b %= 2          // b = b % 2
+b /= 2          // b = b / 2
+```
+
+## Booleans ##
+
+There are two boolean objects which are available as literals: "true", and "false".
+Again these are immutable objects, but understand some operations that are evaluated to new boolean values, for example the "and" and "or" operations:
+
+
+```
+#!xtend
+
+val fact = true and true
+val isTrue = true
+val isFalse = false
+
+val willBeFalse = isTrue and isFalse
+
+val willBeTrue = isTrue or isFalse
+
+val willBeTrue = not false
+```
+
+There are also special symbols for the three operations which can be used instead, if you find yourself more comfortable with them (coming from languages like C, or java):
+
+* **and**: a && b
+* **or**: a || b
+* **not**: !a
+
+Also all equality and comparative operators are evaluated to boolean objects (see further sections)
+
+
+## Strings ##
+
+Strings can be delimited either with single or double quotes.
+
+
+```
+#!xtend
+val aString = "hello"
+val another = 'world'
+```
+
+They are also immutable objects, but support operations which returns new strings, like concatenating them.
+
+
+```
+#!xtend
+val helloWorld = aString + another + " !"
+```
+
+## Equality Expressions ##
+
+The following expressions are meant to compare objects and are evaluated to boolean values:
+
+```
+#!xtend
+
+val one = 1
+val two = 2
+
+val willBeFalse = (1 == 2)
+
+val willBeTrue = one == 1
+
+val willBeTrue = (1 != 2)
+```
+
+* == tells whether the two objects **are equals**
+* != tells whether the two objects **are NOT equals**
+
+After introducing objects and classes we will revisit the equality concept in further sections.
+
+## Comparing Expressions ##
+
+There are also expressions to compare objects (commonly numbers)
+
+
+```
+#!xtend
+
+val willBeTrue = 23 < 24      // lesser than
+val willBeTrue = 23 <= 24     // lesser or equals than
+val willBeTrue = 24 > 10      // greater than
+val willBeTrue = 24 >= 10     // greater or equals than
+```
+They don't need further explanation.
+
+
+# User Objects #
+
+Besides the predefined objects that we have seen, being an OOP language means that the programmer should be able to create their own objects.
+
+This can be done through a special object literal syntax.
+Let's see, the simplest example:
+
+
+```
+#!xtend
+val myObject = object {}
+this.println(myObject)
+```
+
+Of course this is a very silly example, since this object won't understand any message. It's an "empty object".
+You will see this in the console
+
+```
+#!xtend
+anObject{}
+```
+
+## Methods ##
+
+Within the object's braces we can define methods. For example we will represent a Bird
+
+
+```
+#!xtend
+
+val aBird = object {
+    method fly(meters) {
+        'flyed ' + meters +  ' meters'
+    }
+}
+
+val result = aBird.fly(23)
+this.println(result)
+```
+
+As you can see here methods are defined with the **method** keyword. They can receive parameters, and return a value.
+Parameters type are not explicits. So here "meters" is the name of the parameter.
+
+There's also no need for a **return** statemente. The return value is inferred from the last expression.
+
+## Instance Variables ##
+
+Our bird doesn't do much so, we will add "state" to it, in the form of instance variables. And some methods that will mutate that state.
+
+```
+#!xtend
+
+val aBird = object {
+    var energy = 0
+    method fly(meters) {
+        energy -= 2 + meters
+    }
+    method eat(grams) {
+        energy += grams
+    }
+}
+
+aBird.fly(23)
+aBird.eat(10)
+```
+
+Instance references are declared in an object, just right before the first method.
+As any other references we already saw, it can be either a **var** or a **val** (variable or constant).
+
+**All instance references are only visible to code that's inside this object**. That means its methods.
+
+This is not valid
+
+
+```
+#!xtend
+
+aBird.energy
+```
+Instead if you want to access the bird's energy, it must publish that information in the form of a new method.
+
+```
+#!xtend
+
+val aBird = object {
+    var energy = 0
+    method fly(meters) {
+        energy -= 2 + meters
+    }
+    method eat(grams) {
+        energy += grams
+    }
+    method getEnergy() {
+        energy
+    }
+}
+
+aBird.fly(23)
+aBird.eat(10)
+
+val e = aBird.getEnergy()
+```
+
+# Messages #
+
+OOP means objects, but most important, it means **messages** !
+So, in wollok (almost) everything you do is sending messages to objects.
+
+We saw that those object could have methods within them that will get executed if someone sends a message to it.
+
+The syntax to send messages is always:
+
+
+```
+#!xtend
+
+object.messageName(param1, param2, ...)
+```
+
+ALWAYS !
+
+you **CANNOT** write any of this variants:
+
+```
+#!xtend
+
+messageName(param1, param2)        // missing the object (receiver of the message)
+object.messageName                 // missing parenthesis
+```
+
+## This ##
+
+So, what if I'm in an object and I want to send a message to myself to reuse an already existent method ?
+
+Then there's a special keyword to refer to yourself (object) called **this**
+
+```
+#!xtend
+
+val aBird = object {
+    var energy = 0
+    method fly(meters) {
+        energy -= 2 + meters
+    }
+    method eat(grams) {
+        energy += grams
+    }
+    method getEnergy() {
+        energy
+    }
+    // NEW ONE 
+    method flyAndThenEat(metersToFly, gramsToEat) {
+        this.fly(metersToFly)
+        this.eat(gramsToEat)
+    }
+}
+
+aBird.flyAndThenEat(23, 10)
+```
+
+# Polymorphism - Part I (just objects) #
+
+Polymorphism, the most important concept in OOP, is the ability that allows an object to be interchangeable with other, without affecting a third one, the one that uses them.
+
+Wollok shares some characteristics with dynamically typed languages (since it has a [Pluggable Type System](http://bracha.org/pluggableTypesPosition.pdf)).
+This means that if two objects understand the same message, then nothing else is needed, they are polymorphic.
+
+For example, we'll change our Bird in order to add the concept of Food, instead of just eating some grams (number).
+
+```
+#!xtend
+
+val aBird = object {
+    var energy = 0
+    method fly(meters) {
+        energy -= 2 + meters
+    }
+    method eat(food) {
+        energy += food.energy()     // a "food" is something that provides "energy"
+    }
+    method getEnergy() {
+        energy
+    }
+}
+```
+Here a "food" then is any object that understands the "energy" message, and returns a number (the amount of energy it provides)
+
+Then we can have two other objects representing specific food:
+
+```
+#!xtend
+val birdseed = object {
+    method energy() { 5 } 
+}
+
+val rice = object {
+    method energy() { 2 }
+}
+
+aBird.eat(birdseed)
+aBird.eat(rice)
+```
+
+Here both "birdseed" and "rice" are polymorphic in respect to "aBird"
+
+# If Expression
+
+In wollok the "if" is not a statement (controlling the flow), but an expression. That means that it "returns" a value (it is evaluated to a value).
+
+Example using it as flow control
+
+```
+#!xtend
+
+if (this.isRaining()) {
+    this.goHome(this.getCar())
+}
+else 
+    this.goHome(this.getByke())
+```
+
+Example using it as an expression:
+
+```
+#!xtend
+val transport = if (this.isRaining()) this.getCar() else this.getByke()
+this.goHome(transport)
+```
+
+# Collections #
+
+Wollok provides literals for List objects.
+The syntax is:
+
+```
+#!xtend
+#[ element1, element2, ..., elementN ]
+```
+
+For example
+
+```
+#!xtend
+val numbers = #[2, 23, 25]
+
+numbers.size() == 3   // true !
+numbers.contains(23)  // true !
+
+numbers.remove(23)
+numbers.size() == 2   // true
+
+numbers.clear()
+numbers.size() == 0   // true
+numbers.isEmpty()     // true
+```
+
+Lists are just objects again, and therefore you interact with them through messages.
+Here we have seen just simple ones.
+
+Then most powerful messages require special objects as parameters: Closures !
+
+## Closures ##
+
+For a detailed explanation see [wikipedia](http://en.wikipedia.org/wiki/Closure_(computer_programming))
+Here we'll just say that a closure is an object that represents a "piece of code" that can be manipulated. Specifically it can be executed at any time. As many times as you want.
+But they also can be assigned to references, pass them as parameters, as well as being returned.
+
+Wollok support closures through literals.
+
+Here's an example:
+
+
+```
+#!xtend
+
+val helloWorld = [ "helloWorld" ]
+val response = helloWorld.apply()		
+
+this.assertEquals("helloWorld", response)
+```
+
+The first line defines a closure that doesn't take any parameter. The second one executes the closure sending the message **apply()** to it.
+
+Here one that receives a parameter
+
+```
+#!xtend
+
+val helloWorld = [to | "hello " + to ]
+val response = helloWorld.apply("world")
+
+this.assertEquals("hello world", response)
+```
+So, the syntax for closures is:
+
+```
+#!xtend
+
+[param1, param2, ..., paramN | /* code */ ]
+
+```
+
+There's a special fact about closures: they have access to their own parameters, but also to any other reference that was available to the place it was defined.
+This makes it really powerful.
+Here is a silly example:
+
+```
+#!xtend
+
+var to = "world"
+val helloWorld = ["hello " + to ]
+			
+this.assertEquals("hello world", helloWorld.apply())
+		
+to = "someone else"
+this.assertEquals("hello someone else", helloWorld.apply())
+```
+Check that the code within the closure access the "to" variable that is defined outside of it, in the program.
+
+If we change this reference, then executing the closure will have other effect (as shown in second call)
+
+
+## Closures and Collections ##
+
+As many other languages wollok provides rich collection messages to operate with them. Instead of writting code that indexes or iterates elements everytime, it already has methods for common tasks.
+All of which usually receive closures as parameters.
+
+For example, in order to perform a given logic on each element, there's the **forEach** method:
+
+
+```
+#!xtend
+
+val numbers = #[23, 2, 1]
+
+var sum = 0
+numbers.forEach([n | sum += n])
+			
+this.assertEquals(26, sum)
+```
+
+There's also a short way to write it in case you are sending a message with a single parameter being a closure, you can avoid the parenthesis.
+So the previous example would be:
+
+```
+#!xtend
+numbers.forEach [n | sum += n]
+```
+
+To evaluate if all elements comply a given condition, there's a "forAll"
+
+
+```
+#!xtend
+val numbers = #[23, 2, 1]
+			
+var allPositives = numbers.forAll([n | n > 0])
+	
+this.assert(allPositives)
+```
+
+**filter** returns a new collection which only has the elements that are evaluated to true.
+
+```
+#!xtend
+val numbers = #[23, 2, 1]
+			
+var greaterThanOneElements = numbers.filter([n | n > 1])
+	
+this.assert(greaterThanOneElements.size() == 2)
+```
+
+**map** returns a new collection whose elements are the result of performing a trasnformation on each element of the original collection through the given closure.
+
+```
+#!xtend
+val numbers = #[10, 20, 30]
+			
+var halfs = numbers.map([n | n / 2])
+	
+this.assert(halfs.contains(5))
+this.assert(halfs.contains(10))
+this.assert(halfs.contains(15))
+```
+
+
+# Type System - Part I #
+
+// TODO: introduce type system without classes until now (only predefined and user objects)
+
+# Classes #
+
+Classes share some characteristics with object literals: they define instance variables, as well as methods.
+But they are not expressions (cannot be assigned to variables).
+Instead they are just like **definitions**.
+
+Here's a sample:
+
+
+```
+#!xtend
+
+class Bird {
+    var energy = 0
+
+    method fly(meters) {
+        energy -= 2 + meters
+    }
+    method eat(food) {
+        energy += food.energy
+    }
+    method getEnergy() {
+        energy
+    }
+}
+```
+Then you create new objects by instantiating the class
+
+
+```
+#!xtend
+
+val aBird = new Bird()
+aBird.fly(23)
+```
+
+## Inheritance ##
+
+Classes might extend from another class. That will inherit instance variables as well as methods.
+
+Instance variables then are also visibles from the subclass. Think of it like if they were "protected" in java.
+
+Methods in wollok are alwasy "public".
+
+Example
+
+
+```
+#!xtend
+
+class SwimmingBird extends Bird {
+
+   method swim(meters) {
+       energy -= meters * 1.2
+   }
+}
+
+val aBird = new SwimmingBird()
+aBird.swim(10)
+aBird.fly(50)
+```
+
+Subclasses can add new methods.
+
+## Abstract methods and classes ##
+
+An **abstract method** is one that declares its name and parameters, but that it won't provide any implementation.
+It will be up to the subclasses of this class to implement this method by **overridding** (see next section).
+
+In wollok there's no **abstract** keyword, just a method without a body.
+
+
+```
+#!xtend
+
+class MyClass {
+
+   method anAbstractMethod(param)
+
+}
+```
+
+A class with at least one abstract method is considered to be an **abstract class**.
+Again, there's no **abstract** keyword to mark the class as being abstract.
+It's all inferred.
+
+## Overriding and super ##
+
+Subclasses might override already defined methods in any superclass. To do that the syntax is different, instead of defining them with the **def** keyword, you need to use the **override**.
+
+
+```
+#!xtend
+
+class EfficientBird extends Bird {
+
+    override method fly(meters) {
+        energy -= meters / 2
+    }
+}
+```
+
+If while overriding you also need to invoke the original method, then you can use the **super** keyword:
+
+```
+#!xtend
+
+class Bird {
+    var energy = 0
+
+    method fly(meters) {
+        energy -= 2 + meters
+    }
+    method eat(food) {
+        energy += this.energyGain(food)
+    }
+
+    method energyGain(food) {
+        food.getEnergy()
+    }
+
+}
+
+class EfficientBird extends Bird {
+
+    override method energyGain(food) {
+        super(food) / 2
+    }
+}
+```
+
+Notice that you don't need to specify the method name. In wollok with **super** you can only invoke the overriding method.
+
+You cannot use super to call any method in the superclass.
+
+This keeps the language and programs easier.
+
+Then also notice that super can only be used within an overriding method.
+
+## Constructors ##
+
+// TODO
+
+# Polymorphism - Part II #
+
+Wollok combines objects and classes in a single language, and therefore in programs.
+Polymorphism with classes work in the same way as with objects. Two classes are polymorphic if they understand
+the same message sent from a third object.
+
+```
+#!xtend
+package birds {
+
+   class Bird {
+        method fly(to) {
+             // ...
+        }
+   }
+
+   class Plane {
+        method fly(to) {
+            // ...
+        }
+   }
+
+}
+```
+Then:
+
+```
+#!xtend
+    val plane = new Plane()
+    val bird = new Bird()
+
+    val flyingObjects = #[ plane, bird ]
+
+    flyingObjects.forEach[o | o.fly() ]
+```
+There's no need to have a common base classes for objects to be polymorphic.
+Meaning that both Plane and Bird could be part of different hierarchies, but still be polymorphic for flying.
+
+Some languages like Java force you to define a type, an interface, for make them polymorphic. We don't.
+Still our compiler is able to check whether the message sending is valid.
+
+Now, besides classes, there could be polymorphism between classes and objects.
+Examples
+```
+#!xtend
+
+    val boomerang = object {
+          method fly(to) {
+               // ... goes, and then goes back here
+          }
+    }
+
+    val flyingObjects = #[ plane, bird, boomerang ]
+
+    flyingObjects.forEach[ o |  o.fly() ]
+
+```
+
+# Type System - Part II #
+
+Our type system also allows you to combine classes with objects, and still check for message sending and types compatibility in assignments.
+All of this without type annotations (you don't need to specify types for parameters or variables/values).
+
+For example (in wollok this would be actually implemented in different files, since you cannot define classes within a program, you are forced to split them from the program. But here it allows us to see it all together)
+
+```
+#!xtend
+  
+   class Bird {
+       method fly() { ... }
+       method eat() { ... }
+   }
+
+   class SwimmingBird extends Bird {
+       method swimg() { ... }
+   }
+
+   val bird = new Bird()
+   val duck = new SwimmingBird()
+
+   class Superman() {
+       method fly() { ... }
+       method throwLaserFromEyes() { ... }
+   }
+
+  var flier = bird
+  flier = new Superman()
+```
+
+This are the inferred types:
+
+* bird :  types to Bird
+* duck : types to SwimmingBird
+* flier : types to { fly() }, meaning "any object that understands the message fly with no parameters". This is basically the common messages present both in Bird and Superman classes. The type system infers this because our reference "flier" is being assigned to "bird" an "new Superman()" in our program. Then, sending any message besides "fly()" will end up in a compilation failure.
+
+This will compile
+
+```
+#!xtend
+flier.fly()
+```
+
+While this won't compile
+
+```
+#!xtend
+flier.eat()
+// or
+flier. throwLaserFromEyes()
+```
+
+And this compiles fine:
+
+```
+#!xtend
+flier = object {
+    method fly() { ... }
+    method anotherMethod() { ... }
+}
+```
+Since the object complies with the structural type { fly() }
+
+
+
+# Modularization #
+
+Wollok provides a set of rules and language construction in order to promote modularization. That is, separating classes and programs in order to be reused in different other programs / libraries.
+
+## Packages ##
+
+A package is logical unit that groups together several classes.
+
+```
+#!xtend
+
+package birds {
+
+   class Bird {
+        // ...
+   }
+
+   class SwimmingBird extends Bird {
+        // ...
+   }
+
+   // ...
+
+}
+```
+
+A single java file can actually define more than one package
+
+
+```
+#!xtend
+
+package birds {
+    // ...
+}
+
+package trainers {
+    // ...
+}
+
+package environment {
+    // ...
+}
+```
+
+The package has a name (here "birds", "trainers", etc), and then every class defined within it will inherit the package name as a prefix.
+
+That introduces what is called a class **fully qualified name** (or FQN).
+Example:
+
+```
+#!xtend
+
+package birds {
+
+   class SwimmingBird {
+       // ...
+   }
+
+}
+```
+
+This class FQN is: **birds.SwimmingBird**
+
+While coding within this package, you can refer classes with their **shortname**. Here SwimmingBird. As long as they are also defined within your same package.
+
+To refer a class from outside of the package you MUST use the FQN.
+
+To avoid writing FQN names all over the code, you can use imports as described in the next section.
+
+
+## Libraries vs Programs ##
+
+// TODO
+
+## Imports and Namespaces ##
+
+// TODO
+
+# Advanced Features #
+
+## Exception Handling Mechanism ##
+
+// TODO
+
+## Operators Overloading ##
+
+// TODO
+
+## Identity vs Equality ##
+
+// TODO
+
+# Appendix
+
+## Syntax Graph
+
+The following image shows the full graph for wollok language syntax based on the grammar definition in xtext format (similar to EBNF)
+
+![wollok-syntax-graph.png](https://bitbucket.org/repo/annz6R/images/3643229493-wollok-syntax-graph.png)
