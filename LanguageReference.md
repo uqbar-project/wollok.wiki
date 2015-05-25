@@ -678,7 +678,156 @@ Then also notice that super can only be used within an overriding method.
 
 ## Constructors ##
 
-// TODO
+A constructor is kind of a special method that is called in order to create and initialise a new instance of a class.
+Wollok allows:
+* **Multiple constructors:** meaning that you can provide more than one constructor with different numbers of arguments.
+* **Constructors delegation**: meaning that one constructor may invoke another one to reuse code.
+* **Implicit constructors and delegation**: for non-arguments constructors.
+
+We will see this in details in following sections
+
+### Simple Constructor ###
+
+Here's a sample Point class with a constructor
+
+```
+class Point {
+    var x
+    var y
+
+    new(_x, _y) {
+        x = _x
+        y = _y
+    }
+}
+```
+
+Now you can do this:
+```
+   val p = new Point(2, 1)
+```
+
+### Default Constructor ###
+
+As you might already notice a class that doesn't define any constructor gets a no-arguments constructor for free
+
+This
+```
+class Point {
+}
+```
+
+Is the same as
+
+```
+class Point {
+    new() {}
+}
+```
+
+That's why in both cases this works fine
+```
+   val p = new Point()
+```
+
+Once you specify one constructor then you are on your own, and there are no implicit constructors anymore.
+
+### Multiple Constructor ###
+
+Now you can have as many constructors as you want. Just that you won't be able to define two constructors with the same number of arguments !
+
+Let's add a new constructor to our point
+
+```
+class Point {
+    var x
+    var y
+
+    new(_x, _y) {
+        x = _x
+        y = _y
+    }
+    new(p) {
+        x = p.getX()
+        y = p.getY()
+    }
+    method getX() { return x }
+    method getY() { return y }
+}
+```
+Now we can do:
+```
+   var p1 = new Point(1,2)
+   var p2 = new Point(p1)
+```
+
+### Constructor Delegation ###
+
+Now as you might have noticed the previous example with two constructor has a small amount of repeated code. In both constructors we are changing references of our instance variables.
+It's always a good practice to avoid repeated code, because it means we abstract away a piece of functionality that we will reuse following the D.R.Y. principle.
+
+So for that, Wollok provides a mechanism to reuse this code because a given constructor might "call" or delegate **first** to another constructor.
+
+There are two types of constructor delegation or situations:
+* **Delegating to another constructor in the same class**
+* **Delegating to constructor in the superclass**
+
+For our Point class we will see the first one:
+
+```
+class Point {
+    var x
+    var y
+
+    new(_x, _y) {
+        x = _x
+        y = _y
+    }
+    new(p) = this(p.getX(), p.getY()) {
+       // some behaviour here
+    }
+    method getX() { return x }
+    method getY() { return y }
+}
+```
+
+Notice the syntax here:
+
+```
+   new(...params...) =  this(...paramsToOther...) {
+      body
+   }
+```
+
+This means that the body of your constructor will be executed AFTER the execution of the delegated constructor.
+So delegation is the first thing that takes place.
+
+
+The second case is delegating to a superclass constructor.
+
+```
+class Point {
+    var x
+    var y
+
+    new(_x, _y) {
+        x = _x
+        y = _y
+    }
+}
+
+class Circle extends Point {
+    var r
+    new(_x, _y_, _r) = super(_x, _y) {
+        r = _r
+    }
+}
+```
+
+Notice that the delegation is defined through the usage of the **super** keyword.
+This is not exactly the same as a super method invocation, but similar.
+
+Sometimes you are forced to explicitly declare a superclass constructor delegation if the superclass doesn't have a no-arguments constructor.
 
 # Polymorphism - Part II #
 
