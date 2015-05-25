@@ -829,6 +829,30 @@ This is not exactly the same as a super method invocation, but similar.
 
 Sometimes you are forced to explicitly declare a superclass constructor delegation if the superclass doesn't have a no-arguments constructor.
 
+### Values initialisation in Constructors ###
+
+We have already seen that there is a special type of reference which is immutable: the **values**.
+There's a special case with classes where you might declare a value reference that won't be assigned in that same line, but after that.
+But that doesn't mean anywhere.
+These are "instances values".
+This values are **assigned at construction time and cannot be modified after that**.
+Here is an example:
+
+```
+class ImmutablePoint {
+    val x
+    val y
+    
+    new(_x, _y) {
+        x = _x
+        y = _y
+    }
+}
+```
+
+It could sound weird because we are assigning a value, this is completely valid.
+Once assigned the reference cannot change anymore. This gives flexibility avoiding boilerplate code (and state)
+
 # Polymorphism - Part II #
 
 Wollok combines objects and classes in a single language, and therefore in programs.
