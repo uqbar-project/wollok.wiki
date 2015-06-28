@@ -7,6 +7,6 @@ It's currently in a "work-in-progress" state, so please be patient :P Eventually
 * [[IDE]]: documentation about the development environment.
 * [[Development]]: information for developing the wollok language itself (if you want to contribute to wollok)
 
-# Version codenames
+# Versions
 
-// TODO
+* [[1.1 Aristoteles|1.1]]
