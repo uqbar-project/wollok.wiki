@@ -8,7 +8,11 @@ Support for UI internationalisation. By default wollok supports english and span
 
 ## Settings for Validations and Severity
 
-// TODO: image
+Almost all language validations can be configured now, either defining them from the workspace-wide preferences or overriding that for specific projects.
+
+For each validation you can define the severity.
+
+//TODO : image
 
 ## Filtering elements in the Package Explorer View
 
