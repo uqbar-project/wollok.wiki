@@ -12,7 +12,7 @@ Almost all language validations can be configured now, either defining them from
 
 For each validation you can define the severity.
 
-//TODO : image
+![Validations Screenshot](https://cloud.githubusercontent.com/assets/4428120/8398171/17dba46c-1dbb-11e5-94a3-eab5d97a07bd.png)
 
 ## Filtering elements in the Package Explorer View
 
