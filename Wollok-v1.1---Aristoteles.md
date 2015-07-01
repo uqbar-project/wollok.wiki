@@ -18,6 +18,10 @@ For each validation you can define the severity.
 
 // TODO: image
 
+# New Wollok SDK (WDK) for lightweight and headless usage
+
+// TODO
+
 # Bugfixes
 
 * [#149: Remove Filtering from console](https://github.com/uqbar-project/wollok/issues/149)
