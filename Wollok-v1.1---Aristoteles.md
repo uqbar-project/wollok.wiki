@@ -1,6 +1,6 @@
 # Language #
 
-## Named Objects now can inherit from classes
+## Named Objects can now inherit from classes
 
 Now, when you define an object you can specify which class it inherits from.
 
