@@ -1,20 +1,25 @@
-# New Features
+# Language #
 
-## Internationalisation
+## Named Objects now can inherit from classes
 
-Support for UI internationalisation. By default wollok supports english and spanish languages. More languages could be added in the future.
+Now, when you define an object you can specify which class it inherits from.
 
-// TODO: image
+```
+class MyClass {
+	method myMethod() = "1234"
+}
+object myObject extends MyClass {
+	method something() = "abc"
+}
+```
 
-## Settings for Validations and Severity
+## Wollokdoc
 
-Almost all language validations can be configured now, either defining them from the workspace-wide preferences or overriding that for specific projects.
+Wollok now supports a special kind of multiline comments called *wollokdoc*. In the same fashion as javadoc's and many other languages documentation.
 
-For each validation you can define the severity.
+![Screenshot](https://cloud.githubusercontent.com/assets/4428120/8638944/6361ce6c-28a0-11e5-8b2e-dfb10b0ba153.png)
 
-![Validations Screenshot](https://cloud.githubusercontent.com/assets/4428120/8398171/17dba46c-1dbb-11e5-94a3-eab5d97a07bd.png)
-
-# New Static Checks #
+## New Static Checks #
 
 ### Wrong usage of 'if' statement for computing a boolean value ###
 
@@ -27,14 +32,32 @@ When you use the 'if' just for evaluating into a boolean value, then the check w
 
 ![screenshot](https://cloud.githubusercontent.com/assets/4428120/8524669/fce33576-23d2-11e5-848c-30e65eca0ae4.png)
 
-## Filtering elements in the Package Explorer View
+
+## IDE
+
+### Internationalization
+
+Support for UI internationalisation. By default wollok supports english and spanish languages. More languages could be added in the future.
 
 // TODO: image
+
+###  Settings for Validations and Severity
+
+Almost all language validations can be configured now, either defining them from the workspace-wide preferences or overriding that for specific projects.
+
+For each validation you can define the severity.
+
+![Validations Screenshot](https://cloud.githubusercontent.com/assets/4428120/8398171/17dba46c-1dbb-11e5-94a3-eab5d97a07bd.png)
+
+### Filtering elements in the Package Explorer View
+
+// TODO: image
+
 
 ## New Wollok SDK (WDK) for lightweight and headless usage
 
 // TODO
 
-## Bugfixes
+# Bugfixes
 
 * [#149: Remove Filtering from console](https://github.com/uqbar-project/wollok/issues/149)
