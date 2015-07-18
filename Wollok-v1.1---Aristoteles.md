@@ -65,6 +65,7 @@ For each validation you can define the severity.
 
 # Bugfixes
 
+* [#147: Autocomplete for methods is completely broken](https://github.com/uqbar-project/wollok/issues/147)
 * [#149: Remove Filtering from console](https://github.com/uqbar-project/wollok/issues/149)
 
 # Milestone
