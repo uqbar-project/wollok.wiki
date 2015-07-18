@@ -10,3 +10,4 @@ It's currently in a "work-in-progress" state, so please be patient :P Eventually
 # Versions
 
 * [[1.1 Aristoteles|Wollok-v1.1---Aristoteles]]
+* [[1.2 TBN|Wollok-v1.2]]
