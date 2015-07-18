@@ -66,3 +66,6 @@ For each validation you can define the severity.
 # Bugfixes
 
 * [#149: Remove Filtering from console](https://github.com/uqbar-project/wollok/issues/149)
+
+# Milestone
+* [Issues](https://github.com/uqbar-project/wollok/milestones/Wollok%20v1.1%20Aristoteles)
