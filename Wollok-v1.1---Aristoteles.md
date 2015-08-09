@@ -48,16 +48,24 @@ When you use the 'if' just for evaluating into a boolean value, then the check w
 
 ![screenshot](https://cloud.githubusercontent.com/assets/4428120/8524669/fce33576-23d2-11e5-848c-30e65eca0ae4.png)
 
+### No return in constructor ###
 
-## IDE
+### Assignment to the same variable ###
 
-### Internationalization
+
+# IDE
+## New generation console
+* Allow to define a variable or constant and remember it for future usage.
+* Add history support
+* Add previously launched programs to the Eclipse launch history
+
+## Internationalization
 
 Support for UI internationalisation. By default wollok supports english and spanish languages. More languages could be added in the future.
 
 // TODO: image
 
-###  Settings for Validations and Severity
+##  Settings for Validations and Severity
 
 Almost all language validations can be configured now, either defining them from the workspace-wide preferences or overriding that for specific projects.
 
@@ -66,17 +74,18 @@ For each validation you can define the severity.
 ![Validations Screenshot](https://cloud.githubusercontent.com/assets/4428120/8398171/17dba46c-1dbb-11e5-94a3-eab5d97a07bd.png)
 
 ### Filtering elements in the Package Explorer View
-
 // TODO: image
 
-
 ## New Wollok SDK (WDK) for lightweight and headless usage
-
 // TODO
 
-## New Test syntax and integration with the IDE.
+## Better feedback for the user
+* New hover documentation provider shows more understandable names
+* 
 
-// TODO
+## Performance improvements
+* Simplify manifest resolution
+
 
 
 # Bugfixes
