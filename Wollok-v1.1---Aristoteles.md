@@ -1,5 +1,21 @@
 # Language #
 
+## Program and test files allow for named objects and class declarations
+Now you can combine your objects and classes declarations in the same file as your programs or tests.
+
+## New test syntax
+Simplified test syntax, added "assert" object, for example:
+    object foo {
+      method bar = 10
+    }
+
+    test "foo.bar() should return 10" {
+      assert.equals(10, foo.bar())
+    }
+
+## Improved imports
+
+
 ## Named Objects can now inherit from classes
 
 Now, when you define an object you can specify which class it inherits from.
