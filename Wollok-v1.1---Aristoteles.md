@@ -54,6 +54,9 @@ When you use the 'if' just for evaluating into a boolean value, then the check w
 ![screenshot](https://cloud.githubusercontent.com/assets/4428120/8524669/fce33576-23d2-11e5-848c-30e65eca0ae4.png)
 
 ### No return in constructor ###
+![screenshot](https://cloud.githubusercontent.com/assets/4633913/9186991/d9d61798-3fa1-11e5-8742-e39e5cb052c6.png)
+
+
 
 ### Assignment to the same variable ###
 
