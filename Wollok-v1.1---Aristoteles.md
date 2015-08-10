@@ -18,6 +18,8 @@ Simplified test syntax, added "assert" object, for example:
 * Also you can define a package inside a file
 * Allow to import packages, individual classes or named objects
 
+More examples can be found [here](https://github.com/uqbar-project/wollok/blob/dev-%23135-imports/org.uqbar.project.wollok.tests/src/org/uqbar/project/wollok/tests/interpreter/imports/ImportsTest.xtend)
+
 
 ## Named Objects can now inherit from classes
 
