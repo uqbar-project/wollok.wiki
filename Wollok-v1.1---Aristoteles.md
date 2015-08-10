@@ -14,6 +14,9 @@ Simplified test syntax, added "assert" object, for example:
     }
 
 ## Improved imports
+* Each .wlk file defines an importable package
+* Also you can define a package inside a file
+* Allow to import packages, individual classes or named objects
 
 
 ## Named Objects can now inherit from classes
@@ -76,16 +79,12 @@ For each validation you can define the severity.
 ### Filtering elements in the Package Explorer View
 // TODO: image
 
-## New Wollok SDK (WDK) for lightweight and headless usage
-// TODO
-
 ## Better feedback for the user
 * New hover documentation provider shows more understandable names
 * 
 
 ## Performance improvements
 * Simplify manifest resolution
-
 
 
 # Bugfixes
