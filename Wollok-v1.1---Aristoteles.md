@@ -57,10 +57,6 @@ When you use the 'if' just for evaluating into a boolean value, then the check w
 ![screenshot](https://cloud.githubusercontent.com/assets/4633913/9186991/d9d61798-3fa1-11e5-8742-e39e5cb052c6.png)
 
 
-
-### Assignment to the same variable ###
-
-
 # IDE
 ## New generation console
 * Allow to define a variable or constant and remember it for future usage.
@@ -82,15 +78,13 @@ For each validation you can define the severity.
 ![Validations Screenshot](https://cloud.githubusercontent.com/assets/4428120/8398171/17dba46c-1dbb-11e5-94a3-eab5d97a07bd.png)
 
 ### Filtering elements in the Package Explorer View
-// TODO: image
+![screenshot](https://cloud.githubusercontent.com/assets/4633913/9187087/f54ed43c-3fa2-11e5-93e6-23280cbada8d.png)
 
 ## Better feedback for the user
 * New hover documentation provider shows more understandable names
-* 
 
 ## Performance improvements
 * Simplify manifest resolution
-
 
 # Bugfixes
 
