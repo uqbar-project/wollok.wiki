@@ -21,7 +21,7 @@ Example:
 
 ```
 program helloWorld {
-   this.println("Hello World!")
+   console.println("Hello World!")
 }
 ```
 
