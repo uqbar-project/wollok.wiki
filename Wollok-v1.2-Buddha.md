@@ -22,5 +22,13 @@ It also uses a different color for numbers values to make it easier to different
 
 <img width="650" alt="screen shot 2015-09-16 at 18 11 34" src="https://cloud.githubusercontent.com/assets/4428120/9920185/4d296574-5ca8-11e5-8a70-1284384a37e1.png">
 
+### Debugger Connection timeout as a preference
+
+When you launch a debug instance it actually executes the program in a separated process to be in control of it. The eclipse debugger UI then connects to that remote process. So the whole debugging session requires a remote communication between the IDE and the running wollok instance.
+So there's a handshake there. Sometimes the wollok program takes too much time to start listening for connections and you'll see a timeout in the UI.
+Previously we had a fixed wait time then in the UI. This is now configurable in Wollok preferences. So that slow machines can increase this value to be able to debug.
+
+<img width="620" alt="screen shot 2015-09-16 at 20 11 40" src="https://cloud.githubusercontent.com/assets/4428120/9921192/52dd0f44-5cb1-11e5-881a-b342060295cf.png">
+
 # Milestone
 * [Issues](https://github.com/uqbar-project/wollok/milestones/Wollok%20v1.2)
