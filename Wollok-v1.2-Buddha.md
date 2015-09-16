@@ -2,6 +2,7 @@
 
 ## Named Objects can now inherit from classes
 
+// TODO
 
 ## New Checks
 
@@ -10,6 +11,16 @@ There's a new static check for validating that an method which overrides another
 This means that, if the original method was returning a value, the overriding one MUST also return a value. And the opposite.
 
 ![wollok-checkoverridereturn](https://cloud.githubusercontent.com/assets/4428120/9914609/07ab054e-5c89-11e5-9b6a-cca0e07f525e.png)
+
+## UI
+
+### Improvements to Debugger Object's Diagram
+
+The "object diagram" view for debugging has been improved a little bit.
+It now shows the names of the references as labels on top of the connections.
+It also uses a different color for numbers values to make it easier to differentiate simple values from more complex user objects.
+
+<img width="650" alt="screen shot 2015-09-16 at 18 11 34" src="https://cloud.githubusercontent.com/assets/4428120/9920185/4d296574-5ca8-11e5-8a70-1284384a37e1.png">
 
 # Milestone
 * [Issues](https://github.com/uqbar-project/wollok/milestones/Wollok%20v1.2)
