@@ -7,6 +7,15 @@ This allows to create well-known objects that share behaviour with other objects
 
 <img width="272" alt="screen shot 2015-09-16 at 15 47 53" src="https://cloud.githubusercontent.com/assets/4428120/9934782/c8437926-5d29-11e5-87c9-d1e3b0a3757d.png">
 
+## Tests
+
+Wollok now has the concept of *test cases* as one of the major elements in the language. A test is just like an executable function which contains asserts statements.
+A test file can have as many tests cases as it wants. And it can also define local objects accesible for the tests cases.
+
+There is also a UI support for tests to show the execution report and the famous green/red bar
+
+<img width="867" alt="screen shot 2015-09-17 at 20 17 11" src="https://cloud.githubusercontent.com/assets/4428120/9948461/addd4210-5d79-11e5-81cb-0d203a547366.png">
+
 ## New Checks
 
 ### Check Overriding method return compliance
