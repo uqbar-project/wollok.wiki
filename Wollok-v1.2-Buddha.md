@@ -2,7 +2,10 @@
 
 ## Named Objects can now inherit from classes
 
-// TODO
+Now first class objects (named objects) can inherit from a class.
+This allows to create well-known objects that share behaviour with other objects but overrides just part of its behaviour. Like a mix between the two words (objects and classes) for modelling special cases.
+
+<img width="272" alt="screen shot 2015-09-16 at 15 47 53" src="https://cloud.githubusercontent.com/assets/4428120/9934782/c8437926-5d29-11e5-87c9-d1e3b0a3757d.png">
 
 ## New Checks
 
