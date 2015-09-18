@@ -29,10 +29,19 @@ This means that, if the original method was returning a value, the overriding on
 ### Improvements to Debugger Object's Diagram
 
 The "object diagram" view for debugging has been improved a little bit.
-It now shows the names of the references as labels on top of the connections.
-It also uses a different color for numbers values to make it easier to differentiate simple values from more complex user objects.
 
-<img width="650" alt="screen shot 2015-09-16 at 18 11 34" src="https://cloud.githubusercontent.com/assets/4428120/9920185/4d296574-5ca8-11e5-8a70-1284384a37e1.png">
+* It now remembers the nodes positions between steps, so they are not being moved everywhere around the screen :)
+* It now shows the names of the references as labels on top of the connections.
+* It also uses a different color and size (smaller) for numbers values to make it easier to differentiate simple values from more complex user objects.
+
+<img width="251" alt="screen shot 2015-09-17 at 23 22 58" src="https://cloud.githubusercontent.com/assets/4428120/9950692/7d436d36-5d93-11e5-967c-d47477b3729a.png">
+
+* Also the List objects are differentiated by using a small rectangle with a different color, instead of a circle
+* References from the list to its elements are also differentiated with a dashed line (instead of solid)
+
+<img width="492" alt="screen shot 2015-09-17 at 23 44 00" src="https://cloud.githubusercontent.com/assets/4428120/9950903/54219ad8-5d96-11e5-95ec-a0d0260facdb.png">
+
+
 
 ### Debugger Connection timeout as a preference
 
