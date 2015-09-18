@@ -24,9 +24,9 @@ This means that, if the original method was returning a value, the overriding on
 
 ![wollok-checkoverridereturn](https://cloud.githubusercontent.com/assets/4428120/9914609/07ab054e-5c89-11e5-9b6a-cca0e07f525e.png)
 
-## UI
+# UI
 
-### Improvements to Debugger Object's Diagram
+## Improvements to Debugger Object's Diagram
 
 The "object diagram" view for debugging has been improved a little bit.
 
@@ -43,7 +43,7 @@ The "object diagram" view for debugging has been improved a little bit.
 
 
 
-### Debugger Connection timeout as a preference
+## Debugger Connection timeout as a preference
 
 When you launch a debug instance it actually executes the program in a separated process to be in control of it. The eclipse debugger UI then connects to that remote process. So the whole debugging session requires a remote communication between the IDE and the running wollok instance.
 So there's a handshake there. Sometimes the wollok program takes too much time to start listening for connections and you'll see a timeout in the UI.
