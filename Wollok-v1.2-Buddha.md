@@ -24,6 +24,12 @@ This means that, if the original method was returning a value, the overriding on
 
 ![wollok-checkoverridereturn](https://cloud.githubusercontent.com/assets/4428120/9914609/07ab054e-5c89-11e5-9b6a-cca0e07f525e.png)
 
+### Getter method should return a value
+
+Getters should return a value. Sometimes we just forget the "return" statement. This will check it
+
+<img width="392" alt="screen shot 2015-09-18 at 21 38 35" src="https://cloud.githubusercontent.com/assets/4428120/9973687/45665462-5e4e-11e5-8e2b-46b7ef39a4b6.png">
+
 # UI
 
 ## Improvements to Debugger Object's Diagram
