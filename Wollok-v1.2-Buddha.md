@@ -47,7 +47,12 @@ The "object diagram" view for debugging has been improved a little bit.
 
 <img width="492" alt="screen shot 2015-09-17 at 23 44 00" src="https://cloud.githubusercontent.com/assets/4428120/9950903/54219ad8-5d96-11e5-95ec-a0d0260facdb.png">
 
+## Improvements to Class Diagram
 
+A number of improvements have been made to the class diagram:
+
+* Inheritance arrows now being shown as empty triangles
+* Selection synchronisation between outline view and the diagram (plus the editor)
 
 ## Debugger Connection timeout as a preference
 
