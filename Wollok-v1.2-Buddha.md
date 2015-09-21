@@ -53,6 +53,8 @@ A number of improvements have been made to the class diagram:
 
 * Inheritance arrows now being shown as empty triangles
 * Selection synchronisation between outline view and the diagram (plus the editor)
+* Methods in class boxes show full parameters signature and icons. Something similar for instance variables.
+* Also methods and instance variables are differentiated visually by two separated boxes within the class node.
 
 ## Debugger Connection timeout as a preference
 
