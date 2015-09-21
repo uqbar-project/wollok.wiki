@@ -58,6 +58,9 @@ A number of improvements have been made to the class diagram
 * Methods in class boxes show full parameters signature and icons. Something similar for instance variables.
 * Also methods and instance variables are differentiated visually by two separated boxes within the class node.
 * Classbox size is now automatically adjusted to fit for all of its content (methods and variables). So that all the content is visible.
+* Methods which returns a value are being marked with a right arrow both in the outline view as well as the class diagram.
+
+<img width="181" alt="screen shot 2015-09-21 at 20 45 38" src="https://cloud.githubusercontent.com/assets/4428120/10008150/e518b036-60a1-11e5-8a8f-992fb4b887c4.png">
 
 
 
