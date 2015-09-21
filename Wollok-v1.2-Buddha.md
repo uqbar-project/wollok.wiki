@@ -49,12 +49,17 @@ The "object diagram" view for debugging has been improved a little bit.
 
 ## Improvements to Class Diagram
 
-A number of improvements have been made to the class diagram:
+A number of improvements have been made to the class diagram
+
+<img width="664" alt="screen shot 2015-09-21 at 20 27 16" src="https://cloud.githubusercontent.com/assets/4428120/10007862/5424b6bc-609f-11e5-995e-8aa3478e5375.png">
 
 * Inheritance arrows now being shown as empty triangles
 * Selection synchronisation between outline view and the diagram (plus the editor)
 * Methods in class boxes show full parameters signature and icons. Something similar for instance variables.
 * Also methods and instance variables are differentiated visually by two separated boxes within the class node.
+* Classbox size is now automatically adjusted to fit for all of its content (methods and variables). So that all the content is visible.
+
+
 
 ## Debugger Connection timeout as a preference
 
