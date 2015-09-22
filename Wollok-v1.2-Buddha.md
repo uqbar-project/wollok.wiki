@@ -57,6 +57,7 @@ A number of improvements have been made to the class diagram
 * Selection synchronisation between outline view and the diagram (plus the editor)
 * Methods in class boxes show full parameters signature and icons. Something similar for instance variables.
 * Also methods and instance variables are differentiated visually by two separated boxes within the class node.
+* Double-click on a class node will put the editor focus on that class.
 * Classbox size is now automatically adjusted to fit for all of its content (methods and variables). So that all the content is visible.
 * Methods which returns a value are being marked with a right arrow both in the outline view as well as the class diagram.
 
