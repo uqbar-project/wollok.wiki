@@ -63,6 +63,11 @@ A number of improvements have been made to the class diagram
 
 <img width="181" alt="screen shot 2015-09-21 at 20 45 38" src="https://cloud.githubusercontent.com/assets/4428120/10008150/e518b036-60a1-11e5-8a8f-992fb4b887c4.png">
 
+* Inheritance connections are now horizontally and vertically only and they follow a single path to the superclass, which makes it appear like a single arrow from several originating subclasses. Like a regular UML arrow. 
+* Also the automatic layout now arranges the hierarchy from the TOP to the BOTTOM, down the hierarchy
+
+<img width="736" alt="screen shot 2015-09-24 at 18 49 06" src="https://cloud.githubusercontent.com/assets/4428120/10087888/33acf214-62ed-11e5-8850-12b2e09c10e5.png">
+
 
 
 ## Debugger Connection timeout as a preference
