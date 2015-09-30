@@ -68,6 +68,9 @@ A number of improvements have been made to the class diagram
 
 <img width="736" alt="screen shot 2015-09-24 at 18 49 06" src="https://cloud.githubusercontent.com/assets/4428120/10087888/33acf214-62ed-11e5-8850-12b2e09c10e5.png">
 
+* Now the diagram also shows named objects (root objects) along with classes
+
+<img width="388" alt="screen shot 2015-09-30 at 10 59 54" src="https://cloud.githubusercontent.com/assets/4428120/10195177/b4d4c85c-6762-11e5-8423-736d8b590a6d.png">
 
 
 ## Debugger Connection timeout as a preference
