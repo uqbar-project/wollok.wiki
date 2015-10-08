@@ -36,6 +36,23 @@ Getters should return a value. Sometimes we just forget the "return" statement. 
 
 <img width="262" alt="screen shot 2015-10-08 at 18 32 23" src="https://cloud.githubusercontent.com/assets/4428120/10380694/afd17d20-6deb-11e5-9cc5-b4b573347051.png">
 
+## Refactorings
+
+### Extract Method
+
+We have implemented our first refactoring: the "extract method", which extracts a given selected piece of code into a new method on the current class/ object
+
+<img width="391" alt="screen shot 2015-10-08 at 12 33 50" src="https://cloud.githubusercontent.com/assets/4428120/10380812/9522d1d0-6dec-11e5-8fbc-323f615674b4.png">
+
+This is the wizard
+
+<img width="656" alt="screen shot 2015-10-08 at 12 34 08" src="https://cloud.githubusercontent.com/assets/4428120/10380811/95209d3e-6dec-11e5-985b-9d6ec4c5da79.png">
+
+And it has a preview of the changes
+
+<img width="955" alt="screen shot 2015-10-08 at 12 35 00" src="https://cloud.githubusercontent.com/assets/4428120/10380813/9523a07e-6dec-11e5-80cd-70ef7bfba182.png">
+
+
 # UI
 
 ## Improvements to Debugger Object's Diagram
