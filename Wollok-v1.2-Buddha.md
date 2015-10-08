@@ -32,7 +32,7 @@ Getters should return a value. Sometimes we just forget the "return" statement. 
 
 ## Quick Fixes
 
-# Remove unused variables
+### Remove unused variables
 
 <img width="262" alt="screen shot 2015-10-08 at 18 32 23" src="https://cloud.githubusercontent.com/assets/4428120/10380694/afd17d20-6deb-11e5-9cc5-b4b573347051.png">
 
