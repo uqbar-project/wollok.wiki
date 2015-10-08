@@ -30,6 +30,12 @@ Getters should return a value. Sometimes we just forget the "return" statement. 
 
 <img width="392" alt="screen shot 2015-09-18 at 21 38 35" src="https://cloud.githubusercontent.com/assets/4428120/9973687/45665462-5e4e-11e5-8e2b-46b7ef39a4b6.png">
 
+## Quick Fixes
+
+# Remove unused variables
+
+<img width="262" alt="screen shot 2015-10-08 at 18 32 23" src="https://cloud.githubusercontent.com/assets/4428120/10380694/afd17d20-6deb-11e5-9cc5-b4b573347051.png">
+
 # UI
 
 ## Improvements to Debugger Object's Diagram
