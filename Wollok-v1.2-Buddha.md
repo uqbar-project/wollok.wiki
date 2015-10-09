@@ -60,6 +60,9 @@ For bad if usage
 
 <img width="633" alt="screen shot 2015-10-09 at 10 58 13" src="https://cloud.githubusercontent.com/assets/4428120/10395898/c786116c-6e75-11e5-8fd1-7460da77be84.png">
 
+### Create constructor in superclass
+
+<img width="355" alt="screen shot 2015-10-09 at 11 41 36" src="https://cloud.githubusercontent.com/assets/4428120/10396785/ba9ce50c-6e7a-11e5-851d-4cb450bcbac7.png">
 
 ## Refactorings
 
