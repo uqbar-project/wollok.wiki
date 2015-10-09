@@ -36,6 +36,11 @@ Getters should return a value. Sometimes we just forget the "return" statement. 
 
 <img width="262" alt="screen shot 2015-10-08 at 18 32 23" src="https://cloud.githubusercontent.com/assets/4428120/10380694/afd17d20-6deb-11e5-9cc5-b4b573347051.png">
 
+### Add constructors from superclass
+
+<img width="348" alt="screen shot 2015-10-08 at 23 06 20" src="https://cloud.githubusercontent.com/assets/4428120/10384429/87833aa4-6e11-11e5-85a1-377d965cf87c.png">
+
+
 ## Refactorings
 
 ### Extract Method
