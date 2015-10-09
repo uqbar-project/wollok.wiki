@@ -48,6 +48,12 @@ Getters should return a value. Sometimes we just forget the "return" statement. 
 
 <img width="255" alt="screen shot 2015-10-08 at 23 53 07" src="https://cloud.githubusercontent.com/assets/4428120/10384901/9edced7e-6e18-11e5-85e8-487752599c4a.png">
 
+### Remove override keyword
+
+From native methods that cannot override
+
+<img width="273" alt="screen shot 2015-10-09 at 09 30 07" src="https://cloud.githubusercontent.com/assets/4428120/10393700/87ce6b4e-6e68-11e5-8c8e-d6afd461db6f.png">
+
 
 ## Refactorings
 
