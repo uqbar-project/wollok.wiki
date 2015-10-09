@@ -44,6 +44,10 @@ Getters should return a value. Sometimes we just forget the "return" statement. 
 
 <img width="264" alt="screen shot 2015-10-08 at 23 22 23" src="https://cloud.githubusercontent.com/assets/4428120/10384568/7a4c1d4a-6e13-11e5-8aa6-358aeafecfe9.png">
 
+### Add call to super
+
+<img width="255" alt="screen shot 2015-10-08 at 23 53 07" src="https://cloud.githubusercontent.com/assets/4428120/10384901/9edced7e-6e18-11e5-85e8-487752599c4a.png">
+
 
 ## Refactorings
 
