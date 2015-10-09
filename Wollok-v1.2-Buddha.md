@@ -64,6 +64,13 @@ For bad if usage
 
 <img width="355" alt="screen shot 2015-10-09 at 11 41 36" src="https://cloud.githubusercontent.com/assets/4428120/10396785/ba9ce50c-6e7a-11e5-851d-4cb450bcbac7.png">
 
+### For methods marked as overriding but not overriding anything
+
+There are two options:
+
+<img width="353" alt="screen shot 2015-10-09 at 12 38 26" src="https://cloud.githubusercontent.com/assets/4428120/10398337/de406fc6-6e82-11e5-92dc-6915492ab31c.png">
+
+
 ## Refactorings
 
 ### Extract Method
