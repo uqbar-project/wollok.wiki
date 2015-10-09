@@ -74,6 +74,10 @@ There are two options:
 
 <img width="291" alt="screen shot 2015-10-09 at 13 59 56" src="https://cloud.githubusercontent.com/assets/4428120/10400302/462545de-6e8e-11e5-997e-9c765e97de07.png">
 
+### Initialize non assigned var/val
+
+<img width="197" alt="screen shot 2015-10-09 at 14 19 33" src="https://cloud.githubusercontent.com/assets/4428120/10400733/e0228528-6e90-11e5-9607-0371456ebf0a.png">
+
 
 ## Refactorings
 
