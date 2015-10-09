@@ -40,6 +40,10 @@ Getters should return a value. Sometimes we just forget the "return" statement. 
 
 <img width="348" alt="screen shot 2015-10-08 at 23 06 20" src="https://cloud.githubusercontent.com/assets/4428120/10384429/87833aa4-6e11-11e5-85a1-377d965cf87c.png">
 
+### Remove duplicated constructor
+
+<img width="264" alt="screen shot 2015-10-08 at 23 22 23" src="https://cloud.githubusercontent.com/assets/4428120/10384568/7a4c1d4a-6e13-11e5-8aa6-358aeafecfe9.png">
+
 
 ## Refactorings
 
