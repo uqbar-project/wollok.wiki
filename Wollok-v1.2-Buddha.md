@@ -54,6 +54,12 @@ From native methods that cannot override
 
 <img width="273" alt="screen shot 2015-10-09 at 09 30 07" src="https://cloud.githubusercontent.com/assets/4428120/10393700/87ce6b4e-6e68-11e5-8c8e-d6afd461db6f.png">
 
+### Replace if with condition
+
+For bad if usage
+
+<img width="633" alt="screen shot 2015-10-09 at 10 58 13" src="https://cloud.githubusercontent.com/assets/4428120/10395898/c786116c-6e75-11e5-8fd1-7460da77be84.png">
+
 
 ## Refactorings
 
