@@ -243,7 +243,7 @@ Also in case the method returns a value you MUST explicitly write a **return** s
 
 There's a shortcut for simple methods which return values.
 
-```scala
+```xtend
 val aBird = object {
     method fly(meters) = 'flyed ' + meters +  ' meters'
 }
@@ -259,7 +259,7 @@ One will probably use this syntax for short methods which computes simple values
 
 Our bird doesn't do much so, we will add "state" to it, in the form of instance variables. And some methods that will mutate that state.
 
-```
+```xtend
 val aBird = object {
     var energy = 0
     method fly(meters) {
@@ -282,12 +282,12 @@ As any other references we already saw, it can be either a **var** or a **val** 
 This is not valid
 
 
-```
+```xtend
 aBird.energy
 ```
 Instead if you want to access the bird's energy, it must publish that information in the form of a new method.
 
-```
+```xtend
 val aBird = object {
     var energy = 0
     method fly(meters) {
@@ -317,7 +317,7 @@ We saw that those object could have methods within them that will get executed i
 The syntax to send messages is always:
 
 
-```
+```xtend
 object.messageName(param1, param2, ...)
 ```
 
@@ -325,7 +325,7 @@ ALWAYS !
 
 you **CANNOT** write any of this variants:
 
-```
+```xtend
 messageName(param1, param2)        // missing the object (receiver of the message)
 object.messageName                 // missing parenthesis
 ```
@@ -336,7 +336,7 @@ So, what if I'm in an object and I want to send a message to myself to reuse an 
 
 Then there's a special keyword to refer to yourself (object) called **this**
 
-```
+```xtend
 val aBird = object {
     var energy = 0
     method fly(meters) {
@@ -367,7 +367,7 @@ This means that if two objects understand the same message, then nothing else is
 
 For example, we'll change our Bird in order to add the concept of Food, instead of just eating some grams (number).
 
-```
+```xtend
 val aBird = object {
     var energy = 0
     method fly(meters) {
@@ -385,7 +385,7 @@ Here a "food" then is any object that understands the "energy" message, and retu
 
 Then we can have two other objects representing specific food:
 
-```
+```xtend
 val birdseed = object {
     method energy() { return 5 } 
 }
@@ -406,7 +406,7 @@ The **if** expression allows you evaluate a boolean condition and then perform d
 
 For example:
 
-```
+```xtend
 if (this.isRaining()) {
     this.goHome(this.getCar())
 }
@@ -420,7 +420,7 @@ Besides this usage, in wollok the "if" is not actually a statement (controlling 
 
 So you can also use it in this other form:
 
-```
+```xtend
 val transport = if (this.isRaining()) this.getCar() else this.getByke()
 this.goHome(transport)
 ```
@@ -430,13 +430,13 @@ this.goHome(transport)
 Wollok provides literals for **List objects**.
 The syntax is:
 
-```
+```xtend
 #[ element1, element2, ..., elementN ]
 ```
 
 For example
 
-```
+```xtend
 val numbers = #[2, 23, 25]
 
 numbers.size() == 3   // true !
@@ -460,7 +460,7 @@ Then most powerful messages require special objects as parameters: Closures !
 There's also a literal for **Set** objects. Which is an Collection without duplicates.
 The syntax is
 
-```
+```xtend
 val numbers = #{2, 23, 25}
 ```
 
@@ -477,7 +477,7 @@ Wollok support closures through literals.
 Here's an example:
 
 
-```
+```xtend
 val helloWorld = [ "helloWorld" ]
 val response = helloWorld.apply()		
 
@@ -488,7 +488,7 @@ The first line defines a closure that doesn't take any parameter. The second one
 
 Here one that receives a parameter
 
-```
+```xtend
 val helloWorld = [to | "hello " + to ]
 val response = helloWorld.apply("world")
 
@@ -496,7 +496,7 @@ response == "hello world"      // true
 ```
 So, the syntax for closures is:
 
-```
+```xtend
 [param1, param2, ..., paramN | /* code */ ]
 
 ```
@@ -505,7 +505,7 @@ There's a special fact about closures: they have access to their own parameters,
 This makes it really powerful.
 Here is a silly example:
 
-```
+```xtend
 var to = "world"
 val helloWorld = ["hello " + to ]
 			
@@ -514,6 +514,7 @@ helloWorld.apply() == "hello world"      // true
 to = "someone else"
 helloWorld.apply() == "hello someone else"      // true
 ```
+
 Check that the code within the closure access the "to" variable that is defined outside of it, in the program.
 
 If we change this reference, then executing the closure will have other effect (as shown in second call)
@@ -527,7 +528,7 @@ All of which usually receive closures as parameters.
 For example, in order to perform a given logic on each element, there's the **forEach** method:
 
 
-```
+```xtend
 val numbers = #[23, 2, 1]
 
 var sum = 0
@@ -539,14 +540,14 @@ sum == 26      // true
 There's also a short way to write it in case you are sending a message with a single parameter being a closure, you can avoid the parenthesis.
 So the previous example would be:
 
-```
+```xtend
 numbers.forEach [n | sum += n]
 ```
 
 To evaluate if all elements comply a given condition, there's a "forAll"
 
 
-```
+```xtend
 val numbers = #[23, 2, 1]
 			
 var allPositives = numbers.forAll([n | n > 0])
@@ -556,7 +557,7 @@ allPositives == true      // true
 
 **filter** returns a new collection which only has the elements that are evaluated to true.
 
-```
+```xtend
 val numbers = #[23, 2, 1]
 			
 var greaterThanOneElements = numbers.filter([n | n > 1])
@@ -567,7 +568,7 @@ greaterThanOneElements.size() == 2      // TRUE
 
 **map** returns a new collection whose elements are the result of performing a trasnformation on each element of the original collection through the given closure.
 
-```
+```xtend
 val numbers = #[10, 20, 30]
 			
 var halfs = numbers.map([n | n / 2])
@@ -591,7 +592,7 @@ Instead they are just like **definitions**.
 Here's a sample:
 
 
-```
+```xtend
 class Bird {
     var energy = 0
 
@@ -609,7 +610,7 @@ class Bird {
 Then you create new objects by instantiating the class
 
 
-```
+```xtend
 val aBird = new Bird()
 aBird.fly(23)
 ```
@@ -625,7 +626,7 @@ Methods in wollok are alwasy "public".
 Example
 
 
-```
+```xtend
 class SwimmingBird extends Bird {
 
    method swim(meters) {
@@ -648,7 +649,7 @@ It will be up to the subclasses of this class to implement this method by **over
 In wollok there's no **abstract** keyword, just a method without a body.
 
 
-```
+```xtend
 class MyClass {
 
    method anAbstractMethod(param)
@@ -665,7 +666,7 @@ It's all inferred.
 Subclasses might override already defined methods in any superclass. To do that the syntax is different, instead of defining them with the **def** keyword, you need to use the **override**.
 
 
-```
+```xtend
 class EfficientBird extends Bird {
 
     override method fly(meters) {
@@ -676,7 +677,7 @@ class EfficientBird extends Bird {
 
 If while overriding you also need to invoke the original method, then you can use the **super** keyword:
 
-```
+```xtend
 class Bird {
     var energy = 0
 
@@ -723,7 +724,7 @@ We will see this in details in following sections
 
 Here's a sample Point class with a constructor
 
-```
+```xtend
 class Point {
     var x
     var y
@@ -736,7 +737,7 @@ class Point {
 ```
 
 Now you can do this:
-```
+```xtend
    val p = new Point(2, 1)
 ```
 
@@ -745,21 +746,21 @@ Now you can do this:
 As you might already notice a class that doesn't define any constructor gets a no-arguments constructor for free
 
 This
-```
+```xtend
 class Point {
 }
 ```
 
 Is the same as
 
-```
+```xtend
 class Point {
     new() {}
 }
 ```
 
 That's why in both cases this works fine
-```
+```xtend
    val p = new Point()
 ```
 
@@ -771,7 +772,7 @@ Now you can have as many constructors as you want. Just that you won't be able t
 
 Let's add a new constructor to our point
 
-```
+```xtend
 class Point {
     var x
     var y
@@ -789,7 +790,7 @@ class Point {
 }
 ```
 Now we can do:
-```
+```xtend
    var p1 = new Point(1,2)
    var p2 = new Point(p1)
 ```
@@ -807,7 +808,7 @@ There are two types of constructor delegation or situations:
 
 For our Point class we will see the first one:
 
-```
+```xtend
 class Point {
     var x
     var y
@@ -826,7 +827,7 @@ class Point {
 
 Notice the syntax here:
 
-```
+```xtend
    new(...params...) =  this(...paramsToOther...) {
       body
    }
@@ -838,7 +839,7 @@ So delegation is the first thing that takes place.
 
 The second case is delegating to a superclass constructor.
 
-```
+```xtend
 class Point {
     var x
     var y
@@ -876,7 +877,7 @@ These are "instances values".
 This values are **assigned at construction time and cannot be modified after that**.
 Here is an example:
 
-```
+```xtend
 class ImmutablePoint {
     val x
     val y
@@ -897,7 +898,7 @@ Wollok combines objects and classes in a single language, and therefore in progr
 Polymorphism with classes work in the same way as with objects. Two classes are polymorphic if they understand
 the same message sent from a third object.
 
-```
+```xtend
 package birds {
 
    class Bird {
@@ -916,7 +917,7 @@ package birds {
 ```
 Then:
 
-```
+```xtend
     val plane = new Plane()
     val bird = new Bird()
 
@@ -932,7 +933,7 @@ Still our compiler is able to check whether the message sending is valid.
 
 Now, besides classes, there could be polymorphism between classes and objects.
 Examples
-```
+```xtend
     val boomerang = object {
           method fly(to) {
                // ... goes, and then goes back here
@@ -952,7 +953,7 @@ All of this without type annotations (you don't need to specify types for parame
 
 For example (in wollok this would be actually implemented in different files, since you cannot define classes within a program, you are forced to split them from the program. But here it allows us to see it all together)
 
-```
+```xtend
    class Bird {
        method fly() { ... }
        method eat() { ... }
@@ -982,13 +983,13 @@ This are the inferred types:
 
 This will compile
 
-```
+```xtend
 flier.fly()
 ```
 
 While this won't compile
 
-```
+```xtend
 flier.eat()
 // or
 flier. throwLaserFromEyes()
@@ -996,7 +997,7 @@ flier. throwLaserFromEyes()
 
 And this compiles fine:
 
-```
+```xtend
 flier = object {
     method fly() { ... }
     method anotherMethod() { ... }
@@ -1014,7 +1015,7 @@ Wollok provides a set of rules and language construction in order to promote mod
 
 A package is logical unit that groups together several classes.
 
-```
+```xtend
 package birds {
 
    class Bird {
@@ -1033,7 +1034,7 @@ package birds {
 A single Wollok file can actually define more than one package
 
 
-```
+```xtend
 package birds {
     // ...
 }
@@ -1052,7 +1053,7 @@ The package has a name (here "birds", "trainers", etc), and then every class def
 That introduces what is called a class **fully qualified name** (or FQN).
 Example:
 
-```
+```xtend
 package birds {
 
    class SwimmingBird {
@@ -1087,7 +1088,7 @@ Wollok has a special comment syntax for attaching documentation data to differen
 
 For example classes: 
 
-```
+```xtend
 /**
  * A bird knows how to fly and eat. 
  * It also has energy. 
@@ -1117,7 +1118,7 @@ So this are the two basic operations one can do with exceptions:
 
 Here's a sample code for throw statement
 
-```
+```xtend
 class MyException extends wollok.lang.Exception {}
 class A {
 	method m1() { 
@@ -1134,7 +1135,7 @@ Notices that you cannot throw any object. They must be instances of a **wollok.l
 
 Here is a sample code to catch an exception:
 
-```
+```xtend
 program p {
 	val a = new A()
 	var counter = 0
@@ -1157,7 +1158,7 @@ This program catches any MyException raised but the code inside the **try** bloc
 
 Besides the "catch" block a try could have an "always" block whose code will always be executed no matter if there was or wasn't any exception thrown.
 
-```
+```xtend
 try {
 	a.m1()
 }
@@ -1172,7 +1173,7 @@ then always
 
 A try block can have more than one catch, in case you need to handle different types of exception in different ways:
 
-```
+```xtend
 try 
 	a.m1()
 catch e : MySubclassException
