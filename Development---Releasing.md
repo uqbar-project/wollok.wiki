@@ -111,3 +111,4 @@ git add .
 git ci -m "Preparing next development version 1.3.0"
 git push
 ```
+And make sure that Travis builds the changes correctly !
