@@ -480,7 +480,7 @@ Here's an example:
 val helloWorld = [ "helloWorld" ]
 val response = helloWorld.apply()		
 
-this.assertEquals("helloWorld", response)
+response == "helloWorld"      // true
 ```
 
 The first line defines a closure that doesn't take any parameter. The second one executes the closure sending the message **apply()** to it.
@@ -491,7 +491,7 @@ Here one that receives a parameter
 val helloWorld = [to | "hello " + to ]
 val response = helloWorld.apply("world")
 
-this.assertEquals("hello world", response)
+response == "hello world"      // true
 ```
 So, the syntax for closures is:
 
@@ -508,10 +508,10 @@ Here is a silly example:
 var to = "world"
 val helloWorld = ["hello " + to ]
 			
-this.assertEquals("hello world", helloWorld.apply())
+helloWorld.apply() == "hello world"      // true
 		
 to = "someone else"
-this.assertEquals("hello someone else", helloWorld.apply())
+helloWorld.apply() == "hello someone else"      // true
 ```
 Check that the code within the closure access the "to" variable that is defined outside of it, in the program.
 
@@ -532,7 +532,7 @@ val numbers = #[23, 2, 1]
 var sum = 0
 numbers.forEach([n | sum += n])
 			
-this.assertEquals(26, sum)
+sum == 26      // true
 ```
 
 There's also a short way to write it in case you are sending a message with a single parameter being a closure, you can avoid the parenthesis.
@@ -549,8 +549,8 @@ To evaluate if all elements comply a given condition, there's a "forAll"
 val numbers = #[23, 2, 1]
 			
 var allPositives = numbers.forAll([n | n > 0])
-	
-this.assert(allPositives)
+
+allPositives == true      // true
 ```
 
 **filter** returns a new collection which only has the elements that are evaluated to true.
@@ -560,7 +560,8 @@ val numbers = #[23, 2, 1]
 			
 var greaterThanOneElements = numbers.filter([n | n > 1])
 	
-this.assert(greaterThanOneElements.size() == 2)
+greaterThanOneElements.size() == 2      // TRUE
+
 ```
 
 **map** returns a new collection whose elements are the result of performing a trasnformation on each element of the original collection through the given closure.
@@ -570,9 +571,9 @@ val numbers = #[10, 20, 30]
 			
 var halfs = numbers.map([n | n / 2])
 	
-this.assert(halfs.contains(5))
-this.assert(halfs.contains(10))
-this.assert(halfs.contains(15))
+halfs.contains(5)       // TRUE
+halfs.contains(10)      // TRUE
+halfs.contains(15)      // TRUE
 ```
 
 
