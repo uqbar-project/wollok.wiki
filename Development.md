@@ -1,147 +1,17 @@
-# Running Tests
-Test suites are no longer necessary. To run all the tests, just right-click on `org.uqbarproject.wollok.test` project and run as JUnit tests.
+# Wollok Development
 
-Another way is to simply run
+Wollok is being developed on top of XText stack. So, if you are not familiar with it, maybe it would be a good start to take a look at the following links:
+* [https://eclipse.org/Xtext/documentation/] (https://eclipse.org/Xtext/documentation/)
+* [https://eclipse.org/Xtext/documentation/101_five_minutes.html](https://eclipse.org/Xtext/documentation/101_five_minutes.html)
 
-```
-cd org.uqbar.project.wollok.releng/
-mvn clean install
-```
+# Contribution workflow
 
-That will run all of our tests cases. That includes:
-* JUnit test cases
-* XPect tests
+// TODO: feature branch with PR
 
-# Writing Tests
+# Useful sections
 
-There are a number of features that we might want to test in wollok, and depending on the nature of the feature there is a different strategy to write a test for it.
+The following pages contain useful information for Wollok developers.
 
-Here are some:
-* **Runtime behaviour**
-* **Static Validations/Checks**
-* **Formatter**
-* **Scoping**
-
-## Runtime Behaviour (interpreter execution)
-
-This tests validates the expected behaviour of a wollok program execution.
-For example when if I call a method that changes the value of an instance variable, then I expect exactly that. After calling it, the instance variable must have changed.
-
-The best way to test this is to extend from
-```
-org.uqbar.project.wollok.tests.interpreter.AbstractWollokInterpreterTestCase
-```
-
-Then the tests methods are basically **wollok code** as a rich string which will include this pattern:
-```
-   << some code to be tested >>
-   << some code that executes the case >>
-   << some code asserting expecting post execution state >>
-```
-
-Then basically the wollok program is already self-testeable so you just need to call a helper superclass method which will fail in case the wollok program fails or if the assertions fails.
-
-Here is a sample method:
-
-```
-class ListTestCase extends AbstractWollokInterpreterTestCase {
-	
-	@Test
-	def void testSize() {
-		'''
-		program p {
-			val numbers = #[23, 2, 1]		
-			this.assertEquals(3, numbers.size())
-		}'''.interpretPropagatingErrors
-	}
-}
-```
-
-Also sometimes you need to define an scenario simulating more than one "wollok file".
-You can use xtend list literals and an similar extension method as the one we've seen before:
-
-```
-    @Test
-    def void testSuperInvocation() { #['''
-	class Golondrina {
-		var energia = 100
-		
-		method energia() {
-		    return energia
-		}
-		
-		method volar(kms) {
-		    energia = energia - kms
-		}
-	}
-	''',
-	'''
-	program p {
-	    val pepita = new Golondrina()
-            pepita(50)
-            this.assert(pepona.energia() == 50)
-	}'''].interpretPropagatingErrors
-    }
-```
-
-## Static Validations/Checks
-
-Wollok has a lot of static code analysis. Meaning that there are some validations that are performed against the code source without having to run it.
-For example, when you refer to an instance variable within a class method, then it can check wether that instance variable exists in the current class. And it will present an error in case it cannot be found.
-
-To test those validations we use a framework called XPect which allows us to write the test in a declarative way and makes it really simple.
-
-The idea is to write a file as if it was the wollok program (or library) itself (it is actually) but including some expectations within that code in the form of wollok comments.
-
-To see examples of this you can checkout any file in the "tests" project with extension 
-```
-   *.wlk.xt
-```
-
-Here is a really simple test for the **class name validation**
-
-```
-/* XPECT_SETUP org.uqbar.project.wollok.tests.xpect.WollokXPectTest END_SETUP */
-
-	// XPECT errors --> "Class name must start with uppercase" at "carlota"
-	class carlota {
-	}
-
-```
-
-## Formatter
-
-We are currently adding them as test methods in
-```
-org.uqbar.project.wollok.tests.xpect.formatter.WollokFormatterTestCase
-```
-
-It provides a simple method that receives a piece of code, and a expected formatted text of the code.
-
-Here is an example:
-```
-    @Test
-    def void testSimpleProgramWithVariablesAndMessageSend() throws Exception {
-    	assertFormatting('''program p { val a = 10 val b = 20 this.println(a + b) }''',
-        '''
-        
-        program p {
-        	val a = 10
-        	val b = 20
-        	this.println(a + b)
-        }''')
-    }
-```
-
-## Scoping
-
-Scoping can also be checked with XPect
-Although we are not doing that already :(
-We should spent some time researching how to do this.
-
-# Update Site
-// TODO: write down here instructions on how to publish a new version in the update site
-
-# Building distributions
-
-// TODO: write down here instructions on how to generate new distributions and publish them
+* [Developer Environment Setup](https://github.com/uqbar-project/wollok/wiki/Development---Environment-Setup)
+* [Testing](https://github.com/uqbar-project/wollok/wiki/Development---Testing): how to run wollok tests and how to write them.
+* [Releasing](https://github.com/uqbar-project/wollok/wiki/Development---Releasing): explains a little bit of SCM, CI/CD, and the way to create new releases.
