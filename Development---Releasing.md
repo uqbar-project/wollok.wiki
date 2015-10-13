@@ -85,6 +85,14 @@ So for that we have created a simple small bash script.
 
 Example
 ```
+# update 'dev' branch
+git co master
+git pull
+git co dev
+git merge master
+git push
+
+# change versions
 ./changeVersions.sh "1.3.0"
 
 git add .
