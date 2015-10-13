@@ -406,7 +406,7 @@ this.goHome(transport)
 
 # Collections #
 
-Wollok provides literals for List objects.
+Wollok provides literals for **List objects**.
 The syntax is:
 
 ```
@@ -433,6 +433,17 @@ Lists are just objects again, and therefore you interact with them through messa
 Here we have seen just simple ones.
 
 Then most powerful messages require special objects as parameters: Closures !
+
+## Sets
+
+There's also a literal for **Set** objects. Which is an Collection without duplicates.
+The syntax is
+
+```
+val numbers = #{2, 23, 25}
+```
+
+Notice that it uses _curly braces_
 
 ## Closures ##
 
