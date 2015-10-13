@@ -19,7 +19,7 @@ It's an executable piece of code as a set of statements (actually expressions) t
 This can be thought as a "main" entry point to a program in other languages.
 Example:
 
-```
+```xtend
 program helloWorld {
    console.println("Hello World!")
 }
@@ -36,7 +36,7 @@ A **Variable** is a reference whose value can be changed at any time in the code
 Note that here we use the term "change" but applied to the "reference" and not to the pointed object.
 What actually changes is the pointer, meaning that now the reference points to another object.
 
-```
+```xtend
 var age = 10
 age = 11
 age = age + 1
@@ -44,7 +44,7 @@ age = age + 1
 
 A **Value** is a reference which is initialized to point to an object, and which cannot be redirected (changed) to point to other object. It's kind of a "constant".
 
-```
+```xtend
 val adultAge = 21
 
 adultAge = 18  // THIS WON'T COMPILE !
@@ -59,7 +59,7 @@ There are three kinds of comments:
 
 Samples:
 
-```
+```xtend
 val adultAge = 21   // a single line comment
 
 /*
@@ -91,7 +91,7 @@ b = b ** 3      // raised to (3 in this case)
 In addition wollok also supports **postfix operators** as well as the **plus equals** operation (among other variantes).
 This are all just shortcuts for other expressions (shown here as comments to the right of the lines)
 
-```
+```xtend
 b++             // b = b + 1
 b--             // b = b - 1
 
@@ -108,7 +108,7 @@ There are two boolean objects which are available as literals: "true", and "fals
 Again these are immutable objects, but understand some operations that are evaluated to new boolean values, for example the "and" and "or" operations:
 
 
-```
+```xtend
 val fact = true and true
 val isTrue = true
 val isFalse = false
@@ -134,7 +134,7 @@ Also all equality and comparative operators are evaluated to boolean objects (se
 Strings can be delimited either with single or double quotes.
 
 
-```
+```xtend
 val aString = "hello"
 val another = 'world'
 ```
@@ -142,7 +142,7 @@ val another = 'world'
 They are also immutable objects, but support operations which returns new strings, like concatenating them.
 
 
-```
+```xtend
 val helloWorld = aString + another + " !"
 ```
 
@@ -150,7 +150,7 @@ val helloWorld = aString + another + " !"
 
 The following expressions are meant to compare objects and are evaluated to boolean values:
 
-```
+```xtend
 val one = 1
 val two = 2
 
@@ -171,7 +171,7 @@ After introducing objects and classes we will revisit the equality concept in fu
 There are also expressions to compare objects (commonly numbers)
 
 
-```
+```xtend
 val willBeTrue = 23 < 24      // lesser than
 val willBeTrue = 23 <= 24     // lesser or equals than
 val willBeTrue = 24 > 10      // greater than
@@ -192,7 +192,7 @@ This can be done in two slightly different ways:
 
 There's a special language construction to define an object and assign a global name to it.
 
-```
+```xtend
 object myObject {
     // code here
 }
@@ -204,7 +204,7 @@ The other options is to use object literals which allow you to create a new obje
 Instead you can assign the resulting object to a new variable (or an existing one).
 Therefore having more control on the object's scope.
 
-```
+```xtend
 val myObject = object {
     // code here
 }
@@ -223,7 +223,7 @@ anObject{}
 Within the object's braces we can define methods. For example we will represent a Bird
 
 
-```
+```xtend
 val aBird = object {
     method fly(meters) {
         return 'flyed ' + meters +  ' meters'
@@ -243,7 +243,7 @@ Also in case the method returns a value you MUST explicitly write a **return** s
 
 There's a shortcut for simple methods which return values.
 
-```
+```scala
 val aBird = object {
     method fly(meters) = 'flyed ' + meters +  ' meters'
 }
