@@ -1024,7 +1024,7 @@ package birds {
 }
 ```
 
-A single java file can actually define more than one package
+A single Wollok file can actually define more than one package
 
 
 ```
