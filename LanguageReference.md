@@ -1190,6 +1190,66 @@ catch e : MyException
 
 // TODO
 
+## Natives
+
+Wollok interpreter (runtime) is implemented in Java. This means that behind stages there are java classes and objects running your program.
+As all young languages it would be quiet common to find that Wollok misses some utility classes, frameworks or libraries that you could have in any other commercial languages. So in order to compensate that Wollok includes a mechanism to define wollok classes as "natives". This means that part of it will be actually implemented natively in Java code (or Xtend).
+
+The solution for this involves a couple of parts.
+
+The wollok side :
+
+**wollok.wlk**
+```xtend
+package classes.natives {
+
+	class MyNative {
+		method aNativeMethod() native
+		
+		method uppercased() {
+			return this.aNativeMethod().toUpperCase()
+		} 
+	}
+
+}
+```
+
+Notice that there is a method without a body and that uses the **native** keyword. But it also has a regular wollok method.
+This is a native class. One that has at least one native method.
+So where's that method's implementation/code ?
+
+For that we have the **java side**
+
+```java
+package wollok.classes.natives;
+
+public class MyNative {
+	
+	public String aNativeMethod() {
+		return "Native hello message!";
+	}
+
+}
+```
+
+Notice that the java class resolution is based on a naming convention.
+The wollok class full name is **"wollok.classes.natives.MyNative"**, therefore Wollok expects to find a java class with that exact name, somewhere in the classpath.
+Every time someone instantiates the MyNative wollok class in a wollok program, the interpreter will also instantiate one of such java classes. So you can also store state in the native object.
+
+Here is a sample usage for this case:
+```xtend
+import wollok.classes.natives.MyNative
+
+program nativeSample {
+	val obj = new MyNative()
+	val response = obj.aNativeMethod()
+	
+	console.println(response)            // SHOWS: Native hello message!
+	
+	console.println(obj.uppercased())    // SHOWS: NATIVE HELLO MESSAGE!
+}
+```
+
 # Appendix
 
 ## Syntax Graph
