@@ -401,9 +401,9 @@ Here both "birdseed" and "rice" are polymorphic in respect to "aBird"
 
 # If Expression
 
-In wollok the "if" is not a statement (controlling the flow), but an expression. That means that it "returns" a value (it is evaluated to a value).
+The **if** expression allows you evaluate a boolean condition and then perform different actions for positive and negative cases.
 
-Example using it as flow control
+For example:
 
 ```
 if (this.isRaining()) {
@@ -413,7 +413,11 @@ else
     this.goHome(this.getByke())
 ```
 
-Example using it as an expression:
+This is what we call using the "if" as a control flow.
+
+Besides this usage, in wollok the "if" is not actually a statement (controlling the flow), but an expression. That means that it "returns" a value (it is evaluated to a value).
+
+So you can also use it in this other form:
 
 ```
 val transport = if (this.isRaining()) this.getCar() else this.getByke()
