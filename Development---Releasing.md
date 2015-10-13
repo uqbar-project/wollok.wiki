@@ -27,7 +27,7 @@ The current maven build won't create neither publish this artifacts. To do that 
 * **uploadProducts**: creates *the standalone products* (all architectures), plus *the WDKs* and publish them.
 
 So a sample build would be 
-```
+```bash
 cd org.uqbar.project.wollok.releng
 mvn clean install -P "uploadRepo,uploadProducts"
 ```
@@ -61,7 +61,7 @@ So to release you just need to do the following:
 
 _(Note: Eventually this may be done automatically by maven release plugin. But currently that is not working so here we are like doing the release manually)_
 
-```
+```bash
 # update
 git co master
 git pull
