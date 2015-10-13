@@ -55,6 +55,7 @@ So to release you just need to do the following:
 _(Note: Eventually this may be done automatically by maven release plugin. But currently that is not working so here we are like doing the release manually)_
 
 ```
+# update
 git co master
 git pull
 
@@ -64,6 +65,7 @@ git add .
 git ci -m "Releasing v1.2.0"
 git push
 
+# tag
 git tag v1.2.0
 git push --tags
 ```
