@@ -1,5 +1,12 @@
 # Releasing Wollok
 
+## Maven Structure
+
+We have a particular maven artifact called **org.uqbar.wollok.releng** (Release Engineering) which is basically a parent pom that includes all the modules and has the global configuration for all projects.
+That has for example the reference to the target platform (all plugins that we will be distributing), etc.
+
+This artifact is therefore the entry point to perform all the tasks like running the tests or generating a build / release.
+
 ## Build
 
 Wollok build is headless through maven and tycho plugin.
