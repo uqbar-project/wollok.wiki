@@ -29,7 +29,22 @@ _NOTICE: you are not supposed to perform this command locally in your machine. I
 
 ## Travis CI / CD
 
-// TODO
+Travis will do different things depending on the branches/tags
+* **dev branch:** will create and publish the update site under the specific URL [http://update.uqbar.org/wollok/dev](http://update.uqbar.org/wollok/dev)
+* **tags with the form vX.Y.Z:" will create a formal "release" by publishing all three artifacts (wdk, update sites and products. The update site URL for this is [http://update.uqbar.org/wollok/stable](http://update.uqbar.org/wollok/stable)
+* *any other branch*: will just build (compile, and tests) but won't create neither publish the artifacts
+
+### Tag convention
+
+In order to publish the artifacts you must create a tag with the following convention
+```
+  vX.Y.Z
+```
+
+For example
+```
+  v1.2.0
+```
 
 ## Releasing
 
