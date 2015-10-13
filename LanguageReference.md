@@ -1193,9 +1193,11 @@ catch e : MyException
 ## Natives
 
 Wollok interpreter (runtime) is implemented in Java. This means that behind stages there are java classes and objects running your program.
-As all young languages it would be quiet common to find that Wollok misses some utility classes, frameworks or libraries that you could have in any other commercial languages. So in order to compensate that Wollok includes a mechanism to define wollok classes as "natives". This means that part of it will be actually implemented natively in Java code (or Xtend).
+As all young languages it would be quiet common to find that Wollok misses some utility classes, frameworks or libraries that you could have in any other commercial languages. So in order to compensate that Wollok includes a mechanism to define wollok classes and objects as "natives". This means that part of it will be actually implemented natively in Java code (or Xtend).
 
-The solution for this involves a couple of parts.
+### Native Classes
+
+One common case is to define a class as native. That involves a couple of parts.
 
 The wollok side :
 
@@ -1249,6 +1251,62 @@ program nativeSample {
 	console.println(obj.uppercased())    // SHOWS: NATIVE HELLO MESSAGE!
 }
 ```
+
+### Native Objects
+
+In the same fashion you can also define native objects
+
+Here is the wollok side:
+**wollok.wlk**
+```xtend
+package lib {
+	object console {
+		method println(obj) native
+		method readLine() native
+		method readInt() native
+	}
+}
+```
+
+And then the native part is coded in xtend
+
+**wollok/lib/ConsoleObject.xtend**
+```xtend
+package wollok.lib
+
+//...
+
+class ConsoleObject {
+	val reader = new BufferedReader(new InputStreamReader(System.in))
+
+	def println(Object obj) {
+		WollokInterpreter.getInstance().getConsole().logMessage("" + obj);
+	}
+
+	def readLine() {
+		reader.readLine
+	}
+
+	def readInt() {
+		val line = reader.readLine
+		Integer.parseInt(line)
+	}
+}
+```
+
+Notice that the convention for the name is pretty similar to the one for classes. The only difference is that the Java class simple name must comply with the convention:
+```
+    $objectName.firstLetterUppercase + "Object"
+```
+
+__(This console sample is actually one of the wollok built-in objects part of the library)__
+
+### Caveats about natives ###
+
+There are a couple of limitations or warning when working with natives objects / classes
+
+* Native methods cannot be overriden
+// TODO:  
 
 # Appendix
 
