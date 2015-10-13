@@ -76,3 +76,18 @@ Notes:
 * Replace "1.2.0" with the actual version you want to release. In this case the poms had the "1.2.0-SNAPSHOT" version, so you MUST use "1.2.0" _(notices that this procedure requires that you have previously set the version to all manifests, features, product, etc.. to the same version that you are releasing. For doing that refer to changeVersions.sh script)_
 * Make sure you don't have any local changes
 * You must comply with the tag convention **vX.Y.Z**
+
+## Prepare next development version
+
+Once you have released you need to prepare the code base to work on the next version.
+In a regular maven project this would have been done automatically by the release plugin. But we are not using that, so you need to update the version to the next one in a lot of places (poms but also MANIFEST.MF, feature.xml, etc).
+So for that we have created a simple small bash script.
+
+Example
+```
+./changeVersions.sh "1.3.0"
+
+git add .
+git ci -m "Preparing next development version 1.3.0"
+git push
+```
