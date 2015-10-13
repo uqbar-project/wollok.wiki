@@ -93,7 +93,7 @@ In a regular maven project this would have been done automatically by the releas
 So for that we have created a simple small bash script.
 
 Example
-```
+```bash
 # update 'dev' branch
 git co master
 git pull
