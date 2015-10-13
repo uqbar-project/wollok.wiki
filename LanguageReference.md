@@ -236,7 +236,23 @@ this.println(result)
 As you can see here methods are defined with the **method** keyword. They can receive parameters, and return a value.
 Parameters type are not explicits. So here "meters" is the name of the parameter.
 
-There's also no need for a **return** statemente. The return value is inferred from the last expression.
+Also in case the method returns a value you MUST explicitly write a **return** statement.
+
+### Simple Return Methods ###
+
+There's a shortcut for simple methods which return values.
+
+```
+val aBird = object {
+    method fly(meters) = 'flyed ' + meters +  ' meters'
+}
+```
+
+Notice that the return keyword here is not necessary. And also there are no curly braces for the method body.
+Instead there's a = symbol which means that the return value will be the evaluation of the right part of the method.
+
+One will probably use this syntax for short methods which computes simple values
+
 
 ## Instance Variables ##
 
