@@ -861,6 +861,11 @@ This is not exactly the same as a super method invocation, but similar.
 
 Sometimes you are forced to explicitly declare a superclass constructor delegation if the superclass doesn't have a no-arguments constructor.
 
+### No Constructor Inheritance ###
+
+Although we have said that constructors are kind of special methods, they don't share all the characteristics of methods.
+For example constructors cannot be inherited. Each class defines its own constructors, which in turn can delegate to a superclass constructor (as we have seen before). But they are not automatically inherited.
+
 ### Values initialisation in Constructors ###
 
 We have already seen that there is a special type of reference which is immutable: the **values**.
