@@ -52,9 +52,10 @@ adultAge = 18  // THIS WON'T COMPILE !
 
 # Comments #
 
-There are two kinds of comments: 
+There are three kinds of comments: 
 * single line comments using a double slash symbol (//)
 * multi-line comments starting with /* and ending with */
+* wollok-docs comments starting with /** and ending with */. We will see them in a further section
 
 Samples:
 
@@ -1079,6 +1080,28 @@ To avoid writing FQN names all over the code, you can use imports as described i
 // TODO
 
 # Advanced Features #
+
+## WollokDocs ##
+
+Wollok has a special comment syntax for attaching documentation data to different elements of the language. 
+
+For example classes: 
+
+```
+/**
+ * A bird knows how to fly and eat. 
+ * It also has energy. 
+ *
+ * @author jfernandes
+ */
+class Bird {
+   // ...
+}
+```
+
+Also methods and instance references can have documentation in this form.
+This allows the IDE to present more information on tooltips, and other visual parts.
+
 
 ## Exception Handling Mechanism ##
 
