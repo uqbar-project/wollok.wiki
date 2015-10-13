@@ -26,7 +26,7 @@ program helloWorld {
 ```
 
 This program just prints "Hello World!" to the console.
-Further sections will explain all parts of the "this.println(...)" expression. For now, you can think of it as if it was an out-of-the-box function available to programs. Or as another instruction.
+Further sections will explain all parts of the "console.println(...)" expression. For now, you can think of it as if it was an out-of-the-box function available to programs. Or as another instruction.
 
 # References: Variables and Values #
 
