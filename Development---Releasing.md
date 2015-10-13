@@ -67,7 +67,9 @@ git co master
 git pull
 
 # fix version in poms
+cd org.uqbar.project.wollok.releng
 mvn versions:set -DnewVersion=1.2.0
+cd ..
 git add .
 git ci -m "Releasing v1.2.0"
 git push
@@ -100,6 +102,9 @@ git merge master
 git push
 
 # change versions
+cd org.uqbar.project.wollok.releng
+mvn versions:set -DnewVersion=1.3.0-SNAPSHOT
+cd ..
 ./changeVersions.sh "1.3.0"
 
 git add .
