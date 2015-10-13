@@ -8,9 +8,24 @@ The build produces 3 different artifacts:
 * **WDK:**
 * **Products:**
 
+Releasing means uploading this artifacts to make them publicly available for download.
+For that we are using an FTP server.
+Update sites are no different from the other artifacts. They are just files and folders that need to be exposed by a webserver.
+
 ## Maven Profiles
 
-// TODO
+The current maven build won't create neither publish this artifacts. To do that you must run maven with two different profiles
+
+* **uploadRepo**: creates the **update sites** and publish them.
+* **uploadProducts**: creates *the standalone products* (all architectures), plus *the WDKs* and publish them.
+
+So a sample build would be 
+```
+cd org.uqbar.project.wollok.releng
+mvn clean install -P "uploadRepo,uploadProducts"
+```
+
+_NOTICE: you are not supposed to perform this command locally in your machine. It will actually fail if you don't have the correct user+password for the FTP in your settings.xml. In the next section we will see that Travis is already setup to execute this automatically_
 
 ## Travis CI / CD
 
