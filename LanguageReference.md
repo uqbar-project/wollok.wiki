@@ -978,7 +978,7 @@ This are the inferred types:
 
 * bird : types to **Bird**
 * duck : types to **SwimmingBird**
-* flier : types to **{ fly() }**, meaning "any object that understands the message fly with no parameters". This is basically the common messages present both in Bird and Superman classes. The type system infers this because our reference "flier" is being assigned to "bird" an "new Superman()" in our program. Then, sending any message besides "fly()" will end up in a compilation failure.
+* flier : types to **{ fly() }**, meaning "any object that understands the message fly with no parameters". This is basically the common messages present both in Bird and Superman classes. The type system infers this because our reference "flier" is being assigned to "bird" and "new Superman()" in our program. Then, sending any message besides "fly()" will end up in a compilation error.
 
 This will compile
 
