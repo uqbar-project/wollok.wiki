@@ -78,7 +78,7 @@ Here we will introduce the basic objects that comes out-of-the-box with wollok
 Numbers are immutable, but they understand several messages that returns new numbers, like mathematic operations to add, substract, etc.
 
 
-```
+```xtend
 val a = 1
 var b = a + 10  // add
 b = b - 1       // substract
