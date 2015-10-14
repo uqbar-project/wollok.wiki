@@ -8,6 +8,18 @@ Similar to what the checker does to messages sent to "this", now it also validat
 
 <img width="278" alt="screen shot 2015-10-13 at 22 29 13" src="https://cloud.githubusercontent.com/assets/4428120/10472727/35af516c-71fa-11e5-94be-c8d504fc2624.png">
 
+### Check non-return method usage
+
+For some messages being sent Wollok can resolve them a particular methods. For the moment (without using the type system) those are:
+* messages sent to this
+* messages sent to super
+* messages sent to well-known objects
+
+In such a cases Wollok will now check if you are trying to use the return value of the message, and if it finds out that you are expecting a value but the method won't produce any value (doesn't have a return statement or uses the shorthand for methods returning a value) it will produce an error.
+
+<img width="244" alt="screen shot 2015-10-13 at 23 31 18" src="https://cloud.githubusercontent.com/assets/4428120/10473543/05977fe6-7203-11e5-8ff9-a87067c429bf.png">
+
+
 ## Quick-Fixes
 
 ### Create method on Well-Known Object in it doesn't exist
