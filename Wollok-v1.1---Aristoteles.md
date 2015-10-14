@@ -5,6 +5,8 @@ Now you can combine your objects and classes declarations in the same file as yo
 
 ## New test syntax
 Simplified test syntax, added "assert" object, for example:
+
+```xtend
     object foo {
       method bar = 10
     }
@@ -12,6 +14,7 @@ Simplified test syntax, added "assert" object, for example:
     test "foo.bar() should return 10" {
       assert.equals(10, foo.bar())
     }
+```
 
 ## Improved imports
 * Each .wlk file defines an importable package
@@ -25,7 +28,7 @@ More examples can be found [here](https://github.com/uqbar-project/wollok/blob/d
 
 Now, when you define an object you can specify which class it inherits from.
 
-```
+```xtend
 class MyClass {
 	method myMethod() = "1234"
 }
