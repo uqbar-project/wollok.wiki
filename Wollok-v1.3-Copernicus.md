@@ -20,6 +20,15 @@ In such a cases Wollok will now check if you are trying to use the return value 
 <img width="244" alt="screen shot 2015-10-13 at 23 31 18" src="https://cloud.githubusercontent.com/assets/4428120/10473543/05977fe6-7203-11e5-8ff9-a87067c429bf.png">
 In this case "eat" doesn't return any value
 
+### Warn for missing return on methods
+
+The checker now analyses the methods body and if they seems to be generating a value but the method is not returning it, it will raise a warning, since it is a common pitfall to forgot the return statement.
+
+<img width="214" alt="screen shot 2015-10-14 at 15 02 56" src="https://cloud.githubusercontent.com/assets/4428120/10494165/2cb08c7a-728b-11e5-984a-37135565c4ed.png">
+<img width="377" alt="screen shot 2015-10-14 at 15 03 06" src="https://cloud.githubusercontent.com/assets/4428120/10494164/2cad5a96-728b-11e5-96a0-d3016c008086.png">
+
+
+
 ## Quick-Fixes
 
 ### Create method on Well-Known Object in it doesn't exist
