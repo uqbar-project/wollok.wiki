@@ -10,3 +10,4 @@ It's currently in a "work-in-progress" state, so please be patient :P Eventually
 
 * [[1.1 Aristoteles|Wollok-v1.1---Aristoteles]]
 * [[1.2 Buddha|Wollok-v1.2-Buddha]]
+* [[1.3 Copernicus|Wollok-v1.3-Copernicus]]
