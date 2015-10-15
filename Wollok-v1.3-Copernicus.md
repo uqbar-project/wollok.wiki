@@ -37,3 +37,18 @@ For the new check of messages to WKO we provide a quick fix to create a new meth
 It currently only works for objects defined in the same file.
 
 <img width="240" alt="screen shot 2015-10-13 at 22 34 43" src="https://cloud.githubusercontent.com/assets/4428120/10472916/8b0155a0-71fc-11e5-939e-38bec8fa8a9e.png">
+
+# IDE
+
+## Code Navigation for Messages -> Methods
+
+Now you can navigate certain messages to methods with CTRL+click or F3
+
+<img width="268" alt="wollok-navigate-messages" src="https://cloud.githubusercontent.com/assets/4428120/10501407/773bc1fc-72b7-11e5-93d6-a1cc7f3c3df5.png">
+
+For the moment this only works for messages being sent to: 
+* this
+* super()
+* well-known objects
+
+Resolving any message will require to have a type system.
