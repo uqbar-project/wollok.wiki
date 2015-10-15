@@ -52,3 +52,17 @@ For the moment this only works for messages being sent to:
 * well-known objects
 
 Resolving any message will require to have a type system.
+
+## Content Assist (autocomplete) for Messages
+
+The content assist now got more clever. It will propose you real messages you can send to:
+* this
+* well-known objects
+
+Example messages to this
+<img width="369" alt="screen shot 2015-10-15 at 11 12 41" src="https://cloud.githubusercontent.com/assets/4428120/10516525/1818c06c-732f-11e5-90ac-f5a5c4bf98d9.png">
+
+Messages to WKO
+<img width="214" alt="screen shot 2015-10-15 at 11 12 53" src="https://cloud.githubusercontent.com/assets/4428120/10516526/184a58b6-732f-11e5-97c1-8cfc11ec8888.png">
+
+In case you are sending a message to any other object besides this and a WKO, it will only shows you the list of messages you already sent to that variable within the context. Which is the best we can do without a type system.
