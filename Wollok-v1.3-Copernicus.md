@@ -71,9 +71,10 @@ In case you are sending a message to any other object besides this and a WKO, it
 
 The REPL console now has syntax highlighting. This is useful to differentiate the input lines from the output given by the wollok REPL (interpreter). It also highlights errors, and tries to highlight the input code you write in a similar way as the text editor (keywords, strings, variables, etc)
 
-// TODO: screenshot
+<img width="520" alt="screen shot 2015-10-16 at 23 00 37" src="https://cloud.githubusercontent.com/assets/4428120/10556600/45dc9f84-745e-11e5-80ab-3c7401d7f119.png">
 
 Part of the highlighting is actually done at the REPL size, so if you run the REPL from a console you will still see colors. Although not the full highlight as you will see in the Eclipse.
 Here is a sample with a bash console
 
+<img width="562" alt="screen shot 2015-10-15 at 16 32 21" src="https://cloud.githubusercontent.com/assets/4428120/10556602/58b7e460-745e-11e5-8bf6-95ac70737f6f.png">
 
