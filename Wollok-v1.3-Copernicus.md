@@ -2,6 +2,8 @@
 
 ## Checks / Validations
 
+We added several new static checks for errors and warnings that should really improve the experience working with Wollok. They should now catch errors sooner during coding instead of later in runtime with weird error messages and exceptions.
+
 ### Check messages to Well-Known Objects
 
 Similar to what the checker does to messages sent to "this", now it also validates messages to well-known objects (named objects, those defined with 'object x { ... }'
@@ -27,9 +29,9 @@ The checker now analyses the methods body and if they seems to be generating a v
 <img width="214" alt="screen shot 2015-10-14 at 15 02 56" src="https://cloud.githubusercontent.com/assets/4428120/10494165/2cb08c7a-728b-11e5-984a-37135565c4ed.png">
 <img width="377" alt="screen shot 2015-10-14 at 15 03 06" src="https://cloud.githubusercontent.com/assets/4428120/10494164/2cad5a96-728b-11e5-96a0-d3016c008086.png">
 
-
-
 ## Quick-Fixes
+
+In order to make it fun working in Wollok for more advanced developers we have added new quick fixes for static checks, which should improve development experience and speed.
 
 ### Create method on Well-Known Object in it doesn't exist
 
@@ -39,6 +41,8 @@ It currently only works for objects defined in the same file.
 <img width="240" alt="screen shot 2015-10-13 at 22 34 43" src="https://cloud.githubusercontent.com/assets/4428120/10472916/8b0155a0-71fc-11e5-939e-38bec8fa8a9e.png">
 
 # IDE
+
+We have made some majors improvements to the Wollok IDE (meaning the more visual concerns).
 
 ## Code Navigation for Messages -> Methods
 
