@@ -66,3 +66,14 @@ Messages to WKO
 <img width="214" alt="screen shot 2015-10-15 at 11 12 53" src="https://cloud.githubusercontent.com/assets/4428120/10516526/184a58b6-732f-11e5-97c1-8cfc11ec8888.png">
 
 In case you are sending a message to any other object besides this and a WKO, it will only shows you the list of messages you already sent to that variable within the context. Which is the best we can do without a type system.
+
+## REPL : Syntax Highlight
+
+The REPL console now has syntax highlighting. This is useful to differentiate the input lines from the output given by the wollok REPL (interpreter). It also highlights errors, and tries to highlight the input code you write in a similar way as the text editor (keywords, strings, variables, etc)
+
+// TODO: screenshot
+
+Part of the highlighting is actually done at the REPL size, so if you run the REPL from a console you will still see colors. Although not the full highlight as you will see in the Eclipse.
+Here is a sample with a bash console
+
+
