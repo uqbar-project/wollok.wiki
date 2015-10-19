@@ -10,11 +10,10 @@ It's currently in a "work-in-progress" state, so please be patient :P Eventually
 
 * [[1.1 Aristoteles|Wollok-v1.1---Aristoteles]]
 * [[1.2 Buddha|Wollok-v1.2-Buddha]]
-* [[1.3 Copernicus|Wollok-v1.3-Copernicus]]
+* [[1.3 Confucius|Wollok-v1.3-Confucius]]
 
 # The (possible) future of Wollok
 
 We write down long-term ideas and development lines as "epic" issues.
 
 [See here](https://github.com/uqbar-project/wollok/issues?q=is%3Aopen+is%3Aissue+label%3Aepic)
-
