@@ -89,3 +89,7 @@ Here is a sample with a bash console
 There's a new button on the REPL console which allow you to export the current session as a wollok test. It doesn't export the whole history (which is longer than the current session), just the lines you just wrote on this session.
 
 <img width="285" alt="screen shot 2015-10-20 at 23 55 03" src="https://cloud.githubusercontent.com/assets/4428120/10626509/2ff15694-7786-11e5-9634-12acdf41da49.png">
+
+Here is a sample generated test
+
+<img width="399" alt="screen shot 2015-10-20 at 23 55 14" src="https://cloud.githubusercontent.com/assets/4428120/10626516/40010dd6-7786-11e5-98fd-dcbd21b398eb.png">
