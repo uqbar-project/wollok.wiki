@@ -71,7 +71,9 @@ Messages to WKO
 
 In case you are sending a message to any other object besides this and a WKO, it will only shows you the list of messages you already sent to that variable within the context. Which is the best we can do without a type system.
 
-## REPL : Syntax Highlight
+# REPL
+
+## Syntax Highlight
 
 The REPL console now has syntax highlighting. This is useful to differentiate the input lines from the output given by the wollok REPL (interpreter). It also highlights errors, and tries to highlight the input code you write in a similar way as the text editor (keywords, strings, variables, etc)
 
@@ -82,3 +84,8 @@ Here is a sample with a bash console
 
 <img width="562" alt="screen shot 2015-10-15 at 16 32 21" src="https://cloud.githubusercontent.com/assets/4428120/10556602/58b7e460-745e-11e5-8bf6-95ac70737f6f.png">
 
+## Export Session as Test
+
+There's a new button on the REPL console which allow you to export the current session as a wollok test. It doesn't export the whole history (which is longer than the current session), just the lines you just wrote on this session.
+
+<img width="285" alt="screen shot 2015-10-20 at 23 55 03" src="https://cloud.githubusercontent.com/assets/4428120/10626509/2ff15694-7786-11e5-9634-12acdf41da49.png">
