@@ -1,5 +1,13 @@
 # Language
 
+## New features
+
+### Objects can now inherit from classes which require a constructor call
+
+Well-known objects can now inherit from classes which don't have a default constructor, and therefore require you to explicitly call a super constructor
+
+<img width="286" alt="screen shot 2015-10-21 at 23 41 00" src="https://cloud.githubusercontent.com/assets/4428120/10655676/52da2a4c-784d-11e5-9c17-36bc33a1adb0.png">
+
 ## Checks / Validations
 
 We added several new static checks for errors and warnings that should really improve the experience working with Wollok. They should now catch errors sooner during coding instead of later in runtime with weird error messages and exceptions.
