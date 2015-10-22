@@ -57,7 +57,9 @@ For the moment this only works for messages being sent to:
 
 Resolving any message will require to have a type system.
 
-## Content Assist (autocomplete) for Messages
+## Content Assist
+
+### Autocomplete for Messages to this and WKOs
 
 The content assist now got more clever. It will propose you real messages you can send to:
 * this
@@ -70,6 +72,14 @@ Messages to WKO
 <img width="214" alt="screen shot 2015-10-15 at 11 12 53" src="https://cloud.githubusercontent.com/assets/4428120/10516526/184a58b6-732f-11e5-97c1-8cfc11ec8888.png">
 
 In case you are sending a message to any other object besides this and a WKO, it will only shows you the list of messages you already sent to that variable within the context. Which is the best we can do without a type system.
+
+## Potential match based on other parameters
+
+If you are trying to send a message to a parameter, then we will analyse other methods of the current class/object and if we find a parameter with the same name, we will propose you the same messages as the ones you are sending on that other method.
+
+Here is an example:
+
+<img width="302" alt="screen shot 2015-10-21 at 22 54 48" src="https://cloud.githubusercontent.com/assets/4428120/10655080/cde88752-7847-11e5-8ffe-724c1578b41b.png">
 
 # REPL
 
