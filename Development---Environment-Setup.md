@@ -7,10 +7,6 @@
 ```
 http://master.dl.sourceforge.net/project/xsemantics/updates/releases/1.7
 ```
- * Install debugvisualization plugin from update site:
-```
-http://eclipse.cubussapiens.hu
-```
  * Install xpect from update site:
 ```
 http://www.xpect-tests.org/updatesite/nightly/
