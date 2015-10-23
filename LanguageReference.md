@@ -889,6 +889,32 @@ class ImmutablePoint {
 It could sound weird because we are assigning a value, this is completely valid.
 Once assigned the reference cannot change anymore. This gives flexibility avoiding boilerplate code (and state)
 
+### Objects Inheritance ###
+
+Well-known named objects can be defined based on an already defined class.
+
+```xtend
+object lassie extends Dog {
+   // ...
+}
+```
+
+This could be a natural place for migrating a program which initially started as objects and then part of the behaviour was moved to classes in order to reuse code. Sometimes you want to keep using WKO's while combining them with classes.
+
+Then there is a special case when the class you want to inherit from defines constructors. The object must call a superclass constructor explicitly. And here is the syntax for that:
+
+```xtend
+object lassie extends Dog("Lassie", 3) {
+   // ...
+}
+
+class Dog {
+   new(name, age) {
+      // ...
+   }
+}
+```
+
 # Polymorphism - Part II #
 
 Wollok combines objects and classes in a single language, and therefore in programs.
