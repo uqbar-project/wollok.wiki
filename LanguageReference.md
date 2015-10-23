@@ -1303,6 +1303,71 @@ Notice that the convention for the name is pretty similar to the one for classes
 
 __(This console sample is actually one of the wollok built-in objects part of the library)__
 
+### Access to Wollok Object ###
+
+Sometimes the native class might need access to the wollok object instance, because there could be state or behaviour there defined in wollok.
+For that there's a convention-over-configuration based on constructors.
+
+A native Java class might have one of the following constructors
+
+* **new()**: empty constructor, won't give you access to the object
+* **new(WollokObject)**: wollok will pass you the wollok object instance upon instantiation
+* **new(WollokObject, WollokInterpreter)**: in case you also need the interpreter instance.
+
+Here is a small example showing access from java to the wollok side.
+
+**wollok side**
+```xtend
+class MyNativeWithAccessToObject {
+   var initialValue = 42
+   method lifeMeaning() native
+   method newDelta(d) native
+
+   method initialValue() {
+      return initialValue
+   } 
+}
+```
+Then **xtend-side**
+```xtend
+class MyNativeWithAccessToObject {
+   val WollokObject obj
+   var delta = 100
+	
+   new(WollokObject obj) {
+      this.obj = obj
+   }
+	
+   def lifeMeaning() {
+      delta + (obj.resolve("initialValue") as WollokInteger).wrapped
+   }
+	
+   def newDelta(int newValue) {
+      delta = newValue
+   }	
+}
+```
+
+### Method aliases and @NativeMethod ###
+
+We have seen that wollok matches a given "wollok native method" with a java method by convention using the same name.
+
+```xtend
+   method lifeMeaning() native      -->     public [type] lifeMeaning() { ... }
+```
+
+Now there are some situations where the java-side method cannot have the same name as the wollok side.
+For example because of java reserved words, or in case you want to expose a message with a symbol like "+", etc.
+For these cases there's a special annotations **@NativeMessage("...")** you can use in the java-side that tells Wollok which message is this method implementing.
+
+Example:
+
+```xtend
+
+method assert(other) native     -->  @NativeMessage("assert") def assertImpl(boolean b) { ... }
+```
+
+
 ### Caveats about natives ###
 
 There are a couple of limitations or warning when working with natives objects / classes
