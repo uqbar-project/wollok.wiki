@@ -38,3 +38,8 @@ cd org.uqbar.project.wollok.releng/
 mvn clean install
 ```
 **You need to have an internet connection for the build, since maven tycho plugins required this :(**
+
+# Importing the code into the IDE #
+
+After you have built it with maven you can import all the projects into eclipse by using the **"Import existing maven project"** option and selecting all the projects in the repository.
+
