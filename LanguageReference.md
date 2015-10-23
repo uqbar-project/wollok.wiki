@@ -580,11 +580,6 @@ halfs.contains(10)      // TRUE
 halfs.contains(15)      // TRUE
 ```
 
-
-# Type System - Part I #
-
-// TODO: introduce type system without classes until now (only predefined and user objects)
-
 # Classes #
 
 Classes share some characteristics with object literals: they define instance variables, as well as methods.
@@ -948,64 +943,7 @@ Examples
 
 ```
 
-# Type System - Part II #
 
-Our type system also allows you to combine classes with objects, and still check for message sending and types compatibility in assignments.
-All of this without type annotations (you don't need to specify types for parameters or variables/values).
-
-For example (in wollok this would be actually implemented in different files, since you cannot define classes within a program, you are forced to split them from the program. But here it allows us to see it all together)
-
-```xtend
-   class Bird {
-       method fly() { ... }
-       method eat() { ... }
-   }
-
-   class SwimmingBird extends Bird {
-       method swimg() { ... }
-   }
-
-   val bird = new Bird()
-   val duck = new SwimmingBird()
-
-   class Superman() {
-       method fly() { ... }
-       method throwLaserFromEyes() { ... }
-   }
-
-  var flier = bird
-  flier = new Superman()
-```
-
-This are the inferred types:
-
-* bird : types to **Bird**
-* duck : types to **SwimmingBird**
-* flier : types to **{ fly() }**, meaning "any object that understands the message fly with no parameters". This is basically the common messages present both in Bird and Superman classes. The type system infers this because our reference "flier" is being assigned to "bird" and "new Superman()" in our program. Then, sending any message besides "fly()" will end up in a compilation error.
-
-This will compile
-
-```xtend
-flier.fly()
-```
-
-While this won't compile
-
-```xtend
-flier.eat()
-// or
-flier. throwLaserFromEyes()
-```
-
-And this compiles fine:
-
-```xtend
-flier = object {
-    method fly() { ... }
-    method anotherMethod() { ... }
-}
-```
-Since the object complies with the structural type { fly() }
 
 
 
@@ -1083,6 +1021,76 @@ To avoid writing FQN names all over the code, you can use imports as described i
 // TODO
 
 # Advanced Features #
+
+## Type System ##
+
+Wollok Type System is an optional feature. Meaning that it can be enabled/disabled.
+The other main objective of the type system is to avoid explicit type information, since for starting developers that would mean a new concept to explain/understand.
+So types should be introduced gradually.
+This is a big challenge.
+
+### Type System - Part I #
+
+// TODO: introduce type system without classes (only predefined and user objects)
+
+### Type System - Part II #
+
+Our type system also allows you to combine classes with objects, and still check for message sending and types compatibility in assignments.
+All of this without type annotations (you don't need to specify types for parameters or variables/values).
+
+For example (in wollok this would be actually implemented in different files, since you cannot define classes within a program, you are forced to split them from the program. But here it allows us to see it all together)
+
+```xtend
+   class Bird {
+       method fly() { ... }
+       method eat() { ... }
+   }
+
+   class SwimmingBird extends Bird {
+       method swimg() { ... }
+   }
+
+   val bird = new Bird()
+   val duck = new SwimmingBird()
+
+   class Superman() {
+       method fly() { ... }
+       method throwLaserFromEyes() { ... }
+   }
+
+  var flier = bird
+  flier = new Superman()
+```
+
+This are the inferred types:
+
+* bird : types to **Bird**
+* duck : types to **SwimmingBird**
+* flier : types to **{ fly() }**, meaning "any object that understands the message fly with no parameters". This is basically the common messages present both in Bird and Superman classes. The type system infers this because our reference "flier" is being assigned to "bird" and "new Superman()" in our program. Then, sending any message besides "fly()" will end up in a compilation error.
+
+This will compile
+
+```xtend
+flier.fly()
+```
+
+While this won't compile
+
+```xtend
+flier.eat()
+// or
+flier. throwLaserFromEyes()
+```
+
+And this compiles fine:
+
+```xtend
+flier = object {
+    method fly() { ... }
+    method anotherMethod() { ... }
+}
+```
+Since the object complies with the structural type { fly() }
 
 ## WollokDocs ##
 
