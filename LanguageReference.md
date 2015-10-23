@@ -199,6 +199,8 @@ object myObject {
 this.println(myObject)
 ```
 
+This object will be available from any part of the program with the reference "myObject".
+
 ## Object Literals ##
 The other options is to use object literals which allow you to create a new object without any global reference to it.
 Instead you can assign the resulting object to a new variable (or an existing one).
