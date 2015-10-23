@@ -15,3 +15,26 @@ http://www.xpect-tests.org/updatesite/nightly/
  * Run GenerateWollokDsl.mwe2
  * Install Tycho from  Marketplace
  * Install `buildhelper` from Marketplace
+
+# Working with the code #
+
+* Clone the repository
+```bash 
+# using ssh
+git clone git@github.com:uqbar-project/wollok.git
+# or https
+git clone https://github.com/uqbar-project/wollok.git
+```
+* Switch to "dev" branch, which is our main development branch. We don't directly modify the "master" branch
+
+```bash
+git co dev
+```
+
+Then run perform a maven build to run all the tests and make sure it all runs fine
+
+```bash
+cd org.uqbar.project.wollok.releng/
+mvn clean install
+```
+**You need to have an internet connection for the build, since maven tycho plugins required this :(**
