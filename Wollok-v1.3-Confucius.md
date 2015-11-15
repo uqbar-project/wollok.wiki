@@ -1,5 +1,17 @@
 # Language
 
+## Syntax
+
+### "inherits" instead of "extends" ###
+
+We have changed the keyword that express class/WKO inheritance, instead of "extends" which has a broaden sense we now use **inherits**
+
+```xtend
+class Dog inherits Animal {
+   // ...
+}
+```
+
 ## New features
 
 ### Objects can now inherit from classes which require a constructor call
