@@ -14,6 +14,22 @@ class Dog inherits Animal {
 
 ## New features
 
+### Coding Wollok in Wollok ###
+
+We have done a very big refactor in the way Wollok implements "special" objects that comes
+with the language like booleans, strings, numbers, collections.
+Before v1.3.0 this where special object types that were part of the Wollok inner code.
+We have now modeled them **in wollok** language. They are part of the Wollok SDK library that is shipped automatically with Wollok language.
+
+Here is a sample class diagram:
+
+<img width="1059" alt="screen shot 2015-11-19 at 13 19 40" src="https://cloud.githubusercontent.com/assets/4428120/11276426/d047b092-8ec0-11e5-9182-5dcfe62e35c4.png">
+
+This means that all:
+* You can now browse this classes for wollokdoc and for the implementation.
+* other wollok mechanism like autocomplete or checks work for this basic objects
+* Wollok Interpreter code is now more consistent.
+
 ### Objects can now inherit from classes which require a constructor call
 
 Well-known objects can now inherit from classes which don't have a default constructor, and therefore require you to explicitly call a super constructor
