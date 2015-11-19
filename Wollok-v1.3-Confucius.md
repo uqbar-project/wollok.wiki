@@ -67,6 +67,12 @@ It currently only works for objects defined in the same file.
 
 <img width="240" alt="screen shot 2015-10-13 at 22 34 43" src="https://cloud.githubusercontent.com/assets/4428120/10472916/8b0155a0-71fc-11e5-939e-38bec8fa8a9e.png">
 
+### Add return keyword when missing ###
+
+In case you forgot it
+<img width="442" alt="screen shot 2015-11-19 at 13 13 33" src="https://cloud.githubusercontent.com/assets/4428120/11276104/65ecc224-8ebf-11e5-99fc-470e0657a2bd.png">
+
+
 # IDE
 
 We have made some majors improvements to the Wollok IDE (meaning the more visual concerns).
