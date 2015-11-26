@@ -1,5 +1,4 @@
 # Wollok - Language Reference #
-![wollok64.png](https://bitbucket.org/repo/annz6R/images/1431350970-wollok64.png)
 
 This is the Wollok programming language reference guide.
 
