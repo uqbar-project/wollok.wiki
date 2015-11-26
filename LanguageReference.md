@@ -195,7 +195,7 @@ There's a special language construction to define an object and assign a global 
 object myObject {
     // code here
 }
-this.println(myObject)
+console.println(myObject)
 ```
 
 This object will be available from any part of the program with the reference "myObject".
@@ -209,7 +209,7 @@ Therefore having more control on the object's scope.
 val myObject = object {
     // code here
 }
-this.println(myObject)
+console.println(myObject)
 ```
 
 Of course this is a very silly example, since this object won't understand any message. It's an "empty object".
@@ -232,7 +232,7 @@ val aBird = object {
 }
 
 val result = aBird.fly(23)
-this.println(result)
+console.println(result)
 ```
 
 As you can see here methods are defined with the **method** keyword. They can receive parameters, and return a value.
@@ -1180,7 +1180,7 @@ program p {
 		counter = counter + 1
 	}
 	catch e : MyException {
-		this.println("Exception raised!") // OK!
+		console.println("Exception raised!") // OK!
 		e.printStackTrace()
 	}
 }
@@ -1198,7 +1198,7 @@ try {
 	a.m1()
 }
 catch e : MyException
-	this.println("Exception raised!") // OK!
+	console.println("Exception raised!") // OK!
 then always
 	counter = counter + 1
 }
