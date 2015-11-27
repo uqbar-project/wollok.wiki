@@ -12,6 +12,18 @@ class Dog inherits Animal {
 }
 ```
 
+### Catch type is now optional ###
+
+You can have a catch block without specifying the type of the exception. In this case it will catch any wollok.lang.Exception (root class of all exceptions)
+
+```xtend
+try {
+    a.m1()
+}
+catch e
+    console.println("blah")
+```
+
 ## New features
 
 ### Coding Wollok in Wollok ###
@@ -91,6 +103,27 @@ Now methods that have a return statement are analysed to make sure you are retur
 
 <img width="303" alt="screen shot 2015-11-13 at 12 28 00" src="https://cloud.githubusercontent.com/assets/4428120/11149583/6f43767c-8a02-11e5-95ba-0def4e7cab53.png">
 
+### Unreachable catch blocks ###
+
+The try catch with more than one catch blocks is now being checked to see if some of the catches are being hidden by a previous catch block
+
+For example:
+
+```xtend
+	try {
+			a.m1()
+			assert.fail("Should have thrown exception")
+		}
+		catch e : AException
+			assert.fail("incorrect catch !")
+		catch e
+			console.println("blah")
+		// XPECT errors --> "Unreachable catch block" at "e" 
+		catch e : BException
+			assert.fail("incorrect catch !")
+```
+
+Here BException catch is unreachable since BException is a subclass of AException
 
 ## Quick-Fixes
 
