@@ -48,7 +48,14 @@ Here is a sample method declaration
 <img width="284" alt="screen shot 2015-11-26 at 22 44 11" src="https://cloud.githubusercontent.com/assets/4428120/11432574/b87aa076-948f-11e5-8d35-549ce5a2b255.png">
 
 Notices that it is a regular parameter followed with three dots.
+This are all valid calls
 
+```xtend
+s.preffix("a", 1)
+s.preffix("a", 1, 2)
+s.preffix("a", 1, 2, 3)
+s.preffix("a", 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)
+```
 ## Checks / Validations
 
 We added several new static checks for errors and warnings that should really improve the experience working with Wollok. They should now catch errors sooner during coding instead of later in runtime with weird error messages and exceptions.
