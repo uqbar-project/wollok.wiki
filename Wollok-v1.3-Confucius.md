@@ -36,6 +36,19 @@ Well-known objects can now inherit from classes which don't have a default const
 
 <img width="286" alt="screen shot 2015-10-21 at 23 41 00" src="https://cloud.githubusercontent.com/assets/4428120/10655676/52da2a4c-784d-11e5-9c17-36bc33a1adb0.png">
 
+### VarArgs (Variadic functions)
+
+A method can now declare that its last parameter is a **vararg**, which means that it can be called with a variable number of arguments, from 0 (zero) to "N".
+
+Wollok will automatically wrap all those arguments in a list and call the method.
+So, from the method implementation point of view is just a list.
+
+Here is a sample method declaration 
+
+<img width="284" alt="screen shot 2015-11-26 at 22 44 11" src="https://cloud.githubusercontent.com/assets/4428120/11432574/b87aa076-948f-11e5-8d35-549ce5a2b255.png">
+
+Notices that it is a regular parameter followed with three dots.
+
 ## Checks / Validations
 
 We added several new static checks for errors and warnings that should really improve the experience working with Wollok. They should now catch errors sooner during coding instead of later in runtime with weird error messages and exceptions.
