@@ -125,6 +125,14 @@ For example:
 
 Here BException catch is unreachable since BException is a subclass of AException
 
+### Check imports ###
+
+Imports are now being checked to make sure they are valid.
+This checking is still limited. For the moment it just checks whether the file (the first segment of the package is defined by the file name) is valid.
+
+![wollok-check-imports](https://cloud.githubusercontent.com/assets/4428120/11457206/b5ba647c-9681-11e5-9db4-aad01db3e252.png)
+
+
 ## Quick-Fixes
 
 In order to make it fun working in Wollok for more advanced developers we have added new quick fixes for static checks, which should improve development experience and speed.
@@ -199,6 +207,12 @@ If you are trying to send a message to a parameter, then we will analyse other m
 Here is an example:
 
 <img width="302" alt="screen shot 2015-10-21 at 22 54 48" src="https://cloud.githubusercontent.com/assets/4428120/10655080/cde88752-7847-11e5-8ffe-724c1578b41b.png">
+
+### Autocomplete for imports ###
+
+Besides checks we also have now autocomplete for imports
+
+<img width="373" alt="screen shot 2015-11-28 at 10 17 35" src="https://cloud.githubusercontent.com/assets/4428120/11457183/177793fc-9681-11e5-8df5-11ef6dbb6e10.png">
 
 # REPL
 
