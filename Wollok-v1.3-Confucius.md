@@ -164,8 +164,8 @@ Resolving any message will require to have a type system.
 ### Autocomplete for Messages to this and WKOs
 
 The content assist now got more clever. It will propose you real messages you can send to:
-* this
-* well-known objects
+* **this**
+* **well-known objects**
 
 Example messages to this
 <img width="369" alt="screen shot 2015-10-15 at 11 12 41" src="https://cloud.githubusercontent.com/assets/4428120/10516525/1818c06c-732f-11e5-90ac-f5a5c4bf98d9.png">
@@ -175,7 +175,24 @@ Messages to WKO
 
 In case you are sending a message to any other object besides this and a WKO, it will only shows you the list of messages you already sent to that variable within the context. Which is the best we can do without a type system.
 
-## Potential match based on other parameters
+### Autocomplete based on reference initialisation
+
+Wollok now analyses the reference initialisation to find out the expected (potential) type of the variable. Then it uses that information to create the autocomplete with methods belonging to the resolved type.
+This is a very basic type inference mechanism.
+Currently it only works on the most simple cases where the reference is assigned with a literal object or a call to a constructor:
+
+Examples here
+```xtend
+  val a = "abc" // wollok.lang.String
+  val a = 2 // wollok.lang.Integer
+  val a = 2.1 // wollok.lang.Double
+  val a = #[1, 2, 3] // wollok.lang.List
+  val a = #{1, 2, 3} // wollok.lang.Set
+  val a = console // console object
+  val a = new Bird() // Bird
+```
+
+### Potential match based on other parameters
 
 If you are trying to send a message to a parameter, then we will analyse other methods of the current class/object and if we find a parameter with the same name, we will propose you the same messages as the ones you are sending on that other method.
 
