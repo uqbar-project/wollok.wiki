@@ -15,3 +15,4 @@ The following pages contain useful information for Wollok developers.
 * [Developer Environment Setup](https://github.com/uqbar-project/wollok/wiki/Development---Environment-Setup)
 * [Testing](https://github.com/uqbar-project/wollok/wiki/Development---Testing): how to run wollok tests and how to write them.
 * [Releasing](https://github.com/uqbar-project/wollok/wiki/Development---Releasing): explains a little bit of SCM, CI/CD, and the way to create new releases.
+* [[Icons]]
