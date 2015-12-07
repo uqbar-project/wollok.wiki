@@ -1,0 +1,1 @@
+In order to create the product icon file (icns) for MacOS you should follow this [tutorial](http://blog.macsales.com/28492-create-your-own-custom-icons-in-10-7-5-or-later)
