@@ -214,6 +214,18 @@ Besides checks we also have now autocomplete for imports
 
 <img width="373" alt="screen shot 2015-11-28 at 10 17 35" src="https://cloud.githubusercontent.com/assets/4428120/11457183/177793fc-9681-11e5-8df5-11ef6dbb6e10.png">
 
+## Static Diagram
+
+### Show relation between WKO and its superclass
+
+It now shows the inheritance relationship between a Well-Known-Object and its super class
+<img width="271" alt="screen shot 2015-12-07 at 17 50 43" src="https://cloud.githubusercontent.com/assets/4428120/11640051/41370b84-9d0f-11e5-8019-e78cfeeea7a8.png">
+
+### Show referenced classes outside of the current file
+
+It also shows the whole inheritance chain even if the classes are outside of the current file.
+<img width="511" alt="screen shot 2015-12-07 at 18 16 12" src="https://cloud.githubusercontent.com/assets/4428120/11640037/307879f4-9d0f-11e5-9849-dc3122109249.png">
+
 # REPL
 
 ## Syntax Highlight
