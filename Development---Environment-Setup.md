@@ -9,7 +9,7 @@
 
 ### IDE
 
- * Download XText 2.9.0 (it is build on top of Eclipse Mars. So if you like you can download eclipse mars and then install xtext with its update site)
+ * Download **XText 2.9.0** (it is build on top of Eclipse Mars. So if you like you can download eclipse mars and then install xtext with its update site)
  * Install **xsemantics** plugin from update site (use the version that matches xtext 2.9.0. Currently 1.9)
 ```
 http://master.dl.sourceforge.net/project/xsemantics/updates/releases/
@@ -18,9 +18,7 @@ http://master.dl.sourceforge.net/project/xsemantics/updates/releases/
 ```
 http://www.xpect-tests.org/updatesite/nightly/
 ```
- * In the resulting Eclipse, import all the projects below https://github.com/uqbar-project/wollok
- * There will be a couple (3?) of pom files with errors similar to "Plugin Execution not covered...". That's because you need to install some extensions (connectors) to eclipse's maven plugin. Hit CTRL+1 or right-click and select "Install connector" (or something like that). Then select it and install it. You need to do this for: **Tycho**, **buildhelper**, etc. After that you should have 0 errors.
- * Run GenerateWollokDsl.mwe2
+ * You'll need to install some eclipse maven connectors (check below in "importing into the IDE")
 
 
 # Working with the code #
@@ -50,7 +48,13 @@ mvn clean install
 
 # Importing the code into the IDE #
 
-After you have built it with maven you can import all the projects into eclipse by using the **"Import existing maven project"** option and selecting all the projects in the repository.
+After you have built it with maven you can import all the projects into eclipse by using the **"Import existing Maven project"** option and selecting all the projects in the repository.
+
+There will be a couple (3?) of pom files with errors similar to "Plugin Execution not covered...". That's because you need to install some extensions (connectors) to eclipse's maven plugin. Hit CTRL+1 or right-click and select "Install connector" (or something like that). Then select it and install it. You need to do this for: 
+* **Tycho**, 
+* **buildhelper**, etc. 
+
+After that you should have 0 errors.
 
 
 
