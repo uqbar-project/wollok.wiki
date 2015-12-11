@@ -154,6 +154,15 @@ In case you forgot it
 
 We have made some majors improvements to the Wollok IDE (meaning the more visual concerns).
 
+## I18N for Spanish ##
+
+Wollok bundle now contains the eclipse spanish language pack by default. This means that when you run it in spanish (because of your locale or specifying the option "-nl es") not only the wollok specific parts will be in spanish but the whole product and eclipse platform will also be in spanish.
+
+Here are some screenshots
+
+<img width="830" alt="screen shot 2015-12-11 at 15 46 55" src="https://cloud.githubusercontent.com/assets/4428120/11752663/97583106-a01f-11e5-8008-6a82b7bf8c14.png">
+<img width="375" alt="screen shot 2015-12-11 at 15 47 10" src="https://cloud.githubusercontent.com/assets/4428120/11752662/97575a6a-a01f-11e5-9e02-473f68061ec9.png">
+
 ## Code Navigation for Messages -> Methods
 
 Now you can navigate certain messages to methods with CTRL+click or F3
