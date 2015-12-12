@@ -257,3 +257,23 @@ There's a new button on the REPL console which allow you to export the current s
 Here is a sample generated test
 
 <img width="399" alt="screen shot 2015-10-20 at 23 55 14" src="https://cloud.githubusercontent.com/assets/4428120/10626516/40010dd6-7786-11e5-98fd-dcbd21b398eb.png">
+
+# Wollok Game #
+
+Starting from this release we are including and shipping "wollok game" along with Wollok. WollokGame is a project implemented by __Nahuel Palumbo__, __Juan Contardo__ and __Carlos Raffellini__ as part of their Grade Thesis.
+
+This is the start of a new working line for wollok to provide a level of "gamification" to the OOP learning experience. It is not an attempt to provide a framework to developers/students to code complete "games", but a way to easily have a graphical interface for domains.
+
+Here are some screenshots:
+
+![wgame-sokoban](https://cloud.githubusercontent.com/assets/4428120/11762614/669ec088-a0ca-11e5-83b8-3a7d4bbb603f.png)
+
+And
+
+![wgame-farmville](https://cloud.githubusercontent.com/assets/4428120/11762613/667e628e-a0ca-11e5-895b-51f44f60fd16.png)
+
+
+
+We want the student/developer to focus on the domain model behaviour and not geometry or graphical concerns. Still we want their domains to look and behave like in a game.
+So part of this research line is to try and test different approaches for this.
+
