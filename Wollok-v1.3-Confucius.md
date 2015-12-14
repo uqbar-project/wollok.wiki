@@ -156,6 +156,13 @@ It currently only works for objects defined in the same file.
 In case you forgot it
 <img width="442" alt="screen shot 2015-11-19 at 13 13 33" src="https://cloud.githubusercontent.com/assets/4428120/11276104/65ecc224-8ebf-11e5-99fc-470e0657a2bd.png">
 
+## Exceptions
+
+Exception handling has been improved a lot. 
+Now there should only be a minimum scenarios where you will see a really long "java stack trace". Instead you should now see a wollok-stack-trace similar to the following screenshot (if not, please fill a bug ;)0
+
+<img width="696" alt="screen shot 2015-12-01 at 09 49 13" src="https://cloud.githubusercontent.com/assets/4428120/11501158/d5a879c8-9810-11e5-96bf-cb5ae90751ef.png">
+
 
 # IDE
 
@@ -242,6 +249,14 @@ It now shows the inheritance relationship between a Well-Known-Object and its su
 It also shows the whole inheritance chain even if the classes are outside of the current file.
 <img width="511" alt="screen shot 2015-12-07 at 18 16 12" src="https://cloud.githubusercontent.com/assets/4428120/11640037/307879f4-9d0f-11e5-9849-dc3122109249.png">
 
+
+## Eclipse customization
+
+We started to customize the eclipse to cut-off some advanced features that will probably confuse newcomers and students.
+For the moment we have tailored down the wizards options to the following
+
+<img width="326" alt="screen shot 2015-12-13 at 14 21 44" src="https://cloud.githubusercontent.com/assets/4428120/11768427/56fad8ce-a1ab-11e5-97ae-347880c5a8d8.png">
+
 # REPL
 
 ## Syntax Highlight
@@ -285,3 +300,10 @@ So part of this research line is to try and test different approaches for this.
 You can take a look at some sample game prototypes from this github repository
 
 https://github.com/ProyectoFinal2015/ejemplos-wollok
+
+
+# Issues
+
+Here is the complete set of issues solved in this release
+
+[https://github.com/uqbar-project/wollok/issues?q=is%3Aissue+milestone%3A%22Wollok+v1.3+Confucius%22+is%3Aclosed](https://github.com/uqbar-project/wollok/issues?q=is%3Aissue+milestone%3A%22Wollok+v1.3+Confucius%22+is%3Aclosed)
