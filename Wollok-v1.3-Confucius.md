@@ -1,3 +1,9 @@
+# Upgrades
+
+We have upgraded versions of many underlying core technologies used by wollok
+* **Java from 1.7 to 1.8**: so beware that you now need a JDK8
+* **Xtext from 2.7.3 to 2.9.0**: You will probably need to download the wollok IDE again, or install the plugins again in a new upgraded eclipse (Mars) if you manually installed it.
+
 # Language
 
 ## Syntax
@@ -272,8 +278,9 @@ And
 
 ![wgame-farmville](https://cloud.githubusercontent.com/assets/4428120/11762613/667e628e-a0ca-11e5-895b-51f44f60fd16.png)
 
-
-
 We want the student/developer to focus on the domain model behaviour and not geometry or graphical concerns. Still we want their domains to look and behave like in a game.
 So part of this research line is to try and test different approaches for this.
 
+You can take a look at some sample game prototypes from this github repository
+
+https://github.com/ProyectoFinal2015/ejemplos-wollok
