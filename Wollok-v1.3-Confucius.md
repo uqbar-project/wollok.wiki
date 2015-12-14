@@ -3,6 +3,7 @@
 We have upgraded versions of many underlying core technologies used by wollok
 * **Java from 1.7 to 1.8**: so beware that you now need a JDK8
 * **Xtext from 2.7.3 to 2.9.0**: You will probably need to download the wollok IDE again, or install the plugins again in a new upgraded eclipse (Mars) if you manually installed it.
+* **Eclipse from Luna to Mars**: same as above
 
 # Language
 
