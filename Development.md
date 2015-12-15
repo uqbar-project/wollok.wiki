@@ -4,6 +4,11 @@ Wollok is being developed on top of XText stack. So, if you are not familiar wit
 * [https://eclipse.org/Xtext/documentation/] (https://eclipse.org/Xtext/documentation/)
 * [https://eclipse.org/Xtext/documentation/101_five_minutes.html](https://eclipse.org/Xtext/documentation/101_five_minutes.html)
 
+# Wollok Design
+
+* [Intepreter Design](Development - Design - Interpreter)
+
+
 # Contribution workflow
 
 // TODO: feature branch with PR
