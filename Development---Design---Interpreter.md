@@ -36,10 +36,6 @@ The XInterpreter implementation (because it is an interface) has the following r
 * **Notify the XDebugger about the step by step execution**.
 * **Delegates the actual logic of evaluating** an element into a Strategy (XInterpreterEvaluator)
 
-# Stack and EvaluationContext
-
-// TODO
-
 # Flow Control
 
 The flow control of the interpreter depends on your implementation of the XIntepreterEvalutor.
@@ -68,6 +64,107 @@ We notice here a couple of things
 The **return** in wollok is a special case because it breaks the current execution. This is currently implemented, probably not in the best way :P.
 When Wollok evaluates a WReturn object it will throw a special exception **ReturnValueException**.
 This exception is handled by XIntepreter which will pop the current context getting out of it.
+
+# Stack and EvaluationContext
+
+The interpreter always has a current "state" modeled as an XStackTraceElement.
+That object in turn has two other objects: 
+* **SourcecodeLocation**: which has information about what's the point in the code (text) that defined this context. I.e.: a method, or a constructor, or a test, or a program, etc.
+* **EvaluationContext**: this is the most interesting object. It has the state of this scope. 
+
+There's a direct relation between a XStackTraceElement and its EvaluationContext and the concept of "scope".
+The EvaluationContext can be thought as the "scope" of that point in the code.
+
+Each element in the stack is basically what you see when you print an exception stack trace in wollok.
+Example
+```java
+wollok.lang.MessageNotUnderstoodException: a AsustadorNato[nivelMotivacion=100, edad=25, puntosTerrorInnatos=200] does not understand cantina()
+    at wollok.lang.Object.messageNotUnderstood(name,parameters) [/wollok.wlk:151]
+    at wollok.example.monstersinc.Monster.scare(boy) [/wollok.wlk:151]
+    at  [/workspace.wpgm:23]
+```
+the "at ..." part is basically printing the **SourceCodeLocation** in a pretty way.
+
+## EvaluationContext in Wollok
+
+The evaluation context has the available state at this stack position.
+The state is modelled as a "name-value". 
+__It doesn't mean that it's actually a map as implementation__
+
+We said that executing a method or constructor, involves a new EvaluationContext, what's that for ?
+Because as we all know from any programming language, methods and constructor have local variables and parameters which should only live as long as the method is running. Once the method returns, that state should be discarded.
+
+So the two situations that we have in wollok for context are:
+* **executing a method**
+* **executing a constructor**
+
+Now think about it in terms of scope. What's the scope within a method:
+* **local variables**
+* **parameters**
+* **instance variables**: from the current class/object + inherited
+* **variables outside of the class/object**: for example global objects. (This part is actually more complex because there are imports, and also anonymous objects can be declared within a method body, and its scope inherits the scope of the method :P, but lets keep that for later
+
+So what we conclude here is that scopes are commonly "nested". The scope of a method is the scope of the object + its local parts (params + local vars)
+
+And that's why we have modeled EvaluationContext with the following set of classes:
+
+<img width="218" alt="screen shot 2015-12-15 at 19 47 50" src="https://cloud.githubusercontent.com/assets/4428120/11826538/c5286b62-a364-11e5-8f97-4cc941b0b353.png">
+
+### Map Based Evaluation Context
+
+The **MapBasedEvaluationContext** is the most generic implementation which as its name tells it holds and resolves variables based on a map. This one is used for **storing local variables as well as parameters** __(something funny here is that, in runtime wollok allows you to modify **vals** and parameters. The check that won't allow you to do that is actually static and not part of the interpreter__
+
+### Wollok Object Evaluation Context
+
+The **WollokObject** class is the runtime representation of all objects in Wollok. That class has a lot more code and responsibilities, but to simplify the design it also implements EvaluationContext. The idea here is that the object itself "is a scope" because it has its **instances variables**
+
+### Composite Evaluation Context
+
+This one is also a generic implementation for modeling the "chain of contexts". It has a list of other EvaluationContexts. Tries with the first one, if it doesn't resolve the variable, then it goes through the next one, and so it goes.
+
+### Others
+
+**WollokNativeLobby** and **LazyWollokObject** are special cases that will be probably deprecated or redesigned. So don't pay much attention.
+The native lobby is the "this" object of a wollok program. As programs are special constructions.
+We should probably need to model de wollok.lang.Program class and then change the interpreter so that when it finds a WProgram it will instantiate that class. In that way it will be just treated as a regular object.
+
+### Putting it all together
+
+Here is a sample code to understand graphically the evaluation contexts
+
+```xtend
+
+class Bird {
+   var energy = 100
+   var age = 3
+   
+   method fly(meters) {
+       val deltaEnergy = meters * 0.5
+       energy -= meters   <<< executing HERE
+   }
+}
+
+program a {
+    val bird = new Bird()
+    val toFly = 24
+    bird.fly(amountToFly)   <<< and coming from HERE
+}
+```
+
+If you put a breakpoint in the line with the comment and analyse the evaluation context we will see something like this:
+
+![wollok-desing-interpreter-scopes](https://cloud.githubusercontent.com/assets/4428120/11826979/8e55cf78-a367-11e5-9af5-cc79e7c271fa.png)
+
+Remember that each stack element has its own evaluation context, so the stack of this program can be thought as the following diagram:
+
+![wollok-desing-interpreter-stack-scopes](https://cloud.githubusercontent.com/assets/4428120/11827083/587d217a-a368-11e5-879d-3887ab2d5f50.png)
+
+__Although notice that in wollok each element of the stack, meaning each row there in the diagram is isolated. The scope of #1 cannot access the scope of #0. Meaning that from within the fly() method of the bird you cannot access the variables: "bird" and "toFly". 
+Which is logical in OOP__
+
+
+
+So think 
 
 # Debugger
 
