@@ -40,6 +40,35 @@ The XInterpreter implementation (because it is an interface) has the following r
 
 // TODO
 
+# Flow Control
+
+The flow control of the interpreter depends on your implementation of the XIntepreterEvalutor.
+For example this is the implementation for the "if" statement in Wollok
+
+```xtend
+def dispatch evaluate(WIfExpression it) {
+	val cond = condition.eval
+	
+	// I18N !
+	if (!(cond.isWBoolean)) 
+		throw new WollokInterpreterException('''Expression in 'if' must evaluate to a boolean. Instead got: «cond» («cond?.class.name»)''', it)
+	if (wollokToJava(cond, Boolean) == Boolean.TRUE)
+		then.eval
+	else
+		^else?.eval
+}
+```
+We notice here a couple of things
+* The **flow control** meaning which statement/object needs to be evaluated next, is coded here based on the java/xtend if. That's one of the advantaged of creating the interpreted on top of an existing language.
+* **Many times evaluating an object involves evaluating some other objects**, like in this case the "boolean condition".
+* **Everytime you must evaluate another object, make sure you pass it over to XInterpreter again!!**. At the end it will come back here to the evaluator, but you need to make it go through the interpreter because he is in control. For example this will make the debugger work fine (more explained later)
+
+## Return
+
+The **return** in wollok is a special case because it breaks the current execution. This is currently implemented, probably not in the best way :P.
+When Wollok evaluates a WReturn object it will throw a special exception **ReturnValueException**.
+This exception is handled by XIntepreter which will pop the current context getting out of it.
+
 # Debugger
 
 From the interpreter point of view the debugger is just a listener interface. The interpreter needs to call it every time is going to evaluate an object. Before and after.
