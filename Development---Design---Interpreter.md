@@ -163,8 +163,46 @@ __Although notice that in wollok each element of the stack, meaning each row the
 Which is logical in OOP__
 
 
+### Creating EvaluationContexts
 
-So think 
+So who is in charge of creating evaluation contexts ?
+Well not the XInterpreter. The intepreter knows how to push and pop them and to "run a piece of code in a new context by pushing, evaluating and popping". But it doesn't create evaluation context (just the initial :P)
+
+So your XIntepreterEvaluator is in charge of creating evaluationcontext instances.
+Which makes sense because different languages have different scoping mechanisms.
+
+In wollok calling a method creates a new evaluation context. This is done in WollokObject, inheriting the behavior from **AbstractWollokCallable**.
+This is a simplified version (only removes a couple of lines for handling native methods, which is not relevant here)
+
+```xtend
+	def WollokObject call(WMethodDeclaration method, WollokObject... parameters) {
+		val c = method.createEvaluationContext(parameters).then(receiver)
+		
+		interpreter.performOnStack(method, c) [|
+			val WollokObject r = method.expression.eval as WollokObject
+			return if (method.expressionReturns)
+				r
+			       else
+				theVoid
+		]
+	}
+```
+
+There you can see that it creates the evaluation context first with a new holding the parameters (map based) and the chains it with the receiver object (which is an EvaluationContext instance).
+
+The code that creates the evaluation context:
+
+```xtend
+def createEvaluationContext(WMethodDeclaration declaration, WollokObject... values) {
+    declaration.parameters.createMap(values).asEvaluationContext
+}
+
+def static asEvaluationContext(Map<String, WollokObject> values) { new MapBasedEvaluationContext(values) }
+def static then(EvaluationContext inner, EvaluationContext outer) { new CompositeEvaluationContext(inner, outer) }
+```
+
+They are all extension methods.
+
 
 # Debugger
 
