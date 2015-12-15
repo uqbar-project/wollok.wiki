@@ -300,6 +300,7 @@ So part of this research line is to try and test different approaches for this.
 You can take a look at some sample game prototypes from this github repository
 
 https://github.com/ProyectoFinal2015/ejemplos-wollok
+https://github.com/javierfernandes/wollok-wakman
 
 
 # Issues
