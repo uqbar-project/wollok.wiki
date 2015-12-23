@@ -56,3 +56,46 @@ So each class: adds variables, execute constructor, instantiate native. Then sam
 
 ## Native Object Instantiation ##
 
+If a class is native (has at least 1 native method) then Wollok will instantiate a java/xtend class that will hold that wollok-class native implementation.
+
+### Native class resolution ###
+
+The java/class is searched by convention based on the wollok class.
+It looks for a java class with the same FQN (package + class name).
+
+For example for this:
+
+**wollok.wlk**
+```xtend
+
+package utils {
+    
+    class IOUtils {
+        // some native method here
+    }
+}
+```
+It will try to find a java class
+```
+wollok.utils.IOUtils
+```
+
+### Naming Exceptions ###
+
+Sometimes the java class name cannot be the same as the wollok class.
+For example for the "Object" class. You cannot have a java class named Object (well you can, but try it and suffer yourself :P)
+
+That's why native object instantiation is modeled as a strategy class **org.uqbar.project.wollok.interpreter.natives.NativeObjectFactory**
+
+**DefaultNativeObjectFactory** is the current implementation which has a mapping between wollok classes and java classes.
+
+Eventually we will have a way to customise this without rebuilding wollok.
+
+### Objects resolution ###
+
+For native objects is similar just that it appends the **"Object"** suffix.
+
+## Instances and Native Instances relation ##
+
+The following diagram visualizes the relation between a wollok object instance and its native instances.
+
