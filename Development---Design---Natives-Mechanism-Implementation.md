@@ -1,0 +1,58 @@
+# Intro
+
+In this section we describe Wollok internal mechanism for implementing native objects.
+Native objects are wollok objects that have at least one method declared as **native**.
+A native method is one that is not implemented in wollok code, but in a native way.
+
+Currently that means in **java** (or any other JVM bytecode compatible language).
+
+For more info on how to **use** native objects refer to the [Language Reference - Natives](https://github.com/uqbar-project/wollok/wiki/LanguageReference#natives)
+
+Here we will discuss the internal details of the interpreter to implement natives and not how to use them.
+
+## Interpreting classes and Constructor calls ##
+
+Wollok is an interpreted language, that means that it directly reads the source code and perform some actions (execution). Currently when it reads a **class** declaration it does nothing.
+Instead the class model (ast / or semantic model) object is used whenever the interpreter finds an object instantiation. In wollok this means an instance of **WConstructorCall**.
+
+```xtend
+val a = new Dog('lassie')
+```
+
+Gets parsed as
+```bash
+WAssignment
+     |- left = WVariable
+     `- right
+          `- WConstructorCall
+                  |- class = WClass(name=Dog)
+                  `- parameters
+                         `-[0] WString
+```
+
+When wollok finds such a constructor call it will **allocate** an object for you.
+This means creating a new instance of **WollokObject** class.
+
+## WollokObject ##
+
+**WollokObject** is basically one of the most important class of wollok interpreter. It is the way the interpreter represents/models all wollok objects.
+Since v1.3.0 this applies to all objects: either user defined objects, or user instantiated objects, but also to "out-of-the-box" objects like booleans, numbers, string, lists, etc.
+
+Basically all objects in wollok end up having an instance of WollokObject within the interpreter.
+
+So, among other things this class has the **method lookup** implementation __(which is currently not implemented in wollok itself. It could be though in the future, but that will increase the difficulty of a type system)__
+
+## Object Instantiation ##
+
+As part of the object instantiation a number of steps are performed
+
+1. All **instance variables declaration are evaluated** and put in the object's internal space for **instance variables**. __(This is kind of a map. Actually ends up being like a scope/EvaluationContext)__
+1. **Constructors are executed**
+1. **Native objects are instantiated** for each native class.
+
+This all happens in the hierarchy order: **Top-down**
+
+So each class: adds variables, execute constructor, instantiate native. Then same for the next subclass.
+
+## Native Object Instantiation ##
+
