@@ -99,3 +99,24 @@ For native objects is similar just that it appends the **"Object"** suffix.
 
 The following diagram visualizes the relation between a wollok object instance and its native instances.
 
+![wollok-dev-impl-natives fw](https://cloud.githubusercontent.com/assets/4428120/11986230/f5e8a88c-a9ab-11e5-934f-1a8ec212c71b.png)
+
+As you can see here a wollok object has the following amount of java instances
+
+```
+   #java_instances = 1 (WollokObject) +  1 * native_classes
+```
+
+And there's a one-to-one relation between a native class and a native instance for a wollok object.
+
+
+# Cache / Singleton #
+
+Currently wollok always instantiate a native object for each wollok object.
+Although for those native classes that don't need access to the wollok instance we could, in the future, have some kind of annotation based convention to instantiate it only once.
+
+For example
+```xtend
+@Singleton
+class MyNative { ... }
+```
