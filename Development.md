@@ -20,6 +20,7 @@ The following pages contain useful information for Wollok developers.
 
 * [Developer Environment Setup](https://github.com/uqbar-project/wollok/wiki/Development---Environment-Setup)
 * [Testing](https://github.com/uqbar-project/wollok/wiki/Development---Testing): how to run wollok tests and how to write them.
+* [Generating Products Locally](Development - Generating Products)
 * [[Mirroring Eclipse Repositories]]: to make the maven build faster.
 * [Releasing](https://github.com/uqbar-project/wollok/wiki/Development---Releasing): explains a little bit of SCM, CI/CD, and the way to create new releases.
 * [[Icons]]
