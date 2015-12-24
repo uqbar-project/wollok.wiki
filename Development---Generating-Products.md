@@ -18,5 +18,14 @@ Then generate the product by packaging with our two profiles
 The products should now be available in
 
 ```bash
+org.uqbar.project.wollok.updatesite/target/products/
+```
 
+For example:
+```bash
+wollok-linux.gtk.x86.zip
+wollok-linux.gtk.x86_64.zip
+wollok-macosx.cocoa.x86_64.zip
+wollok-win32.win32.x86.zip
+wollok-win32.win32.x86_64.zip
 ```
