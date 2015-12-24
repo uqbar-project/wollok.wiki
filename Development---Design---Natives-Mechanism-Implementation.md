@@ -109,6 +109,16 @@ As you can see here a wollok object has the following amount of java instances
 
 And there's a one-to-one relation between a native class and a native instance for a wollok object.
 
+# Dispatch #
+
+To understand the dispatch you can start from **WollokObject.call()** method, that performs the method lookup.
+Eventually it ends up **AbstractWollokDeclarativeNativeObject.call()** which is the piece of code that calls the native method reflectively.
+
+It performs the following steps:
+1. Convert parameters: your native method can declare a String parameter for example, and wollok will automatically convert from a WollokObject of type String to a java String. We do this for a couple of basic types. See **WollokJavaConversions.wollokToJava()**
+1. Call the method
+1. Convert the returned value from java to wollok if necessary.
+
 
 # Cache / Singleton #
 
