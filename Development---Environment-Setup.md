@@ -68,3 +68,15 @@ Similar steps as the current version, just that you need to use **XText 2.7.3**,
  * Download [eclipse's XText distribution v2.7.3](http://www.eclipse.org/downloads/download.php?file=/modeling/tmf/xtext/downloads/drops/2.7.3/R201411190455/tmf-xtext-Update-2.7.3.zip)
  * Install it as an archived repository - Help -> Install New Software -> Add (work with) -> Archive
  * XSemantics: use version 1.7
+
+
+# Running tests
+
+Run all JUNIt tests from eclipse by right-clicknig the "org.uqbar.project.wollok.test" project.
+
+If your machine is in a different locale/language than english, then some tests will fail, since they expect english messages.
+To fix that configure the Run Configuration for the test adding the following JVM arguments
+
+```
+-Duser.language=en -Duser.country=US -Dnl=
+```
