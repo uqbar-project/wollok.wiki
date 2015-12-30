@@ -432,13 +432,13 @@ Wollok provides literals for **List objects**.
 The syntax is:
 
 ```xtend
-#[ element1, element2, ..., elementN ]
+[ element1, element2, ..., elementN ]
 ```
 
 For example
 
 ```xtend
-val numbers = #[2, 23, 25]
+val numbers = [2, 23, 25]
 
 numbers.size() == 3   // true !
 numbers.contains(23)  // true !
@@ -479,7 +479,7 @@ Here's an example:
 
 
 ```xtend
-val helloWorld = [ "helloWorld" ]
+val helloWorld = { "helloWorld" }
 val response = helloWorld.apply()		
 
 response == "helloWorld"      // true
@@ -490,15 +490,15 @@ The first line defines a closure that doesn't take any parameter. The second one
 Here one that receives a parameter
 
 ```xtend
-val helloWorld = [to | "hello " + to ]
+val helloWorld = { to => "hello " + to }
 val response = helloWorld.apply("world")
 
 response == "hello world"      // true
 ```
 So, the syntax for closures is:
 
-```xtend
-[param1, param2, ..., paramN | /* code */ ]
+```groovy
+{param1, param2, ..., paramN => /* code */ }
 
 ```
 
@@ -508,7 +508,7 @@ Here is a silly example:
 
 ```xtend
 var to = "world"
-val helloWorld = ["hello " + to ]
+val helloWorld = { "hello " + to }
 			
 helloWorld.apply() == "hello world"      // true
 		
@@ -530,10 +530,10 @@ For example, in order to perform a given logic on each element, there's the **fo
 
 
 ```xtend
-val numbers = #[23, 2, 1]
+val numbers = [23, 2, 1]
 
 var sum = 0
-numbers.forEach([n | sum += n])
+numbers.forEach({ n => sum += n })
 			
 sum == 26      // true
 ```
@@ -542,16 +542,16 @@ There's also a short way to write it in case you are sending a message with a si
 So the previous example would be:
 
 ```xtend
-numbers.forEach [n | sum += n]
+numbers.forEach { n => sum += n }
 ```
 
 To evaluate if all elements comply a given condition, there's a "forAll"
 
 
 ```xtend
-val numbers = #[23, 2, 1]
+val numbers = [23, 2, 1]
 			
-var allPositives = numbers.forAll([n | n > 0])
+var allPositives = numbers.forAll { n => n > 0 }
 
 allPositives == true      // true
 ```
@@ -559,9 +559,9 @@ allPositives == true      // true
 **filter** returns a new collection which only has the elements that are evaluated to true.
 
 ```xtend
-val numbers = #[23, 2, 1]
+val numbers = [23, 2, 1]
 			
-var greaterThanOneElements = numbers.filter([n | n > 1])
+var greaterThanOneElements = numbers.filter { n | n > 1 }
 	
 greaterThanOneElements.size() == 2      // TRUE
 
@@ -570,9 +570,9 @@ greaterThanOneElements.size() == 2      // TRUE
 **map** returns a new collection whose elements are the result of performing a trasnformation on each element of the original collection through the given closure.
 
 ```xtend
-val numbers = #[10, 20, 30]
+val numbers = [10, 20, 30]
 			
-var halfs = numbers.map([n | n / 2])
+var halfs = numbers.map { n => n / 2 }
 	
 halfs.contains(5)       // TRUE
 halfs.contains(10)      // TRUE
@@ -613,7 +613,7 @@ aBird.fly(23)
 
 ## Inheritance ##
 
-Classes might extend from another class. That will inherit instance variables as well as methods.
+Classes might subclass from another class. That will inherit instance variables as well as methods.
 
 Instance variables then are also visibles from the subclass. Think of it like if they were "protected" in java.
 
@@ -623,7 +623,7 @@ Example
 
 
 ```xtend
-class SwimmingBird extends Bird {
+class SwimmingBird inherits Bird {
 
    method swim(meters) {
        energy -= meters * 1.2
@@ -663,7 +663,7 @@ Subclasses might override already defined methods in any superclass. To do that 
 
 
 ```xtend
-class EfficientBird extends Bird {
+class EfficientBird inherits Bird {
 
     override method fly(meters) {
         energy -= meters / 2
@@ -690,7 +690,7 @@ class Bird {
 
 }
 
-class EfficientBird extends Bird {
+class EfficientBird inherits Bird {
 
     override method energyGain(food) {
         super(food) / 2
@@ -846,7 +846,7 @@ class Point {
     }
 }
 
-class Circle extends Point {
+class Circle inherits Point {
     var r
     new(_x, _y_, _r) = super(_x, _y) {
         r = _r
@@ -893,7 +893,7 @@ Once assigned the reference cannot change anymore. This gives flexibility avoidi
 Well-known named objects can be defined based on an already defined class.
 
 ```xtend
-object lassie extends Dog {
+object lassie inherits Dog {
    // ...
 }
 ```
@@ -903,7 +903,7 @@ This could be a natural place for migrating a program which initially started as
 Then there is a special case when the class you want to inherit from defines constructors. The object must call a superclass constructor explicitly. And here is the syntax for that:
 
 ```xtend
-object lassie extends Dog("Lassie", 3) {
+object lassie inherits Dog("Lassie", 3) {
    // ...
 }
 
@@ -943,9 +943,9 @@ Then:
     val plane = new Plane()
     val bird = new Bird()
 
-    val flyingObjects = #[ plane, bird ]
+    val flyingObjects = [ plane, bird ]
 
-    flyingObjects.forEach[o | o.fly() ]
+    flyingObjects.forEach { o => o.fly() }
 ```
 There's no need to have a common base classes for objects to be polymorphic.
 Meaning that both Plane and Bird could be part of different hierarchies, but still be polymorphic for flying.
@@ -962,9 +962,9 @@ Examples
           }
     }
 
-    val flyingObjects = #[ plane, bird, boomerang ]
+    val flyingObjects = [ plane, bird, boomerang ]
 
-    flyingObjects.forEach[ o |  o.fly() ]
+    flyingObjects.forEach { o |  o.fly() }
 
 ```
 
@@ -987,7 +987,7 @@ package birds {
         // ...
    }
 
-   class SwimmingBird extends Bird {
+   class SwimmingBird inherits Bird {
         // ...
    }
 
@@ -1071,7 +1071,7 @@ For example (in wollok this would be actually implemented in different files, si
        method eat() { ... }
    }
 
-   class SwimmingBird extends Bird {
+   class SwimmingBird inherits Bird {
        method swimg() { ... }
    }
 
@@ -1154,7 +1154,7 @@ So this are the two basic operations one can do with exceptions:
 Here's a sample code for throw statement
 
 ```xtend
-class MyException extends wollok.lang.Exception {}
+class MyException inherits wollok.lang.Exception {}
 class A {
 	method m1() { 
 		throw new MyException()
