@@ -14,7 +14,7 @@ We will discuss each of them in the following sections
 
 # Wollok Programs #
 
-A program is an executable piece of code as a set of statements (actually expressions) that will be executed one after the other. It can be thought as the "main" entry point to a program in other languages.
+A program is an executable piece of code that consists of a set of statements (actually expressions) that will be executed one after the other. It can be thought as the "main" entry point to a program in other languages.
 Example:
 
 ```xtend
@@ -40,7 +40,7 @@ age = 11
 age = age + 1
 ```
 
-A **Value** is a reference which is initialized to point to an object, and which cannot be redirected (changed) to point to other object. It's kind of a "constant".
+A **Value** is a reference which is initialized to point to an object, and which cannot be redirected (changed) to point to another object. It's kind of a "constant".
 
 ```xtend
 val adultAge = 21
