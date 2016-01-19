@@ -14,8 +14,7 @@ We will discuss each of them in the following sections
 
 # Wollok Programs #
 
-It's an executable piece of code as a set of statements (actually expressions) that will be executed one after the other.
-This can be thought as a "main" entry point to a program in other languages.
+A program is an executable piece of code as a set of statements (actually expressions) that will be executed one after the other. It can be thought as the "main" entry point to a program in other languages.
 Example:
 
 ```xtend
