@@ -913,7 +913,8 @@ class Dog {
 # Polymorphism - Part II #
 
 Wollok combines objects and classes in a single language, and therefore in programs.
-Polymorphism with classes work in the same way as with objects. It doesn't matter if the object is an instance of a class or a WKO or an anonymous one, they can potentially be used polymorphically. Two objects can be used polymorphically if they understand a common set of messages. 
+Polymorphism with classes work in the same way as with objects. It doesn't matter if the object is an instance of a class or a WKO or an anonymous one, they can potentially be used polymorphically.
+**Two objects can be used polymorphically if they understand a common set of messages.**
 
 ```xtend
 package birds {
