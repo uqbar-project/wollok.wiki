@@ -28,7 +28,7 @@ Further sections will explain all parts of the "console.println(...)" expression
 
 # References: Variables and Values #
 
-In wollok (as in many other languages) there are two types of references: variables and values.
+In Wollok (as in many other languages) there are two types of references: variables and values.
 
 A **Variable** is a reference whose value can be changed at any time in the code. That's why it's called "variable" :)
 Note that here we use the term "change" but applied to the "reference" and not to the pointed object.
@@ -40,7 +40,7 @@ age = 11
 age = age + 1
 ```
 
-A **Value** is a reference which is initialized to point to an object, and which cannot be redirected (changed) to point to another object. It's kind of a "constant".
+A **Value** is a reference which is initialized to point to an object, and which cannot be redirected (changed) to point to another object. It's kind of a "constant reference", always pointing to the same object, but it's not a "constant" as meant in some other languages due to the fact that the referenced object might change its own state.
 
 ```xtend
 val adultAge = 21
@@ -69,11 +69,11 @@ adultAge = 18
 
 # Basic objects #
 
-Here we will introduce the basic objects that comes out-of-the-box with wollok
+Here we will introduce the basic objects that come out-of-the-box with Wollok.
 
 ## Numbers ##
 
-Numbers are immutable, but they understand several messages that returns new numbers, like mathematic operations to add, substract, etc.
+Numbers are immutable objects, but they understand several messages that can return new numbers, like mathematical operations to add, subtract, etc.
 
 
 ```xtend
@@ -86,8 +86,8 @@ b = b % 2       // module
 b = b ** 3      // raised to (3 in this case)
 ```
 
-In addition wollok also supports **postfix operators** as well as the **plus equals** operation (among other variantes).
-This are all just shortcuts for other expressions (shown here as comments to the right of the lines)
+In addition, Wollok also supports **postfix operators** as well as the **plus equals** operation (among other variants).
+These are all just shortcuts for other expressions (shown here as comments to the right of their respective equivalents).
 
 ```xtend
 b++             // b = b + 1
@@ -103,7 +103,7 @@ b /= 2          // b = b / 2
 ## Booleans ##
 
 There are two boolean objects which are available as literals: "true", and "false".
-Again these are immutable objects, but understand some operations that are evaluated to new boolean values, for example the "and" and "or" operations:
+Again these are immutable objects, but they understand some operations that are evaluated to new boolean values, for example the "and" and "or" operations:
 
 
 ```xtend
@@ -124,7 +124,7 @@ There are also special symbols for the three operations which can be used instea
 * **or**: a || b
 * **not**: !a
 
-Also all equality and comparative operators are evaluated to boolean objects (see further sections)
+Furthermore, all equality and comparative operations are evaluated to boolean objects (see further sections).
 
 
 ## Strings ##
@@ -159,8 +159,8 @@ val willBeTrue = one == 1
 val willBeTrue = (1 != 2)
 ```
 
-* == tells whether the two objects **are equals**
-* != tells whether the two objects **are NOT equals**
+* == tells us whether the two objects **are equal**
+* != tells us whether the two objects **are NOT equal**
 
 After introducing objects and classes we will revisit the equality concept in further sections.
 
@@ -186,7 +186,7 @@ This can be done in two slightly different ways:
 * Object Literals
 * Named objects
 
-## Named Objects ##
+## Named Objects (a.k.a. "Well-Known Objects" or just "WKOs") ##
 
 There's a special language construction to define an object and assign a global name to it.
 
@@ -200,7 +200,7 @@ console.println(myObject)
 This object will be available from any part of the program with the reference "myObject".
 
 ## Object Literals ##
-The other options is to use object literals which allow you to create a new object without any global reference to it.
+Another option is to use object literals which allow you to create a new object without any global reference to it.
 Instead you can assign the resulting object to a new variable (or an existing one).
 Therefore having more control on the object's scope.
 
@@ -235,9 +235,9 @@ console.println(result)
 ```
 
 As you can see here methods are defined with the **method** keyword. They can receive parameters, and return a value.
-Parameters type are not explicits. So here "meters" is the name of the parameter.
+Parameters type are not explicit. In this case, "meters" is the name of the parameter.
 
-Also in case the method returns a value you MUST explicitly write a **return** statement.
+Also in case the method returns a value you MUST explicitly write a **return** statement. The only possible exception is the "simple return method" explained in the next section.
 
 ### Simple Return Methods ###
 
@@ -249,15 +249,15 @@ val aBird = object {
 }
 ```
 
-Notice that the return keyword here is not necessary. And also there are no curly braces for the method body.
-Instead there's a = symbol which means that the return value will be the evaluation of the right part of the method.
+Notice that the return keyword is not necessary here. And also there are no curly braces for the method body.
+Instead there's a = symbol, which means that the return value will be the evaluation of the right part of the method.
 
 One will probably use this syntax for short methods which computes simple values
 
 
 ## Instance Variables ##
 
-Our bird doesn't do much so, we will add "state" to it, in the form of instance variables. And some methods that will mutate that state.
+Our bird doesn't do much so far. We will add "state" to it, in the form of instance variables. And some methods that will mutate that state.
 
 ```xtend
 val aBird = object {
@@ -274,7 +274,7 @@ aBird.fly(23)
 aBird.eat(10)
 ```
 
-Instance references are declared in an object, just right before the first method.
+Instance references are declared in an object, right before the first method.
 As any other references we already saw, it can be either a **var** or a **val** (variable or constant).
 
 **All instance references are only visible to code that's inside this object**. That means its methods.
@@ -285,7 +285,8 @@ This is not valid
 ```xtend
 aBird.energy
 ```
-Instead if you want to access the bird's energy, it must publish that information in the form of a new method.
+
+Instead, if you want to access the bird's energy, the object must publish that information via a new method.
 
 ```xtend
 val aBird = object {
@@ -309,8 +310,8 @@ val e = aBird.getEnergy()
 
 # Messages #
 
-OOP means objects, but most important, it means **messages** !
-So, in wollok (almost) everything you do is sending messages to objects.
+OOP means objects, but most important, it means **messages**!
+So, in Wollok (almost) everything you do is sending messages to objects.
 
 We saw that those object could have methods within them that will get executed if someone sends a message to it.
 
@@ -321,9 +322,9 @@ The syntax to send messages is always:
 object.messageName(param1, param2, ...)
 ```
 
-ALWAYS !
+ALWAYS!
 
-you **CANNOT** write any of this variants:
+You **CANNOT** write any of these variants:
 
 ```xtend
 messageName(param1, param2)        // missing the object (receiver of the message)
@@ -360,10 +361,10 @@ aBird.flyAndThenEat(23, 10)
 
 # Polymorphism - Part I (just objects) #
 
-Polymorphism, the most important concept in OOP, is the ability that allows an object to be interchangeable with other, without affecting a third one, the one that uses them.
+Polymorphism, the most important concept in OOP, is the ability that allows an object to be interchangeable with another, without affecting a third that uses them.
 
 Wollok shares some characteristics with dynamically typed languages (since it has a [Pluggable Type System](http://bracha.org/pluggableTypesPosition.pdf)).
-This means that if two objects understand the same message, then nothing else is needed, they are polymorphic.
+This means that if two objects understand the same messages, then nothing else is needed, they can be used polymorphically by a third that sends those messages.
 
 For example, we'll change our Bird in order to add the concept of Food, instead of just eating some grams (number).
 
@@ -416,7 +417,7 @@ else
 
 This is what we call using the "if" as a control flow.
 
-Besides this usage, in wollok the "if" is not actually a statement (controlling the flow), but an expression. That means that it "returns" a value (it is evaluated to a value).
+Besides this usage, in Wollok the "if" is not actually a statement (controlling the flow), but an expression. That means that it "returns" a value (it is evaluated to a value).
 
 So you can also use it in this other form:
 
@@ -470,11 +471,11 @@ Notice that it uses _curly braces_
 
 For a detailed explanation see [wikipedia](http://en.wikipedia.org/wiki/Closure_(computer_programming))
 Here we'll just say that a closure is an object that represents a "piece of code" that can be manipulated. Specifically it can be executed at any time. As many times as you want.
-But they also can be assigned to references, pass them as parameters, as well as being returned.
+But they can also be assigned to references, be passed as parameters, as well as be returned.
 
 Wollok support closures through literals.
 
-Here's an example:
+Here is an example:
 
 
 ```xtend
@@ -486,7 +487,7 @@ response == "helloWorld"      // true
 
 The first line defines a closure that doesn't take any parameter. The second one executes the closure sending the message **apply()** to it.
 
-Here one that receives a parameter
+Here is one that receives a parameter:
 
 ```xtend
 val helloWorld = { to => "hello " + to }
@@ -501,8 +502,8 @@ So, the syntax for closures is:
 
 ```
 
-There's a special fact about closures: they have access to their own parameters, but also to any other reference that was available to the place it was defined.
-This makes it really powerful.
+There's a special fact about closures: they have access to their own parameters, but also to any other reference that was available at the place where it was defined.
+This makes them really powerful.
 Here is a silly example:
 
 ```xtend
@@ -517,16 +518,14 @@ helloWorld.apply() == "hello someone else"      // true
 
 Check that the code within the closure access the "to" variable that is defined outside of it, in the program.
 
-If we change this reference, then executing the closure will have other effect (as shown in second call)
+If we change this reference, then executing the closure will have another effect (as shown in the second call)
 
 
 ## Closures and Collections ##
 
-As many other languages wollok provides rich collection messages to operate with them. Instead of writting code that indexes or iterates elements everytime, it already has methods for common tasks.
-All of which usually receive closures as parameters.
+As many other languages, Wollok provides rich collection messages to operate with them. Instead of writing code that indexes or iterates elements every time, a series of methods that perform common tasks is delivered out-of-the-box. Many of those predefined messages receive closures as parameters.
 
-For example, in order to perform a given logic on each element, there's the **forEach** method:
-
+For example, in order to perform a given logic on each element, the **forEach** method is available:
 
 ```xtend
 val numbers = [23, 2, 1]
@@ -614,12 +613,11 @@ aBird.fly(23)
 
 Classes might subclass from another class. That will inherit instance variables as well as methods.
 
-Instance variables then are also visibles from the subclass. Think of it like if they were "protected" in java.
+Instance variables are visible from the subclass. Think of it like if they were "protected" in java.
 
-Methods in wollok are alwasy "public".
+Methods in Wollok are always "public".
 
-Example
-
+Example:
 
 ```xtend
 class SwimmingBird inherits Bird {
@@ -634,14 +632,14 @@ aBird.swim(10)
 aBird.fly(50)
 ```
 
-Subclasses can add new methods.
+Subclasses can add new methods and instance variables, and override existing methods (check on section "Overriding and super").
 
 ## Abstract methods and classes ##
 
 An **abstract method** is one that declares its name and parameters, but that it won't provide any implementation.
 It will be up to the subclasses of this class to implement this method by **overridding** (see next section).
 
-In wollok there's no **abstract** keyword, just a method without a body.
+In Wollok there's no **abstract** keyword, just a method without a body.
 
 
 ```xtend
@@ -658,8 +656,7 @@ It's all inferred.
 
 ## Overriding and super ##
 
-Subclasses might override already defined methods in any superclass. To do that the syntax is different, instead of defining them with the **def** keyword, you need to use the **override**.
-
+Subclasses might override already defined methods in any superclass. For this you will need to explicitly use the "override" keyword before the method definition.
 
 ```xtend
 class EfficientBird inherits Bird {
@@ -697,13 +694,13 @@ class EfficientBird inherits Bird {
 }
 ```
 
-Notice that you don't need to specify the method name. In wollok with **super** you can only invoke the overriding method.
+Notice that you don't need to specify the method name. In Wollok you can only invoke the overridden method using **super**.
 
-You cannot use super to call any method in the superclass.
+You cannot use super to call any other method in the superclass.
 
 This keeps the language and programs easier.
 
-Then also notice that super can only be used within an overriding method.
+Also notice that super can only be used within an overriding method.
 
 ## Constructors ##
 
@@ -916,8 +913,7 @@ class Dog {
 # Polymorphism - Part II #
 
 Wollok combines objects and classes in a single language, and therefore in programs.
-Polymorphism with classes work in the same way as with objects. Two classes are polymorphic if they understand
-the same message sent from a third object.
+Polymorphism with classes work in the same way as with objects. It doesn't matter if the object is an instance of a class or a WKO or an anonymous one, they can potentially be used polymorphically. Two objects can be used polymorphically if they understand a common set of messages. 
 
 ```xtend
 package birds {
@@ -946,8 +942,8 @@ Then:
 
     flyingObjects.forEach { o => o.fly() }
 ```
-There's no need to have a common base classes for objects to be polymorphic.
-Meaning that both Plane and Bird could be part of different hierarchies, but still be polymorphic for flying.
+There's no need to have a common base class for objects to be treated polymorphically. As previously stated, the only important thing is the set of messages the object understands. *Forget about the class, it might not even have one!*
+Both classes Plane and Bird could be part of different hierarchies, but their instances would still be polymorphic for some other object that wants to make them fly.
 
 Some languages like Java force you to define a type, an interface, for make them polymorphic. We don't.
 Still our compiler is able to check whether the message sending is valid.
@@ -967,17 +963,13 @@ Examples
 
 ```
 
-
-
-
-
 # Modularization #
 
-Wollok provides a set of rules and language construction in order to promote modularization. That is, separating classes and programs in order to be reused in different other programs / libraries.
+Wollok provides a set of rules and language constructions in order to promote modularization. That is, separating classes and programs in order to be reused in different other programs / libraries.
 
 ## Packages ##
 
-A package is logical unit that groups together several classes.
+A package is logical unit that groups together several classes and/or WKOs.
 
 ```xtend
 package birds {
@@ -1012,7 +1004,7 @@ package environment {
 }
 ```
 
-The package has a name (here "birds", "trainers", etc), and then every class defined within it will inherit the package name as a prefix.
+The package has a name (here "birds", "trainers", etc). Every class defined within it will inherit the package name as a prefix.
 
 That introduces what is called a class **fully qualified name** (or FQN).
 Example:
@@ -1029,9 +1021,9 @@ package birds {
 
 This class FQN is: **birds.SwimmingBird**
 
-While coding within this package, you can refer classes with their **shortname**. Here SwimmingBird. As long as they are also defined within your same package.
+While coding within this package, you can refer classes with their **shortname** (here SwimmingBird). This is valid as long as they are also defined within the same package.
 
-To refer a class from outside of the package you MUST use the FQN.
+To refer to a class from outside of the package you MUST use the FQN.
 
 To avoid writing FQN names all over the code, you can use imports as described in the next section.
 
@@ -1062,7 +1054,7 @@ This is a big challenge.
 Our type system also allows you to combine classes with objects, and still check for message sending and types compatibility in assignments.
 All of this without type annotations (you don't need to specify types for parameters or variables/values).
 
-For example (in wollok this would be actually implemented in different files, since you cannot define classes within a program, you are forced to split them from the program. But here it allows us to see it all together)
+For example (in Wollok this would be actually implemented in different files, since you cannot define classes within a program, you are forced to split them from the program. But here it allows us to see it all together)
 
 ```xtend
    class Bird {
@@ -1227,13 +1219,13 @@ catch e : MyException
 ## Natives
 
 Wollok interpreter (runtime) is implemented in Java. This means that behind stages there are java classes and objects running your program.
-As all young languages it would be quiet common to find that Wollok misses some utility classes, frameworks or libraries that you could have in any other commercial languages. So in order to compensate that Wollok includes a mechanism to define wollok classes and objects as "natives". This means that part of it will be actually implemented natively in Java code (or Xtend).
+As all young languages it would be quiet common to find that Wollok misses some utility classes, frameworks or libraries that you could have in any other commercial languages. So in order to compensate that Wollok includes a mechanism to define Wollok classes and objects as "natives". This means that part of it will be actually implemented natively in Java code (or Xtend).
 
 ### Native Classes
 
 One common case is to define a class as native. That involves a couple of parts.
 
-The wollok side :
+The Wollok side :
 
 **wollok.wlk**
 ```xtend
@@ -1250,7 +1242,7 @@ package classes.natives {
 }
 ```
 
-Notice that there is a method without a body and that uses the **native** keyword. But it also has a regular wollok method.
+Notice that there is a method without a body and that uses the **native** keyword. But it also has a regular Wollok method.
 This is a native class. One that has at least one native method.
 So where's that method's implementation/code ?
 
@@ -1270,7 +1262,7 @@ public class MyNative {
 
 Notice that the java class resolution is based on a naming convention.
 The wollok class full name is **"wollok.classes.natives.MyNative"**, therefore Wollok expects to find a java class with that exact name, somewhere in the classpath.
-Every time someone instantiates the MyNative wollok class in a wollok program, the interpreter will also instantiate one of such java classes. So you can also store state in the native object.
+Every time someone instantiates the MyNative wollok class in a Wollok program, the interpreter will also instantiate one of such java classes. So you can also store state in the native object.
 
 Here is a sample usage for this case:
 ```xtend
@@ -1290,7 +1282,7 @@ program nativeSample {
 
 In the same fashion you can also define native objects
 
-Here is the wollok side:
+Here is the Wollok side:
 **wollok.wlk**
 ```xtend
 package lib {
@@ -1333,22 +1325,22 @@ Notice that the convention for the name is pretty similar to the one for classes
     $objectName.firstLetterUppercase + "Object"
 ```
 
-__(This console sample is actually one of the wollok built-in objects part of the library)__
+__(This console sample is actually one of the Wollok built-in objects part of the library)__
 
 ### Access to Wollok Object ###
 
-Sometimes the native class might need access to the wollok object instance, because there could be state or behaviour there defined in wollok.
+Sometimes the native class might need access to the Wollok object instance, because there could be state or behaviour there defined in Wollok.
 For that there's a convention-over-configuration based on constructors.
 
 A native Java class might have one of the following constructors
 
 * **new()**: empty constructor, won't give you access to the object
-* **new(WollokObject)**: wollok will pass you the wollok object instance upon instantiation
+* **new(WollokObject)**: Wollok will pass you the Wollok object instance upon instantiation
 * **new(WollokObject, WollokInterpreter)**: in case you also need the interpreter instance.
 
-Here is a small example showing access from java to the wollok side.
+Here is a small example showing access from java to the Wollok side.
 
-**wollok side**
+**Wollok side**
 ```xtend
 class MyNativeWithAccessToObject {
    var initialValue = 42
@@ -1382,13 +1374,13 @@ class MyNativeWithAccessToObject {
 
 ### Method aliases and @NativeMethod ###
 
-We have seen that wollok matches a given "wollok native method" with a java method by convention using the same name.
+We have seen that Wollok matches a given "Wollok native method" with a java method by convention using the same name.
 
 ```xtend
    method lifeMeaning() native      -->     public [type] lifeMeaning() { ... }
 ```
 
-Now there are some situations where the java-side method cannot have the same name as the wollok side.
+Now there are some situations where the java-side method cannot have the same name as the Wollok side.
 For example because of java reserved words, or in case you want to expose a message with a symbol like "+", etc.
 For these cases there's a special annotations **@NativeMessage("...")** you can use in the java-side that tells Wollok which message is this method implementing.
 
@@ -1411,6 +1403,6 @@ There are a couple of limitations or warning when working with natives objects /
 
 ## Syntax Graph
 
-The following image shows the full graph for wollok language syntax based on the grammar definition in xtext format (similar to EBNF)
+The following image shows the full graph for Wollok language syntax based on the grammar definition in xtext format (similar to EBNF)
 
 ![wollok-syntax-graph.png](https://bitbucket.org/repo/annz6R/images/3643229493-wollok-syntax-graph.png)
