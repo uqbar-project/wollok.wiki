@@ -87,7 +87,7 @@ Similar to what the checker does to messages sent to "this", now it also validat
 
 ### Check non-return method usage
 
-For some messages being sent Wollok can resolve them a particular methods. For the moment (without using the type system) those are:
+In some cases, Wollok can detect that the corresponding method at a message sending does not return a value when it's expected to do it, according to the message sending context. For example, when the hypothetically returned value is assigned to a variable or is a part of another expression. For the moment (without using the type system) those are:
 * messages sent to this
 * messages sent to super
 * messages sent to well-known objects
@@ -99,7 +99,7 @@ In this case "eat" doesn't return any value
 
 ### Warn for missing return on methods ###
 
-The checker now analyses the methods body and if they seems to be generating a value but the method is not returning it, it will raise a warning, since it is a common pitfall to forgot the return statement.
+It's a common pitfall to forget the return statement. The checker now analyses the methods' body and, if they seems to be generating a value but the method is not returning it, it will raise a warning.
 
 <img width="214" alt="screen shot 2015-10-14 at 15 02 56" src="https://cloud.githubusercontent.com/assets/4428120/10494165/2cb08c7a-728b-11e5-984a-37135565c4ed.png">
 <img width="377" alt="screen shot 2015-10-14 at 15 03 06" src="https://cloud.githubusercontent.com/assets/4428120/10494164/2cad5a96-728b-11e5-96a0-d3016c008086.png">
@@ -142,9 +142,9 @@ This checking is still limited. For the moment it just checks whether the file (
 
 ## Quick-Fixes
 
-In order to make it fun working in Wollok for more advanced developers we have added new quick fixes for static checks, which should improve development experience and speed.
+In order to make it fun working in Wollok for more advanced developers, we have added new quick fixes for static checks, which should improve development experience and speed.
 
-### Create method on Well-Known Object in it doesn't exist
+### Create method on Well-Known Object if it doesn't exist
 
 For the new check of messages to WKO we provide a quick fix to create a new method.
 It currently only works for objects defined in the same file.
@@ -159,7 +159,7 @@ In case you forgot it
 ## Exceptions
 
 Exception handling has been improved a lot. 
-Now there should only be a minimum scenarios where you will see a really long "java stack trace". Instead you should now see a wollok-stack-trace similar to the following screenshot (if not, please fill a bug ;)0
+Now there should only be a minimum number of scenarios where you will see a really long "java stack trace". Instead, you should now see a Wollok stack-trace similar to the following screenshot (if not, please report a bug ;) )
 
 <img width="696" alt="screen shot 2015-12-01 at 09 49 13" src="https://cloud.githubusercontent.com/assets/4428120/11501158/d5a879c8-9810-11e5-96bf-cb5ae90751ef.png">
 
@@ -204,13 +204,13 @@ Example messages to this
 Messages to WKO
 <img width="214" alt="screen shot 2015-10-15 at 11 12 53" src="https://cloud.githubusercontent.com/assets/4428120/10516526/184a58b6-732f-11e5-97c1-8cfc11ec8888.png">
 
-In case you are sending a message to any other object besides this and a WKO, it will only shows you the list of messages you already sent to that variable within the context. Which is the best we can do without a type system.
+In case you are sending a message to any other object besides this and a WKO, it will only show you the list of messages you already sent to that variable within the context. Which is the best we can do without a type system.
 
 ### Autocomplete based on reference initialisation
 
 Wollok now analyses the reference initialisation to find out the expected (potential) type of the variable. Then it uses that information to create the autocomplete with methods belonging to the resolved type.
 This is a very basic type inference mechanism.
-Currently it only works on the most simple cases where the reference is assigned with a literal object or a call to a constructor:
+Currently, it only works on the most simple cases where the reference is assigned with a literal object or a call to a constructor:
 
 Examples here
 ```xtend
@@ -233,7 +233,7 @@ Here is an example:
 
 ### Autocomplete for imports ###
 
-Besides checks we also have now autocomplete for imports
+Besides checks, we also have autocomplete for imports now.
 
 <img width="373" alt="screen shot 2015-11-28 at 10 17 35" src="https://cloud.githubusercontent.com/assets/4428120/11457183/177793fc-9681-11e5-8df5-11ef6dbb6e10.png">
 
@@ -272,7 +272,7 @@ Here is a sample with a bash console
 
 ## Export Session as Test
 
-There's a new button on the REPL console which allow you to export the current session as a wollok test. It doesn't export the whole history (which is longer than the current session), just the lines you just wrote on this session.
+There's a new button on the REPL console, which allows you to export the current session as a Wollok test. It doesn't export the whole history (which is longer than the current session), only the lines you just wrote on this session.
 
 <img width="285" alt="screen shot 2015-10-20 at 23 55 03" src="https://cloud.githubusercontent.com/assets/4428120/10626509/2ff15694-7786-11e5-9634-12acdf41da49.png">
 
