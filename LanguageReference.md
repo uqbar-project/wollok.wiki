@@ -721,7 +721,7 @@ class Point {
     var x
     var y
 
-    new(_x, _y) {
+    constructor(_x, _y) {
         x = _x
         y = _y
     }
@@ -747,7 +747,7 @@ Is the same as
 
 ```xtend
 class Point {
-    new() {}
+    constructor() {}
 }
 ```
 
@@ -769,11 +769,11 @@ class Point {
     var x
     var y
 
-    new(_x, _y) {
+    constructor(_x, _y) {
         x = _x
         y = _y
     }
-    new(p) {
+    constructor(p) {
         x = p.getX()
         y = p.getY()
     }
@@ -805,11 +805,11 @@ class Point {
     var x
     var y
 
-    new(_x, _y) {
+    constructor(_x, _y) {
         x = _x
         y = _y
     }
-    new(p) = this(p.getX(), p.getY()) {
+    constructor(p) = this(p.getX(), p.getY()) {
        // some behaviour here
     }
     method getX() { return x }
@@ -820,7 +820,7 @@ class Point {
 Notice the syntax here:
 
 ```xtend
-   new(...params...) =  this(...paramsToOther...) {
+   constructor(...params...) =  this(...paramsToOther...) {
       body
    }
 ```
@@ -836,7 +836,7 @@ class Point {
     var x
     var y
 
-    new(_x, _y) {
+    constructor(_x, _y) {
         x = _x
         y = _y
     }
@@ -844,7 +844,7 @@ class Point {
 
 class Circle inherits Point {
     var r
-    new(_x, _y_, _r) = super(_x, _y) {
+    constructor(_x, _y_, _r) = super(_x, _y) {
         r = _r
     }
 }
@@ -874,7 +874,7 @@ class ImmutablePoint {
     val x
     val y
     
-    new(_x, _y) {
+    constructor(_x, _y) {
         x = _x
         y = _y
     }
@@ -904,7 +904,7 @@ object lassie inherits Dog("Lassie", 3) {
 }
 
 class Dog {
-   new(name, age) {
+   constructor(name, age) {
       // ...
    }
 }
