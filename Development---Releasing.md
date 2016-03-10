@@ -68,7 +68,7 @@ git pull
 
 # fix version in poms
 cd org.uqbar.project.wollok.releng
-mvn versions:set -DnewVersion=1.2.0
+mvn org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion=1.2.0
 cd ..
 git add .
 git ci -m "Releasing v1.2.0"
