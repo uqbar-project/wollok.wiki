@@ -102,9 +102,9 @@ git pull
 git merge master
 git push
 
-# change versions
+# change versions to the future one
 cd org.uqbar.project.wollok.releng
-mvn versions:set -DnewVersion=1.3.0-SNAPSHOT
+mvn org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion=1.3.0-SNAPSHOT
 cd ..
 ./changeVersions.sh "1.3.0"
 
