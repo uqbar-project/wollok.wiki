@@ -98,6 +98,7 @@ Example
 git co master
 git pull
 git co dev
+git pull
 git merge master
 git push
 
