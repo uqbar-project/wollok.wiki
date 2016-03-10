@@ -13,6 +13,7 @@ It's currently in a "work-in-progress" state, so please be patient :P Eventually
 * [[1.2 Buddha|Wollok-v1.2-Buddha]]
 * [[1.3 Confucius|Wollok-v1.3-Confucius]]
 * [[1.4 Diderot|Wollok-v1.4-Diderot]]
+* 1.5 E
 
 # The (possible) future of Wollok
 
