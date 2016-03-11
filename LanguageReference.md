@@ -331,11 +331,11 @@ messageName(param1, param2)        // missing the object (receiver of the messag
 object.messageName                 // missing parenthesis
 ```
 
-## This ##
+## Self ##
 
 So, what if I'm in an object and I want to send a message to myself to reuse an already existent method ?
 
-Then there's a special keyword to refer to yourself (object) called **this**
+Then there's a special keyword to refer to yourself (object) called **self**
 
 ```xtend
 val aBird = object {
@@ -351,8 +351,8 @@ val aBird = object {
     }
     // NEW ONE 
     method flyAndThenEat(metersToFly, gramsToEat) {
-        this.fly(metersToFly)
-        this.eat(gramsToEat)
+        self.fly(metersToFly)
+        self.eat(gramsToEat)
     }
 }
 
@@ -408,11 +408,11 @@ The **if** expression allows you evaluate a boolean condition and then perform d
 For example:
 
 ```xtend
-if (this.isRaining()) {
-    this.goHome(this.getCar())
+if (self.isRaining()) {
+    self.goHome(self.getCar())
 }
 else 
-    this.goHome(this.getByke())
+    self.goHome(self.getByke())
 ```
 
 This is what we call using the "if" as a control flow.
@@ -422,8 +422,8 @@ Besides this usage, in Wollok the "if" is not actually a statement (controlling 
 So you can also use it in this other form:
 
 ```xtend
-val transport = if (this.isRaining()) this.getCar() else this.getByke()
-this.goHome(transport)
+val transport = if (self.isRaining()) self.getCar() else self.getByke()
+self.goHome(transport)
 ```
 
 # Collections #
@@ -677,7 +677,7 @@ class Bird {
         energy -= 2 + meters
     }
     method eat(food) {
-        energy += this.energyGain(food)
+        energy += self.energyGain(food)
     }
 
     method energyGain(food) {
@@ -809,7 +809,7 @@ class Point {
         x = _x
         y = _y
     }
-    constructor(p) = this(p.getX(), p.getY()) {
+    constructor(p) = self(p.getX(), p.getY()) {
        // some behaviour here
     }
     method getX() { return x }
@@ -820,7 +820,7 @@ class Point {
 Notice the syntax here:
 
 ```xtend
-   constructor(...params...) =  this(...paramsToOther...) {
+   constructor(...params...) =  self(...paramsToOther...) {
       body
    }
 ```
@@ -1237,7 +1237,7 @@ package classes.natives {
 		method aNativeMethod() native
 		
 		method uppercased() {
-			return this.aNativeMethod().toUpperCase()
+			return self.aNativeMethod().toUpperCase()
 		} 
 	}
 
@@ -1361,7 +1361,7 @@ class MyNativeWithAccessToObject {
    var delta = 100
 	
    new(WollokObject obj) {
-      this.obj = obj
+      self.obj = obj
    }
 	
    def lifeMeaning() {
