@@ -40,10 +40,10 @@ age = 11
 age = age + 1
 ```
 
-A **Value** is a reference which is initialized to point to an object, and which cannot be redirected (changed) to point to another object. It's kind of a "constant reference", always pointing to the same object, but it's not a "constant" as meant in some other languages due to the fact that the referenced object might change its own state.
+A **Constant** is a reference which is initialized to point to an object, and which cannot be redirected (changed) to point to another object. It's kind of a "constant reference", always pointing to the same object, but it's not a "constant" as meant in some other languages due to the fact that the referenced object might change its own state.
 
 ```xtend
-val adultAge = 21
+const adultAge = 21
 
 adultAge = 18  // THIS WON'T COMPILE !
 ```
@@ -58,7 +58,7 @@ There are three kinds of comments:
 Samples:
 
 ```xtend
-val adultAge = 21   // a single line comment
+const adultAge = 21   // a single line comment
 
 /*
  multiple lines
@@ -77,7 +77,7 @@ Numbers are immutable objects, but they understand several messages that can ret
 
 
 ```xtend
-val a = 1
+const a = 1
 var b = a + 10  // add
 b = b - 1       // substract
 b = b * 2       // multiply
@@ -107,15 +107,15 @@ Again these are immutable objects, but they understand some operations that are 
 
 
 ```xtend
-val fact = true and true
-val isTrue = true
-val isFalse = false
+const fact = true and true
+const isTrue = true
+const isFalse = false
 
-val willBeFalse = isTrue and isFalse
+const willBeFalse = isTrue and isFalse
 
-val willBeTrue = isTrue or isFalse
+const willBeTrue = isTrue or isFalse
 
-val willBeTrue = not false
+const willBeTrue = not false
 ```
 
 There are also special symbols for the three operations which can be used instead, if you find yourself more comfortable with them (coming from languages like C, or java):
@@ -133,15 +133,15 @@ Strings can be delimited either with single or double quotes.
 
 
 ```xtend
-val aString = "hello"
-val another = 'world'
+const aString = "hello"
+const another = 'world'
 ```
 
 They are also immutable objects, but support operations which returns new strings, like concatenating them.
 
 
 ```xtend
-val helloWorld = aString + another + " !"
+const helloWorld = aString + another + " !"
 ```
 
 ## Equality Expressions ##
@@ -149,14 +149,14 @@ val helloWorld = aString + another + " !"
 The following expressions are meant to compare objects and are evaluated to boolean values:
 
 ```xtend
-val one = 1
-val two = 2
+const one = 1
+const two = 2
 
-val willBeFalse = (1 == 2)
+const willBeFalse = (1 == 2)
 
-val willBeTrue = one == 1
+const willBeTrue = one == 1
 
-val willBeTrue = (1 != 2)
+const willBeTrue = (1 != 2)
 ```
 
 * == tells us whether the two objects **are equal**
@@ -170,10 +170,10 @@ There are also expressions to compare objects (commonly numbers)
 
 
 ```xtend
-val willBeTrue = 23 < 24      // lesser than
-val willBeTrue = 23 <= 24     // lesser or equals than
-val willBeTrue = 24 > 10      // greater than
-val willBeTrue = 24 >= 10     // greater or equals than
+const willBeTrue = 23 < 24      // lesser than
+const willBeTrue = 23 <= 24     // lesser or equals than
+const willBeTrue = 24 > 10      // greater than
+const willBeTrue = 24 >= 10     // greater or equals than
 ```
 They don't need further explanation.
 
@@ -205,7 +205,7 @@ Instead you can assign the resulting object to a new variable (or an existing on
 Therefore having more control on the object's scope.
 
 ```xtend
-val myObject = object {
+const myObject = object {
     // code here
 }
 console.println(myObject)
@@ -224,13 +224,13 @@ Within the object's braces we can define methods. For example we will represent 
 
 
 ```xtend
-val aBird = object {
+const aBird = object {
     method fly(meters) {
         return 'flyed ' + meters +  ' meters'
     }
 }
 
-val result = aBird.fly(23)
+const result = aBird.fly(23)
 console.println(result)
 ```
 
@@ -244,7 +244,7 @@ Also in case the method returns a value you MUST explicitly write a **return** s
 There's a shortcut for simple methods which return values.
 
 ```xtend
-val aBird = object {
+const aBird = object {
     method fly(meters) = 'flyed ' + meters +  ' meters'
 }
 ```
@@ -260,7 +260,7 @@ One will probably use this syntax for short methods which computes simple values
 Our bird doesn't do much so far. We will add "state" to it, in the form of instance variables. And some methods that will mutate that state.
 
 ```xtend
-val aBird = object {
+const aBird = object {
     var energy = 0
     method fly(meters) {
         energy -= 2 + meters
@@ -289,7 +289,7 @@ aBird.energy
 Instead, if you want to access the bird's energy, the object must publish that information via a new method.
 
 ```xtend
-val aBird = object {
+const aBird = object {
     var energy = 0
     method fly(meters) {
         energy -= 2 + meters
@@ -305,7 +305,7 @@ val aBird = object {
 aBird.fly(23)
 aBird.eat(10)
 
-val e = aBird.getEnergy()
+const e = aBird.getEnergy()
 ```
 
 # Messages #
@@ -338,7 +338,7 @@ So, what if I'm in an object and I want to send a message to myself to reuse an 
 Then there's a special keyword to refer to yourself (object) called **self**
 
 ```xtend
-val aBird = object {
+const aBird = object {
     var energy = 0
     method fly(meters) {
         energy -= 2 + meters
@@ -369,7 +369,7 @@ This means that if two objects understand the same messages, then nothing else i
 For example, we'll change our Bird in order to add the concept of Food, instead of just eating some grams (number).
 
 ```xtend
-val aBird = object {
+const aBird = object {
     var energy = 0
     method fly(meters) {
         energy -= 2 + meters
@@ -387,11 +387,11 @@ Here a "food" then is any object that understands the "energy" message, and retu
 Then we can have two other objects representing specific food:
 
 ```xtend
-val birdseed = object {
+const birdseed = object {
     method energy() { return 5 } 
 }
 
-val rice = object {
+const rice = object {
     method energy() { return 2 }
 }
 
@@ -422,7 +422,7 @@ Besides this usage, in Wollok the "if" is not actually a statement (controlling 
 So you can also use it in this other form:
 
 ```xtend
-val transport = if (self.isRaining()) self.getCar() else self.getByke()
+const transport = if (self.isRaining()) self.getCar() else self.getByke()
 self.goHome(transport)
 ```
 
@@ -438,7 +438,7 @@ The syntax is:
 For example
 
 ```xtend
-val numbers = [2, 23, 25]
+const numbers = [2, 23, 25]
 
 numbers.size() == 3   // true !
 numbers.contains(23)  // true !
@@ -462,7 +462,7 @@ There's also a literal for **Set** objects. Which is an Collection without dupli
 The syntax is
 
 ```xtend
-val numbers = #{2, 23, 25}
+const numbers = #{2, 23, 25}
 ```
 
 Notice that it uses _curly braces_
@@ -479,8 +479,8 @@ Here is an example:
 
 
 ```xtend
-val helloWorld = { "helloWorld" }
-val response = helloWorld.apply()		
+const helloWorld = { "helloWorld" }
+const response = helloWorld.apply()		
 
 response == "helloWorld"      // true
 ```
@@ -490,8 +490,8 @@ The first line defines a closure that doesn't take any parameter. The second one
 Here is one that receives a parameter:
 
 ```xtend
-val helloWorld = { to => "hello " + to }
-val response = helloWorld.apply("world")
+const helloWorld = { to => "hello " + to }
+const response = helloWorld.apply("world")
 
 response == "hello world"      // true
 ```
@@ -508,7 +508,7 @@ Here is a silly example:
 
 ```xtend
 var to = "world"
-val helloWorld = { "hello " + to }
+const helloWorld = { "hello " + to }
 			
 helloWorld.apply() == "hello world"      // true
 		
@@ -528,7 +528,7 @@ As many other languages, Wollok provides rich collection messages to operate wit
 For example, in order to perform a given logic on each element, the **forEach** method is available:
 
 ```xtend
-val numbers = [23, 2, 1]
+const numbers = [23, 2, 1]
 
 var sum = 0
 numbers.forEach({ n => sum += n })
@@ -547,7 +547,7 @@ To evaluate if all elements comply a given condition, there's a "forAll"
 
 
 ```xtend
-val numbers = [23, 2, 1]
+const numbers = [23, 2, 1]
 			
 var allPositives = numbers.forAll { n => n > 0 }
 
@@ -557,7 +557,7 @@ allPositives == true      // true
 **filter** returns a new collection which only has the elements that are evaluated to true.
 
 ```xtend
-val numbers = [23, 2, 1]
+const numbers = [23, 2, 1]
 			
 var greaterThanOneElements = numbers.filter { n | n > 1 }
 	
@@ -568,7 +568,7 @@ greaterThanOneElements.size() == 2      // TRUE
 **map** returns a new collection whose elements are the result of performing a trasnformation on each element of the original collection through the given closure.
 
 ```xtend
-val numbers = [10, 20, 30]
+const numbers = [10, 20, 30]
 			
 var halfs = numbers.map { n => n / 2 }
 	
@@ -605,7 +605,7 @@ Then you create new objects by instantiating the class
 
 
 ```xtend
-val aBird = new Bird()
+const aBird = new Bird()
 aBird.fly(23)
 ```
 
@@ -627,7 +627,7 @@ class SwimmingBird inherits Bird {
    }
 }
 
-val aBird = new SwimmingBird()
+const aBird = new SwimmingBird()
 aBird.swim(10)
 aBird.fly(50)
 ```
@@ -730,7 +730,7 @@ class Point {
 
 Now you can do this:
 ```xtend
-   val p = new Point(2, 1)
+   const p = new Point(2, 1)
 ```
 
 ### Default Constructor ###
@@ -753,7 +753,7 @@ class Point {
 
 That's why in both cases this works fine
 ```xtend
-   val p = new Point()
+   const p = new Point()
 ```
 
 Once you specify one constructor then you are on your own, and there are no implicit constructors anymore.
@@ -871,8 +871,8 @@ Here is an example:
 
 ```xtend
 class ImmutablePoint {
-    val x
-    val y
+    const x
+    const y
     
     constructor(_x, _y) {
         x = _x
@@ -937,10 +937,10 @@ package birds {
 Then:
 
 ```xtend
-    val plane = new Plane()
-    val bird = new Bird()
+    const plane = new Plane()
+    const bird = new Bird()
 
-    val flyingObjects = [ plane, bird ]
+    const flyingObjects = [ plane, bird ]
 
     flyingObjects.forEach { o => o.fly() }
 ```
@@ -953,13 +953,13 @@ Still our compiler is able to check whether the message sending is valid.
 Now, besides classes, there could be polymorphism between classes and objects.
 Examples
 ```xtend
-    val boomerang = object {
+    const boomerang = object {
           method fly(to) {
                // ... goes, and then goes back here
           }
     }
 
-    val flyingObjects = [ plane, bird, boomerang ]
+    const flyingObjects = [ plane, bird, boomerang ]
 
     flyingObjects.forEach { o |  o.fly() }
 
@@ -1068,8 +1068,8 @@ For example (in Wollok this would be actually implemented in different files, si
        method swimg() { ... }
    }
 
-   val bird = new Bird()
-   val duck = new SwimmingBird()
+   const bird = new Bird()
+   const duck = new SwimmingBird()
 
    class Superman() {
        method fly() { ... }
@@ -1165,7 +1165,7 @@ Here is a sample code to catch an exception:
 
 ```xtend
 program p {
-	val a = new A()
+	const a = new A()
 	var counter = 0
 
 	try {
@@ -1271,8 +1271,8 @@ Here is a sample usage for this case:
 import wollok.classes.natives.MyNative
 
 program nativeSample {
-	val obj = new MyNative()
-	val response = obj.aNativeMethod()
+	const obj = new MyNative()
+	const response = obj.aNativeMethod()
 	
 	console.println(response)            // SHOWS: Native hello message!
 	
@@ -1305,7 +1305,7 @@ package wollok.lib
 //...
 
 class ConsoleObject {
-	val reader = new BufferedReader(new InputStreamReader(System.in))
+	const reader = new BufferedReader(new InputStreamReader(System.in))
 
 	def println(Object obj) {
 		WollokInterpreter.getInstance().getConsole().logMessage("" + obj);
@@ -1316,7 +1316,7 @@ class ConsoleObject {
 	}
 
 	def readInt() {
-		val line = reader.readLine
+		const line = reader.readLine
 		Integer.parseInt(line)
 	}
 }
@@ -1357,7 +1357,7 @@ class MyNativeWithAccessToObject {
 Then **xtend-side**
 ```xtend
 class MyNativeWithAccessToObject {
-   val WollokObject obj
+   const WollokObject obj
    var delta = 100
 	
    new(WollokObject obj) {
