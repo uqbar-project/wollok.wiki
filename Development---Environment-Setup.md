@@ -35,7 +35,7 @@ git clone https://github.com/uqbar-project/wollok.git
 * Switch to "dev" branch, which is our main development branch. We don't directly modify the "master" branch
 
 ```bash
-git co dev
+git checkout dev
 ```
 
 Then run perform a maven build to run all the tests and make sure it all runs fine
