@@ -91,4 +91,11 @@ But, what happens if you want to map a method with a different name in Java? And
 | --- | --- |
 | `method <(_aDate) native` | `@NativeMessage("<")` <br> `def lessThan(WDate aDate) {` |
 
+NativeMessage annotation needs the name of the wollok method, then Wollok Interpreter is able to find the correct native method implementation for a wollok object.
+
+Just to clarify: if you don't change the wollok method name, you don't need to use @NativeMessage.
+
+# Returning and receiving Wollok Objects and Natives
+
+
 
