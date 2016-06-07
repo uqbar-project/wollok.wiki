@@ -95,6 +95,36 @@ NativeMessage annotation needs the name of the wollok method, then Wollok Interp
 
 Just to clarify: if you don't change the wollok method name, you don't need to use @NativeMessage.
 
+# Constructors
+How should I define a constructor? Well, if you model a **wollok wko** object is already instantiated and you can jump to next section.
+
+## Wollok class
+A Wollok class should define its own constructors. Let's take a look into WDate wollok definition in wollok.wlk:
+
+``` java
+class WDate {
+    constructor()
+    constructor(_day, _month, _year) { self.initialize(_day, _month, _year) }
+    method initialize(_day, _month, _year) native
+```
+
+So, users can instantiate wollok dates these ways:
+
+``` java
+const el2001 = new WDate(4, 5, 2001)
+const hoy = new WDate()
+``` 
+
+Native objects have instead 3 possible constructors:
+
+``` java
+new()
+new(WollokObject)  // here you can access wollok object (referenced as el2001 or hoy)
+new(WollokObject, WollokInterpreter)   // interpreter allows you to evaluate a wollok expression
+``` java
+
+First
+
 # Returning and receiving Wollok Objects and Natives
 
 
