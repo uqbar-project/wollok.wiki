@@ -81,15 +81,14 @@ You can see here the real implementation of forEach method
 ## Native methods in depth
 Every wollok "native" method has its corresponding native implementation in Java/Xtend/etc.
 
-wollok.wlk - Wollok Range class | Range.xtend
------------- | -------------
-method forEach(closure) native | def void forEach(WollokObject proc) { 
+| wollok.wlk - Wollok Range class | Range.xtend |
+| --- | --- |
+| `method forEach(closure) native` | `def void forEach(WollokObject proc) {` |
 
 But, what happens if you want to map a method with a different name in Java? And what if you want to use a reserved Java word or symbol? Then you can use @NativeMessage annotation, like in < message for WDates:
 
-wollok.wlk - Wollok WDate class | WDate.xtend
------------- | -------------
-method <(_aDate) native | @NativeMessage("<")
-	def lessThan(WDate aDate) {
+| wollok.wlk - Wollok WDate class | WDate.xtend |
+| --- | --- |
+| `method <(_aDate) native` | `@NativeMessage("<")` `def lessThan(WDate aDate) {` |
 
 
