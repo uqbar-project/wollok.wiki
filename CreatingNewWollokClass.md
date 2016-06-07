@@ -119,8 +119,12 @@ Native objects have instead 3 possible constructors:
 
 ``` java
 new()
-new(WollokObject)  // here you can access wollok object (referenced as el2001 or hoy)
-new(WollokObject, WollokInterpreter)   // interpreter allows you to evaluate a wollok expression
+new(WollokObject)  
+     // here you can access wollok object 
+     // (referenced in Wollok as el2001 or hoy)
+new(WollokObject, WollokInterpreter)   
+     // interpreter allows you to evaluate 
+     // a wollok expression
 ``` 
 
 First
