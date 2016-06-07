@@ -2,7 +2,7 @@ So, I want to define a new class. What should I do?
 
 # Define a Wollok class/object
 
-Edit wollok.wlk file in project org.uqbar.project.wollok.lib, source folder src.
+Edit [wollok.wlk](https://github.com/uqbar-project/wollok/blob/dev/org.uqbar.project.wollok.lib/src/wollok.wlk)  file in project org.uqbar.project.wollok.lib, source folder src.
 Let's suppose you want to define a **Range** class. Choose a name, like Range. Then you have to think
 * whether you will use a native class behind
 * or if you want to define a pure Wollok class/object
