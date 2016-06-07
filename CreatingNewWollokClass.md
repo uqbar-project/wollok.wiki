@@ -33,7 +33,7 @@ The latter option is easy to implement...
 Here you define
 * a Wollok class
 * references named start and end
-* methods like map, internalToSmartString and 2-params constructor
+* methods like map, internalToSmartString and a 2-params constructor
 
 # Native methods
 For certain methods awkward to implement, like forEach, you can use native clause:
@@ -43,4 +43,38 @@ For certain methods awkward to implement, like forEach, you can use native claus
 ```
 
 There should be a corresponding Range class in WDK (see below).
+
+# Native classes in WDK Lib
+Project org.uqbar.project.wollok.lib has several packages
+* wollok.lang
+* wollok.lib
+
+There you can code a Range class, in Java/Xtend/any JVM language.
+
+package wollok.lang has this definition of Range.xtend
+
+``` java
+/**
+ * 
+ * @author jfernandes
+ */
+class Range extends AbstractJavaWrapper<IntegerRange> {
+	
+	new(WollokObject obj, WollokInterpreter interpreter) {
+		super(obj, interpreter) 
+	}
+	
+	def void forEach(WollokObject proc) {
+		val c = (proc.getNativeObject(CLOSURE) as Closure)
+		initWrapped.forEach[e| c.doApply(e.javaToWollok) ]
+	}
+	
+	def initWrapped() {
+		if (wrapped == null)
+			wrapped = new IntegerRange(obj.resolve("start").wollokToJava(Integer) as Integer, obj.resolve("end").wollokToJava(Integer) as Integer)
+		wrapped
+	}
+	
+}
+``` java
 
