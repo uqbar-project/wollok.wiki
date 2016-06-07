@@ -8,7 +8,7 @@ Let's suppose you want to define a **Range** class. Choose a name, like Range. T
 * or if you want to define a pure Wollok class/object
 
 # Wollok classes, references and methods
-The latter option is easy to implement...
+The latter option is easy to implement... Go to [wollok.wlk](https://github.com/uqbar-project/wollok/blob/dev/org.uqbar.project.wollok.lib/src/wollok.wlk) and write your definition
 
 ``` java
 	/**
@@ -76,5 +76,4 @@ class Range extends AbstractJavaWrapper<IntegerRange> {
 	}
 	
 }
-``` java
-
+```
