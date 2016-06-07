@@ -83,4 +83,8 @@ Every wollok "native" method has its corresponding native implementation in Java
 
 wollok.wlk - Wollok Range class | Range.xtend
 ------------ | -------------
-``` java method forEach(closure) native ``` | ``` java def void forEach(WollokObject proc) { ```
+``` java 
+method forEach(closure) native 
+``` | ``` java 
+def void forEach(WollokObject proc) { 
+```
