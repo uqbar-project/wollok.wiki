@@ -36,7 +36,7 @@ Here you define
 * methods like map, internalToSmartString and a 2-params constructor
 
 # Native methods
-For certain methods awkward to implement, like forEach, you can use native clause:
+For certain methods awkward to implement, like forEach, you can use native clause in [wollok.wlk](https://github.com/uqbar-project/wollok/blob/dev/org.uqbar.project.wollok.lib/src/wollok.wlk):
 
 ``` java
 		method forEach(closure) native
@@ -60,9 +60,7 @@ package wollok.lang has this definition of Range.xtend
  */
 class Range extends AbstractJavaWrapper<IntegerRange> {
 	
-	new(WollokObject obj, WollokInterpreter interpreter) {
-		super(obj, interpreter) 
-	}
+        ...
 	
 	def void forEach(WollokObject proc) {
 		val c = (proc.getNativeObject(CLOSURE) as Closure)
@@ -74,6 +72,17 @@ class Range extends AbstractJavaWrapper<IntegerRange> {
 			wrapped = new IntegerRange(obj.resolve("start").wollokToJava(Integer) as Integer, obj.resolve("end").wollokToJava(Integer) as Integer)
 		wrapped
 	}
+
 	
 }
 ```
+You can see here the real implementation of forEach method
+
+## Native methods in depth
+Every wollok "native" method has its corresponding native implementation in Java/Xtend/etc.
+
+``` java
+wollok.wlk - Wollok Range class             Range.xtend
+method forEach(closure) native     =======  def void forEach(WollokObject proc) {
+```
+
