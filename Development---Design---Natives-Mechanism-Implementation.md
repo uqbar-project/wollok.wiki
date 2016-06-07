@@ -6,6 +6,8 @@ A native method is one that is not implemented in wollok code, but in a native w
 
 Currently that means in **java** (or any other JVM bytecode compatible language).
 
+If you want to define a new Wollok class/object please refer to [this page].
+
 For more info on how to **use** native objects refer to the [Language Reference - Natives](https://github.com/uqbar-project/wollok/wiki/LanguageReference#natives)
 
 Here we will discuss the internal details of the interpreter to implement natives and not how to use them.
