@@ -89,6 +89,6 @@ But, what happens if you want to map a method with a different name in Java? And
 
 | wollok.wlk - Wollok WDate class | WDate.xtend |
 | --- | --- |
-| `method <(_aDate) native` | `@NativeMessage("<")` `def lessThan(WDate aDate) {` |
+| `method <(_aDate) native` | `@NativeMessage("<")`           `def lessThan(WDate aDate) {` |
 
 
