@@ -31,12 +31,12 @@ The latter option is easy to implement... Go to [wollok.wlk](https://github.com/
 ``` 
 
 Here you define
-* a Wollok class
-* references named start and end
-* methods like map, internalToSmartString and a 2-params constructor
+* a Wollok class (or object)
+* references named start & end
+* methods like map, internalToSmartString & a 2-params constructor
 
 # Native methods
-For certain methods awkward to implement, like forEach, you can use native clause in [wollok.wlk](https://github.com/uqbar-project/wollok/blob/dev/org.uqbar.project.wollok.lib/src/wollok.wlk):
+Certain methods are awkward to implement, like forEach. Then you can use native clause in [wollok.wlk](https://github.com/uqbar-project/wollok/blob/dev/org.uqbar.project.wollok.lib/src/wollok.wlk):
 
 ``` java
 		method forEach(closure) native
