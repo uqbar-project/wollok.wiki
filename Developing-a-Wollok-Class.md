@@ -85,7 +85,7 @@ Every wollok "native" method has its corresponding native implementation in Java
 | --- | --- |
 | `method forEach(closure) native` | `def void forEach(WollokObject proc) {` |
 
-But, what happens if you want to map a method with a different name in Java? And what if you want to use a reserved Java word or symbol? Then you can use @NativeMessage annotation, like in < message for WDates:
+But, what happens if you want to map a method with a different name in Java? And what if you want to use a Java reserved word or symbol? Then you can use @NativeMessage annotation, like in < message for WDates:
 
 | wollok.wlk - Wollok WDate class | WDate.xtend |
 | --- | --- |
