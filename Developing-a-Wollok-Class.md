@@ -115,7 +115,7 @@ const el2001 = new WDate(4, 5, 2001)
 const hoy = new WDate()
 ``` 
 
-Native objects have instead 3 possible constructors:
+Native objects have 3 possible constructors:
 
 ``` java
 new()
