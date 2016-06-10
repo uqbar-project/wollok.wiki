@@ -212,7 +212,7 @@ console.println(myObject)
 ```
 
 Of course this is a very silly example, since this object won't understand any message. It's an "empty object".
-You will see this in the console
+You will see this in the console:
 
 ```
 anObject{}
@@ -252,7 +252,7 @@ const aBird = object {
 Notice that the return keyword is not necessary here. And also there are no curly braces for the method body.
 Instead there's a = symbol, which means that the return value will be the evaluation of the right part of the method.
 
-One will probably use this syntax for short methods which computes simple values
+One will probably use this syntax for short methods which compute simple values.
 
 
 ## Instance Variables ##
@@ -275,11 +275,11 @@ aBird.eat(10)
 ```
 
 Instance references are declared in an object, right before the first method.
-As any other references we already saw, it can be either a **var** or a **val** (variable or constant).
+As any other references we already saw, it can be either a **var** or a **const** (variable or constant).
 
 **All instance references are only visible to code that's inside this object**. That means its methods.
 
-This is not valid
+This is not valid:
 
 
 ```xtend
@@ -313,7 +313,7 @@ const e = aBird.getEnergy()
 OOP means objects, but most important, it means **messages**!
 So, in Wollok (almost) everything you do is sending messages to objects.
 
-We saw that those object could have methods within them that will get executed if someone sends a message to it.
+We saw that those objects could have methods within them that will get executed if someone sends a message to them.
 
 The syntax to send messages is always:
 
@@ -388,11 +388,11 @@ Then we can have two other objects representing specific food:
 
 ```xtend
 const birdseed = object {
-    method energy() { return 5 } 
+    method energy() = 5
 }
 
 const rice = object {
-    method energy() { return 2 }
+    method energy() = 2
 }
 
 aBird.eat(birdseed)
