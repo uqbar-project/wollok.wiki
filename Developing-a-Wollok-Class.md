@@ -102,7 +102,7 @@ How should I define a constructor? Well, if you model a **wollok wko** object is
 A Wollok class should define its own constructors. Let's take a look into WDate wollok definition in wollok.wlk:
 
 ``` java
-class WDate {
+class Date {
     constructor()
     constructor(_day, _month, _year) { self.initialize(_day, _month, _year) }
     method initialize(_day, _month, _year) native
@@ -111,27 +111,101 @@ class WDate {
 So, users can instantiate wollok dates these ways:
 
 ``` java
-const el2001 = new WDate(4, 5, 2001)
-const hoy = new WDate()
+const el2001 = new Date(4, 5, 2001)
+const hoy = new Date()
 ``` 
 
 Native objects have 3 possible constructors:
 
 ``` java
-new()
+new() { ... }
 
-new(WollokObject)  
+new(WollokObject obj) {
      // here you can access wollok object 
      // (referenced in Wollok as el2001 or hoy)
+     // in Range, you can access a Wollok reference like start or end...
+     obj.resolve("start").wollokToJava(Integer) as Integer 
 
-new(WollokObject, WollokInterpreter)   
+new(WollokObject obj, WollokInterpreter interpreter) {
      // interpreter allows you to evaluate 
      // a wollok expression
+     
 ``` 
 
-First
+## Conversions between Java and Wollok
 
-# Returning and receiving Wollok Objects and Natives
+When you pass a Wollok Date, how is it converted to a WDate object?
 
+You have to check WollokJavaConversions.xtend file, which handles bidirectional conversion in two methods:
 
+- wollokToJava()
+- convertJavaToWollok()
 
+### Wollok -> Java
+
+Lets see wollokToJava method:
+
+``` java
+	def static Object wollokToJava(Object o, Class<?> t) {
+		if(o == null) return null
+		if(t.isInstance(o)) return o
+		if(t == Object) return o
+
+		if (o.isNativeType(CLOSURE) && t == Function1)
+			return [Object a|((o as WollokObject).getNativeObject(CLOSURE) as Function1).apply(a)]
+		if (o.isNativeType(INTEGER) && (t == Integer || t == Integer.TYPE))
+			return ((o as WollokObject).getNativeObject(INTEGER) as JavaWrapper<Integer>).wrapped
+                ...
+		if (o.isNativeType(DATE)) {
+			return (o as WollokObject).getNativeObject(DATE)
+		}
+                ...
+		throw new RuntimeException('''Cannot convert parameter "«o»" of type «o.class.name» to type "«t.simpleName»""''')
+	}
+``` 
+
+Here you convert a Wollok Date into a WDate, the **native** type in Java (or Xtend, it makes no difference).
+
+Where do you put DATE, INTEGER, DOUBLE and other constants? In [WollokSDK.xtend](https://github.com/uqbar-project/wollok/blob/dev/org.uqbar.project.wollok/src/org/uqbar/project/wollok/sdk/WollokDSK.xtend):
+
+``` java
+public static val DATE = "wollok.lang.Date"
+``` 
+
+There is also another important definition: DefaultObjectNativeFactory.xtend
+
+``` java
+class DefaultNativeObjectFactory implements NativeObjectFactory {
+	// static public as a temporary "cut the refactor" method
+	public static val Map<String, String> transformations = #{
+		OBJECT -> "wollok.lang.WObject",
+                ...
+		NUMBER -> "wollok.lang.WNumber",
+		STRING -> "wollok.lang.WString",
+		BOOLEAN -> "wollok.lang.WBoolean",
+		DATE -> "wollok.lang.WDate"
+	}
+``` 
+
+Here you map a Wollok Date into a wollok.lang.WDate object.
+
+### Java -> Wollok
+
+And now we implement a multiple dispatch method in WollokJavaConversions ...
+
+``` java
+	def static WollokObject javaToWollok(Object o) {
+		if(o == null) return null
+		convertJavaToWollok(o)
+	}
+
+	def static dispatch WollokObject convertJavaToWollok(LocalDate o) { evaluator.newInstanceWithWrapped(DATE, o) }
+``` 
+
+What is evaluator? A message (sent to self/this) that returns an interpreter evaluator
+What does the evaluator do? Creates a new instance of a Wollok Date, wrapping a LocalDate inside.
+You must conform your class with an AbstractJavaWrapper, so you don't need to implement this method.
+
+``` java
+class WDate extends AbstractJavaWrapper<LocalDate> {
+``` 
