@@ -187,19 +187,6 @@ class DefaultNativeObjectFactory implements NativeObjectFactory {
 
 Here you map a Wollok Date into a wollok.lang.WDate object.
 
-## Manual conversion from Wollok to Java
-
-Let's take a look Range class, forEach method
-
-``` java
-def void forEach(WollokObject proc) {
-	val c = (proc.getNativeObject(CLOSURE) as Closure)
-	initWrapped.forEach[e| c.doApply(e.javaToWollok) ]
-}
-``` 
-
-You can convert a parameter manually, from WollokObject to Closure in this case, but it's a heavy process to do every time you receive an argument. So automatic conversion in WollokJavaConversions is the recommended way.
-
 ## Java -> Wollok
 
 And now we implement a multiple dispatch method in WollokJavaConversions ...
@@ -213,13 +200,27 @@ def static WollokObject javaToWollok(Object o) {
 def static dispatch WollokObject convertJavaToWollok(LocalDate o) { evaluator.newInstanceWithWrapped(DATE, o) }
 ``` 
 
-What is evaluator? A message (sent to self/this) that returns an interpreter evaluator
-What does the evaluator do? Creates a new instance of a Wollok Date, wrapping a LocalDate inside.
-You must conform your class with an AbstractJavaWrapper, so you don't need to implement this method.
+* What is evaluator? A message (sent to self/this) that returns an interpreter evaluator
+* What does the evaluator do? Creates a new instance of a Wollok Date, wrapping a LocalDate inside.
+* You must conform your class with an AbstractJavaWrapper, so you don't need to implement this method.
 
 ``` java
 class WDate extends AbstractJavaWrapper<LocalDate> {
 ``` 
+
+## Manual conversion from Wollok to Java
+
+Let's take a look Range class, forEach method
+
+``` java
+def void forEach(WollokObject proc) {
+	val c = (proc.getNativeObject(CLOSURE) as Closure)
+	initWrapped.forEach[e| c.doApply(e.javaToWollok) ]
+}
+``` 
+
+You can convert a parameter manually, from WollokObject to Closure in this case, but it's a heavy process to do every time you receive an argument. So automatic conversion in WollokJavaConversions is the recommended way.
+
 
 # Best practices
 
