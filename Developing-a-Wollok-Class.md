@@ -242,4 +242,4 @@ def plusDays(int days) {
 }
 ``` 
 
-- Don't try to return another type of object in a constructor method. For example, if you are constructing a Range, don't return a list.
+- Don't try to return another type of object in a constructor method. For example, if you are instantiating a Range, don't return a list.
