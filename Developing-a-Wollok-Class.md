@@ -187,6 +187,19 @@ class DefaultNativeObjectFactory implements NativeObjectFactory {
 
 Here you map a Wollok Date into a wollok.lang.WDate object.
 
+## Manual conversion from Wollok to Java
+
+Let's take a look again forEach definition
+
+``` java
+def void forEach(WollokObject proc) {
+	val c = (proc.getNativeObject(CLOSURE) as Closure)
+	initWrapped.forEach[e| c.doApply(e.javaToWollok) ]
+}
+``` 
+
+You can convert a parameter manually, from WollokObject to Closure in this case, but it's a heavy process to do in every method definition.
+
 ## Java -> Wollok
 
 And now we implement a multiple dispatch method in WollokJavaConversions ...
