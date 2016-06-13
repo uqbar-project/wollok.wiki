@@ -132,7 +132,7 @@ new(WollokObject obj, WollokInterpreter interpreter) {
      
 ``` 
 
-## Conversions between Java and Wollok
+# Conversions between Java and Wollok
 
 When you pass a Wollok Date, how is it converted to a WDate object?
 
@@ -141,7 +141,7 @@ You have to check WollokJavaConversions.xtend file, which handles bidirectional 
 - wollokToJava()
 - convertJavaToWollok()
 
-### Wollok -> Java
+## Wollok -> Java
 
 Lets see wollokToJava method:
 
@@ -189,7 +189,7 @@ class DefaultNativeObjectFactory implements NativeObjectFactory {
 
 Here you map a Wollok Date into a wollok.lang.WDate object.
 
-### Java -> Wollok
+## Java -> Wollok
 
 And now we implement a multiple dispatch method in WollokJavaConversions ...
 
@@ -208,4 +208,27 @@ You must conform your class with an AbstractJavaWrapper, so you don't need to im
 
 ``` java
 class WDate extends AbstractJavaWrapper<LocalDate> {
+``` 
+
+# Best practices
+
+- If you want a new Class, check if it is not already developed under a different name.
+- Try to define a Wollok implementation of a class, unless limitations are obvious
+- If benefits exceed costs, implement a native method. Try to delegate native implementation to Java or Xtends objects.
+- Never return a native object as a result of a native method:
+
+:fire:
+``` java
+	def plusDays(int days) { 
+		wrapped.plusDays(days)
+                new WDate(wrapped) // Don't do this
+	}
+``` 
+
+Instead, return a java object
+:+1: 
+``` java
+	def plusDays(int days) { 
+		wrapped.plusDays(days) // this returns a LocalDate, which will be converted in WollokJavaConversions
+	}
 ``` 
