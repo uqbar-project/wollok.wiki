@@ -42,14 +42,14 @@ Certain methods are awkward to implement, like forEach. Then you can use native 
 		method forEach(closure) native
 ```
 
-There should be a corresponding Range class in WDK (see below).
+There should be a corresponding [Range](https://github.com/uqbar-project/wollok/blob/dev/org.uqbar.project.wollok.lib/src/wollok/lang/Range.xtend) class in WDK (see below).
 
 # Native classes in WDK Lib
 Project org.uqbar.project.wollok.lib has several packages
 * wollok.lang
 * wollok.lib
 
-There you can code a Range class, in Java/Xtend/any JVM language.
+There you can code a [Range](https://github.com/uqbar-project/wollok/blob/dev/org.uqbar.project.wollok.lib/src/wollok/lang/Range.xtend) class, in Java/Xtend/any JVM language.
 
 package wollok.lang has this definition of Range.xtend
 
@@ -99,7 +99,7 @@ Just to clarify: if you don't change the wollok method name, you don't need to u
 How should I define a constructor? Well, if you model a **wollok wko** object is already instantiated and you can jump to next section.
 
 ## Wollok class
-A Wollok class should define its own constructors. Let's take a look into WDate wollok definition in wollok.wlk:
+A Wollok class should define its own constructors. Let's take a look into WDate wollok definition in [wollok.wlk](https://github.com/uqbar-project/wollok/blob/dev/org.uqbar.project.wollok.lib/src/wollok.wlk):
 
 ``` java
 class Date {
@@ -115,7 +115,7 @@ const el2001 = new Date(4, 5, 2001)
 const hoy = new Date()
 ``` 
 
-Native objects have 3 possible constructors:
+Native objects have 3 possible constructors in WDate.xtend:
 
 ``` java
 new() { ... }
@@ -136,7 +136,7 @@ new(WollokObject obj, WollokInterpreter interpreter) {
 
 When you pass a Wollok Date, how is it converted to a WDate object?
 
-You have to check WollokJavaConversions.xtend file, which handles bidirectional conversion in two methods:
+You have to check [WollokJavaConversions.xtend](https://github.com/uqbar-project/wollok/blob/dev/org.uqbar.project.wollok/src/org/uqbar/project/wollok/interpreter/nativeobj/WollokJavaConversions.xtend) file, which handles bidirectional conversion in two methods:
 
 - wollokToJava()
 - convertJavaToWollok()
@@ -232,3 +232,5 @@ Instead, return a java object
 		wrapped.plusDays(days) // this returns a LocalDate, which will be converted in WollokJavaConversions
 	}
 ``` 
+
+- Don't try to return another type of object in a constructor method. For example, if you are constructing a Range, don't return a list.
