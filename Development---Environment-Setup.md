@@ -80,3 +80,8 @@ To fix that configure the Run Configuration for the test adding the following JV
 ```
 -Duser.language=en -Duser.country=US -Dnl=
 ```
+
+# Running an embedded Wollok environment
+
+If you want to test Wollok environment from a User point of view, go to org.uqbar.project.wollok.ui, open plugin.xml file and...
+
