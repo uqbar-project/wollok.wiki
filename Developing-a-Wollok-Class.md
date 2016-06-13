@@ -189,7 +189,7 @@ Here you map a Wollok Date into a wollok.lang.WDate object.
 
 ## Manual conversion from Wollok to Java
 
-Let's take a look again forEach definition
+Let's take a look Range class, forEach method
 
 ``` java
 def void forEach(WollokObject proc) {
@@ -198,7 +198,7 @@ def void forEach(WollokObject proc) {
 }
 ``` 
 
-You can convert a parameter manually, from WollokObject to Closure in this case, but it's a heavy process to do in every method definition.
+You can convert a parameter manually, from WollokObject to Closure in this case, but it's a heavy process to do every time you receive an argument. So automatic conversion in WollokJavaConversions is the recommended way.
 
 ## Java -> Wollok
 
