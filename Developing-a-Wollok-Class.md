@@ -11,23 +11,22 @@ Let's suppose you want to define a **Range** class. Choose a name, like Range. T
 The latter option is easy to implement... Go to [wollok.wlk](https://github.com/uqbar-project/wollok/blob/dev/org.uqbar.project.wollok.lib/src/wollok.wlk) and write your definition
 
 ``` java
-	/**
-	 * @author jfernandes
-	 * @since 1.3
-	 */
-	class Range {
-		const start
-		const end
-		constructor(_start, _end) { start = _start ; end = _end }
+/**
+ * @since 1.3
+ */
+class Range {
+	const start
+	const end
+	constructor(_start, _end) { start = _start ; end = _end }
 		
-		method map(closure) {
-			const l = []
-			self.forEach{e=> l.add(closure.apply(e)) }
-			return l
-		}
-		
-		override method internalToSmartString(alreadyShown) = start.toString() + ".." + end.toString()
+	method map(closure) {
+		const l = []
+		self.forEach{e=> l.add(closure.apply(e)) }
+		return l
 	}
+	
+	override method internalToSmartString(alreadyShown) = start.toString() + ".." + end.toString()
+}
 ``` 
 
 Here you define
@@ -59,7 +58,6 @@ package wollok.lang has this definition of Range.xtend
  * @author jfernandes
  */
 class Range extends AbstractJavaWrapper<IntegerRange> {
-	
         ...
 	
 	def void forEach(WollokObject proc) {
@@ -146,22 +144,22 @@ You have to check [WollokJavaConversions.xtend](https://github.com/uqbar-project
 Lets see wollokToJava method:
 
 ``` java
-	def static Object wollokToJava(Object o, Class<?> t) {
-		if(o == null) return null
-		if(t.isInstance(o)) return o
-		if(t == Object) return o
+def static Object wollokToJava(Object o, Class<?> t) {
+	if(o == null) return null
+	if(t.isInstance(o)) return o
+	if(t == Object) return o
 
-		if (o.isNativeType(CLOSURE) && t == Function1)
-			return [Object a|((o as WollokObject).getNativeObject(CLOSURE) as Function1).apply(a)]
-		if (o.isNativeType(INTEGER) && (t == Integer || t == Integer.TYPE))
-			return ((o as WollokObject).getNativeObject(INTEGER) as JavaWrapper<Integer>).wrapped
-                ...
-		if (o.isNativeType(DATE)) {
-			return (o as WollokObject).getNativeObject(DATE)
-		}
-                ...
-		throw new RuntimeException('''Cannot convert parameter "«o»" of type «o.class.name» to type "«t.simpleName»""''')
+	if (o.isNativeType(CLOSURE) && t == Function1)
+		return [Object a|((o as WollokObject).getNativeObject(CLOSURE) as Function1).apply(a)]
+	if (o.isNativeType(INTEGER) && (t == Integer || t == Integer.TYPE))
+		return ((o as WollokObject).getNativeObject(INTEGER) as JavaWrapper<Integer>).wrapped
+        ...
+	if (o.isNativeType(DATE)) {
+		return (o as WollokObject).getNativeObject(DATE)
 	}
+        ...
+	throw new RuntimeException('''Cannot convert parameter "«o»" of type «o.class.name» to type "«t.simpleName»""''')
+}
 ``` 
 
 Here you convert a Wollok Date into a WDate, the **native** type in Java (or Xtend, it makes no difference).
@@ -194,12 +192,12 @@ Here you map a Wollok Date into a wollok.lang.WDate object.
 And now we implement a multiple dispatch method in WollokJavaConversions ...
 
 ``` java
-	def static WollokObject javaToWollok(Object o) {
-		if(o == null) return null
-		convertJavaToWollok(o)
-	}
+def static WollokObject javaToWollok(Object o) {
+	if(o == null) return null
+	convertJavaToWollok(o)
+}
 
-	def static dispatch WollokObject convertJavaToWollok(LocalDate o) { evaluator.newInstanceWithWrapped(DATE, o) }
+def static dispatch WollokObject convertJavaToWollok(LocalDate o) { evaluator.newInstanceWithWrapped(DATE, o) }
 ``` 
 
 What is evaluator? A message (sent to self/this) that returns an interpreter evaluator
@@ -215,22 +213,19 @@ class WDate extends AbstractJavaWrapper<LocalDate> {
 - If you want a new Class, check if it is not already developed under a different name.
 - Try to define a Wollok implementation of a class, unless limitations are obvious
 - If benefits exceed costs, implement a native method. Try to delegate native implementation to Java or Xtends objects.
-- Never return a native object as a result of a native method:
-
-:fire:
+- Never return a native object as a result of a native method :fire: 
 ``` java
-	def plusDays(int days) { 
-		wrapped.plusDays(days)
-                new WDate(wrapped) // Don't do this
-	}
+def plusDays(int days) { 
+	wrapped.plusDays(days)
+        new WDate(wrapped) // Don't do this
+}
 ``` 
 
-Instead, return a java object
-:+1: 
+Instead, return a java object :+1: 
 ``` java
-	def plusDays(int days) { 
-		wrapped.plusDays(days) // this returns a LocalDate, which will be converted in WollokJavaConversions
-	}
+def plusDays(int days) { 
+	wrapped.plusDays(days) // this returns a LocalDate, which will be converted in WollokJavaConversions
+}
 ``` 
 
 - Don't try to return another type of object in a constructor method. For example, if you are constructing a Range, don't return a list.
