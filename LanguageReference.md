@@ -1164,6 +1164,21 @@ Notices that you cannot throw any object. They must be instances of a **wollok.l
 Here is a sample code to catch an exception:
 
 ```xtend
+try {
+	a.m1()
+	assert.fail("Should have thrown exception")
+}	
+catch e {
+	// ok !
+	assert.equals("hello you see", e.getMessage())
+}
+```
+In this case we don't mind the exception type. So we just declare a name for the exception.
+It will catch ANY exception.
+
+If you want to catch a particular exception you can specify its type like the following example:
+
+```xtend
 program p {
 	const a = new A()
 	var counter = 0
@@ -1209,6 +1224,65 @@ catch e : MySubclassException
 catch e : MyException
 	result = 2
 ```
+
+In this case the matching will evaluate the catches top-down. Once it founds a catch that matches it will execute that one, and no further catches.
+
+This means that you are forced to declare the most specific catches at the top, followed by more generic catches.
+
+For example given the following exception hierarchy:
+
+```xtend
+class AException inherits wollok.lang.Exception {  constructor(m) = super(m) }
+class BException inherits AException {  constructor(m) = super(m) }
+class CException inherits wollok.lang.Exception {  constructor(m) = super(m) }
+```
+
+You must write catches in the following order so they don't hide each other
+
+```xtend
+try {
+	a.m1()
+	assert.fail("Should have thrown exception")
+}	
+catch e : BException {
+	// OK !
+}
+catch e : AException {
+	assert.fail("incorrenct catch !")
+}
+catch e {
+	assert.fail("incorrenct catch !")
+}
+```
+
+
+### Default Catch ###
+
+You can combine catches with types with a single "non-typed" catch, that MUST be the last one.
+
+```xtend
+program p {	
+	const a = new A()
+	
+	try {
+		a.m1()
+		assert.fail("Should have thrown exception")
+	}	
+	catch e : BException {
+		// OK !
+	}
+	catch e : AException {
+		assert.fail("incorrenct catch !")
+	}
+	catch e {
+		assert.fail("incorrenct catch !")
+	}
+}
+```
+
+This is because ase we said not declaring a particular exception means "any exception".
+As it is the most abstract case, it must only appear as the last case.
+
 
 ## Operators Overloading ##
 
