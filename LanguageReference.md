@@ -1244,14 +1244,14 @@ try {
 	a.m1()
 	assert.fail("Should have thrown exception")
 }	
+catch e : CException {
+	// something
+}
 catch e : BException {
-	// OK !
+	// something
 }
-catch e : AException {
-	assert.fail("incorrenct catch !")
-}
-catch e {
-	assert.fail("incorrenct catch !")
+catch e : CException {
+	// something
 }
 ```
 
@@ -1269,13 +1269,13 @@ program p {
 		assert.fail("Should have thrown exception")
 	}	
 	catch e : BException {
-		// OK !
+		// something
 	}
 	catch e : AException {
-		assert.fail("incorrenct catch !")
+		// something
 	}
 	catch e {
-		assert.fail("incorrenct catch !")
+		// something
 	}
 }
 ```
