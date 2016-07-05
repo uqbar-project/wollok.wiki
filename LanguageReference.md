@@ -1036,7 +1036,108 @@ To avoid writing FQN names all over the code, you can use imports as described i
 
 ## Imports and Namespaces ##
 
-// TODO
+In order of avoiding name clashes with the classes, mixins and objects; Wollok implements a powerful namespace and import scheme.
+
+As this language is intended to be used by learners the mechanism is based in convention over configuration; so many of the things occurs _automatically_. Even though the behavior is easy to understand.
+
+So these are the rules:
+
+- Each entity (Object, Mixin or Class) in the language is member of a package.
+- Each file describes a new package.
+- The entities in the same package do not need to import nothing on the same package.
+- All the Basic objects in the language are auto imported (all the objects, classes and mixin in the packages wollok.lang and wollok.lib)
+- The files that are inside a directory has a parent package named as the parent directory
+- You can import entities with the **import** keyword, by the full name or using wildcards.
+- You can create a sub-package inside a file using the keyword **package**.
+
+Let's see some examples to clarify everything.
+
+The basic example is when you have the following file structure:
+
+- src
+  - model.wlk
+```xtend
+     object pepita {....}
+     object alpiste {....}
+```
+
+In this example both objects can access the objects, as both are in the same namespace (called model).
+If you execute this with the REPL you can see that you can send messages to both objects, just using its name. 
+
+Let's pass to a more complex example:
+
+* src
+  * model.wlk
+```xtend
+     object pepita {....}
+     object alpiste {....}
+```
+  * aProgram.pgm
+```xtend
+     import model.pepita
+
+     program "aProgram" {
+        pepita.fly(20)
+     }
+```
+Here in order of using the objects in the other package, I have to import them. As you see, the program and the objects are in different packages. If I want to use also the _alpiste_ object, I have to add the line ```import model.alpiste``` or change the existing import line with ```import model.*```, which will import all the entities in the _model_ package.
+
+Let's have a more complex example:
+
+
+* src
+  * model/
+     * trainers.wlk
+```xtend
+         class Trainer { ... }
+```
+  * model.wlk
+```xtend
+     object pepita {....}
+     object alpiste {....}
+```
+  * aProgram.pgm
+```xtend
+     import model.pepita
+     import model.trainers.Trainer
+
+     program "aProgram" {
+        pepita.fly(20)
+        const t = new Trainer()
+        t.train(pepita)
+     }
+```
+
+In this example we are adding two concepts, first the _Trainer_ class is inside its package named _model.trainers_, this name is formed by the name of the file and the directories through the root of the project (in this case only the directory _model_, but it can have many levels).
+
+Second, we have imported an entity with the use of its fully-qualified-name (or FQN, for short), all the imports in Wollok are always using the fully-qualified-name. In this case we can see the _model.trainers.Trainer_ is the fully qualified name of _Trainer_. Once we imported it, we can only use the name (the last segment of the FQN).
+
+Something interesting is that we can have entities inside the package _model_ and subpackages, see how the package _model_ is built up of the entities inside _model.wlk_ and the package inside _model/trainers.wlk_.
+
+There is an alternative way of writing this solution, with the same power, but using less files (you can choose how to organize your code).
+
+* src
+  * model.wlk
+```xtend
+     object pepita {....}
+     object alpiste {....}
+    
+     package trainers {
+         class Trainer { ... }
+     }
+```
+  * aProgram.pgm
+```xtend
+     import model.pepita
+     import model.trainers.Trainer
+
+     program "aProgram" {
+        pepita.fly(20)
+        const t = new Trainer()
+        t.train(pepita)
+     }
+```
+Here we are using the keyword **package** to generate a subpackage in the same file, this snippet of code has exactly the same behavior as the previous one, but in this case having only a file for our model. As said before, you can choose how you organize your code. You can always change from one way to the other.
 
 # Advanced Features #
 
