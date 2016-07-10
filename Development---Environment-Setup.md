@@ -56,7 +56,9 @@ There will be a couple (3?) of pom files with errors similar to "Plugin Executio
 
 After that you should have 0 errors.
 
-## Settings
+# Settings
+
+## Target Platform 
 
 Window > Preferences > Find "target" and set "Target Platform" to definition in org.uqbar.project.wollok.targetplatform
 
