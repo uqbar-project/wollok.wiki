@@ -62,7 +62,7 @@ After that you should have 0 errors.
 
 Window > Preferences > Find "target" and set "Target Platform" to definition in org.uqbar.project.wollok.targetplatform
 
-IF there are errors in this target platform definition, you should Reload it (must have Internet connection).
+If there are errors in this target platform definition, you should Edit it, and then Reload it (you must have Internet connection).
 
 
 ## For Wollok <= 1.2.0
