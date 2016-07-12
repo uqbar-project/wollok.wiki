@@ -14,12 +14,14 @@ Wollok is being developed on top of XText stack. So, if you are not familiar wit
 We use standard open source practices with github.
 
 **If you don't have access to the repository then**
+
 1. Fork the repository
 1. Create a feature branch for you to work
 1. Commit changes and push the new branch to your repo
 1. Once you think it is ok and passes all the tests then **create a Pull Request to integrate that branch agains our repository's **dev branch**
 
 **If you have access to our repository then**
+
 1. Same as above but without the need to fork the repository.
 1. Still use feature branches with PR
 
