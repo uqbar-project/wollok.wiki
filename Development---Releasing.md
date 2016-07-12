@@ -9,11 +9,11 @@ This artifact is therefore the entry point to perform all the tasks like running
 
 ## Build
 
-Wollok build is headless through maven and tycho plugin.
+Wollok build is headless through [maven](http://maven.apache.org) and tycho plugin.
 The build produces 3 different artifacts:
-* **Update Site:**
-* **WDK:**
-* **Products:**
+* **Update Site:** to be published through HTTP and accessed by eclipse applications to install Wollok in your own eclipse
+* **WDK:** a tar.gz file which only contains the interpreter, the checker and some command line tools but not the IDE.
+* **Products:** the IDE + WDK for all SO and architectures.
 
 Releasing means uploading this artifacts to make them publicly available for download.
 For that we are using an FTP server.
@@ -21,7 +21,7 @@ Update sites are no different from the other artifacts. They are just files and 
 
 ## Maven Profiles
 
-The current maven build won't create neither publish this artifacts. To do that you must run maven with two different profiles
+The current maven build won't create neither publish this artifacts. To do that you must **run maven with two different profiles**
 
 * **uploadRepo**: creates the **update sites** and publish them.
 * **uploadProducts**: creates *the standalone products* (all architectures), plus *the WDKs* and publish them.
@@ -32,7 +32,7 @@ cd org.uqbar.project.wollok.releng
 mvn clean install -P "uploadRepo,uploadProducts"
 ```
 
-_NOTICE: you are not supposed to perform this command locally in your machine. It will actually fail if you don't have the correct user+password for the FTP in your settings.xml. In the next section we will see that Travis is already setup to execute this automatically_
+_NOTICE: you are not supposed to perform this command locally in your machine. It will actually fail if you don't have the correct user + password for the FTP in your settings.xml. In the next section we will see that Travis is already setup to execute this automatically_
 
 ## Travis CI / CD
 
@@ -43,7 +43,7 @@ Travis will do different things depending on the branches/tags
 
 ### Tag convention
 
-In order to publish the artifacts you must create a tag with the following convention
+In order to release and publish the artifacts you must create a tag with the following convention
 ```
   vX.Y.Z
 ```
@@ -56,12 +56,18 @@ For example
 ## Releasing
 
 So basically to release is to run maven install using our specific profiles.
-And Travis already knows how to do this automatically when we push a tag.
-So to release you just need to do the following:
+And **Travis already knows how to do this automatically when we push a tag**.
+
+So **TO RELEASE YOU JUST NEED TO DO THE FOLLOWING**:
 
 _(Note: Eventually this may be done automatically by maven release plugin. But currently that is not working so here we are like doing the release manually)_
 
 ```bash
+# As we work on dev branch 
+# 1) Go to github and create a new PR to merge "dev" -> "master" with title "Releasing v1.2.0" (for example).
+# 2) Wait for CI to pass
+# 3) Merge PR (don't delete dev branch)
+
 # update
 git co master
 git pull
@@ -79,7 +85,7 @@ git tag v1.2.0
 git push --tags
 ```
 
-Then wait for Travis to run the build. You should be able to download the new packages and install from update sites.
+Then **wait for Travis to run the build**. You should be able to download the new packages and install from update sites.
 
 Notes:
 * Replace "1.2.0" with the actual version you want to release. In this case the poms had the "1.2.0-SNAPSHOT" version, so you MUST use "1.2.0" _(notices that this procedure requires that you have previously set the version to all manifests, features, product, etc.. to the same version that you are releasing. For doing that refer to changeVersions.sh script)_
