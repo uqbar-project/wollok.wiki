@@ -13,7 +13,6 @@ Wollok is being developed on top of XText stack. So, if you are not familiar wit
 
 # Contribution workflow
 
-// TODO: feature branch with PR
 We use standard open source practices with github.
 
 **If you don't have access to the repository then**
