@@ -8,8 +8,6 @@ Wollok is being developed on top of XText stack. So, if you are not familiar wit
 
 * [Interpreter Design](Development - Design - Interpreter)
 * [Natives Objects Implementation](Development---Design---Natives-Mechanism-Implementation)
-* [Changing the Language] (Development - Design - Changing the Language)
-
 
 # Contribution workflow
 
@@ -25,13 +23,17 @@ We use standard open source practices with github.
 1. Same as above but without the need to fork the repository.
 1. Still use feature branches with PR
 
-# Useful sections
+# Useful sections (How-To's)
 
 The following pages contain useful information for Wollok developers.
 
 * [Developer Environment Setup](https://github.com/uqbar-project/wollok/wiki/Development---Environment-Setup)
 * [Testing](https://github.com/uqbar-project/wollok/wiki/Development---Testing): how to run wollok tests and how to write them.
 * [Generating Products Locally](Development - Generating Products)
-* [[Mirroring Eclipse Repositories]]: to make the maven build faster.
 * [Releasing](https://github.com/uqbar-project/wollok/wiki/Development---Releasing): explains a little bit of SCM, CI/CD, and the way to create new releases.
+* [Developing a Wollok Class] Contribute a class to the Wollok lib SDK
+* [Changing the Language] (Development - Design - Changing the Language): how to add a syntax element and change all parts of the language to intepret, check, run and test that element
 * [[Icons]]
+
+Others:
+* [[Mirroring Eclipse Repositories]]: to make the maven build faster.
