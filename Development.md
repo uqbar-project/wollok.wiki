@@ -1,4 +1,4 @@
-# Wollok Development
+# Introductory reading
 
 Wollok is being developed on top of XText stack. So, if you are not familiar with it, maybe it would be a good start to take a look at the following links:
 * [https://eclipse.org/Xtext/documentation/] (https://eclipse.org/Xtext/documentation/)
