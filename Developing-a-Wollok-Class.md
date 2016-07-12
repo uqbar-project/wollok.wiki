@@ -35,13 +35,14 @@ Here you define
 * methods like map, internalToSmartString & a 2-params constructor
 
 # Native methods
+
 Certain methods are awkward to implement, like forEach. Then you can use native clause in [wollok.wlk](https://github.com/uqbar-project/wollok/blob/dev/org.uqbar.project.wollok.lib/src/wollok.wlk):
 
 ``` java
 		method forEach(closure) native
 ```
 
-There should be a corresponding [Range](https://github.com/uqbar-project/wollok/blob/dev/org.uqbar.project.wollok.lib/src/wollok/lang/Range.xtend) class in WDK (see below).
+There should be a corresponding [Range](https://github.com/uqbar-project/wollok/blob/dev/org.uqbar.project.wollok.lib/src/wollok/lang/Range.xtend) class in WDK with the same package in java/xtend (see below).
 
 # Native classes in WDK Lib
 Project org.uqbar.project.wollok.lib has several packages
@@ -77,6 +78,7 @@ class Range extends AbstractJavaWrapper<IntegerRange> {
 You can see here the real implementation of forEach method
 
 ## Native methods in depth
+
 Every wollok "native" method has its corresponding native implementation in Java/Xtend/etc.
 
 | wollok.wlk - Wollok Range class | Range.xtend |
