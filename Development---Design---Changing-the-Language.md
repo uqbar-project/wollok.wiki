@@ -8,4 +8,7 @@ Therefore you need to know which places you need to extend to implement certain 
 
 * **Grammar:** of course!
 * **WollokInterpreterEvaluator:** which has the runtime logic to be executed when the element is evaluated.
-* **VariableAssignmentsVisitor:**
+* **AbstractVisitor:** to avoid an exception. This class navigates all elements in the model. If your element has nested element, then you must visit them.
+
+Optional:
+* **WollokTemplateProposalProvider**: to contribute a template proposal for your element (autocomplete)
