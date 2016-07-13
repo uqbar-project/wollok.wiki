@@ -55,7 +55,7 @@ WPrimaryExpression returns WExpression:
 Then add a new dispatch method for your new rule to **org.uqbar.project.wollok.interpreter.WollokInterpreterEvaluator**
 
 ```xtend
-        def dispatch evaluate(WWhile it) {
+def dispatch evaluate(WWhile it) {
  		while(checkCondition) {
  			then.eval
  		}
@@ -81,7 +81,7 @@ Then add a new dispatch method for your new rule to **org.uqbar.project.wollok.i
 Edit **org.uqbar.project.wollok.visitors.AbstractVisitor** and add a new dispatch method for visiting all child elements
 
 ```xtend
-        def dispatch void visit(WWhile it) {
+def dispatch void visit(WWhile it) {
  		condition.doVisit
  		then.doVisit
  	}
