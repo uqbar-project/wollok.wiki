@@ -85,7 +85,7 @@ org.uqbar.project.wollok.ui/src/org/uqbar/project/wollok/ui/messages_es.properti
 
 The entry convention there is:
 
-```
+```properties
 WollokTemplateProposalProvider_SEMANTICMODELCLASSNAME_name = THE NAME HERE
 WollokTemplateProposalProvider_SEMANTICMODELCLASSNAME_description = THE DESCRIPTION HERE
 ```
