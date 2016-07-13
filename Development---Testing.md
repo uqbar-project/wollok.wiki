@@ -3,7 +3,7 @@ Test suites are no longer necessary. To run all the tests, just right-click on `
 
 Another way is to simply run
 
-```
+```bash
 cd org.uqbar.project.wollok.releng/
 mvn clean install
 ```
@@ -43,7 +43,7 @@ Then basically the wollok program is already self-testeable so you just need to 
 
 Here is a sample method:
 
-```
+```xtend
 class ListTestCase extends AbstractWollokInterpreterTestCase {
 	
 	@Test
@@ -60,7 +60,7 @@ class ListTestCase extends AbstractWollokInterpreterTestCase {
 Also sometimes you need to define an scenario simulating more than one "wollok file".
 You can use xtend list literals and an similar extension method as the one we've seen before:
 
-```
+```xtend
     @Test
     def void testSuperInvocation() { #['''
 	class Golondrina {
@@ -100,7 +100,7 @@ To see examples of this you can checkout any file in the "tests" project with ex
 
 Here is a really simple test for the **class name validation**
 
-```
+```xtend
 /* XPECT_SETUP org.uqbar.project.wollok.tests.xpect.WollokXPectTest END_SETUP */
 
 	// XPECT errors --> "Class name must start with uppercase" at "carlota"
@@ -119,7 +119,8 @@ org.uqbar.project.wollok.tests.xpect.formatter.WollokFormatterTestCase
 It provides a simple method that receives a piece of code, and a expected formatted text of the code.
 
 Here is an example:
-```
+
+```xtend
     @Test
     def void testSimpleProgramWithVariablesAndMessageSend() throws Exception {
     	assertFormatting('''program p { val a = 10 val b = 20 this.println(a + b) }''',
