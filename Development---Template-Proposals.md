@@ -42,7 +42,9 @@ For example if you want to add a new template for an if expression
 
 In the template you can **include variables** with the form 
 
-```${name}```
+```
+${name}
+```
 
 For example
 '''if(${condicion}) {
