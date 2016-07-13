@@ -9,6 +9,7 @@ Therefore you need to know which places you need to extend to implement certain 
 * **Grammar:** of course!
 * **WollokInterpreterEvaluator:** which has the runtime logic to be executed when the element is evaluated.
 * **AbstractVisitor:** to avoid an exception. This class navigates all elements in the model. If your element has nested element, then you must visit 
+* **TESTS**: of course !! See [Testing](https://github.com/uqbar-project/wollok/wiki/Development---Testing)
 
 ## Optional elements
 * **WollokTemplateProposalProvider**: to contribute a template proposal for your element (autocomplete). See [Template Proposals] (Development - Template Proposals)
