@@ -47,6 +47,8 @@ ${name}
 ```
 
 For example
+
+```
 '''if(${condicion}) {
        ${then}
    }
@@ -91,6 +93,7 @@ Where you need to change SEMANTICMODELCLASSNAME with your language element class
 The other parts are "fixed".
 
 Sample for the if example:
+
 ```properties
 WollokTemplateProposalProvider_WIfExpression_name = If expression
 WollokTemplateProposalProvider_WIfExpression_description = Add if expression
