@@ -20,9 +20,9 @@ https://github.com/uqbar-project/wollok/issues/746
 
 Overall the steps are:
 
-1. Add a new XPECT test (a file with wollok code)
-1. Add a check method to the validator
-1. Add internationalization for the message
+1. **Add a new XPECT test** (a file with wollok code)
+1. **Add a check method to the validator**
+1. **Add internationalization for the message**
 
 More on this steps next
 
