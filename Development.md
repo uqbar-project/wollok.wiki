@@ -35,6 +35,7 @@ The following pages contain useful information for Wollok developers.
 * [Releasing](https://github.com/uqbar-project/wollok/wiki/Development---Releasing): explains a little bit of SCM, CI/CD, and the way to create new releases.
 * [Developing a Wollok Class](Developing a Wollok Class): Contribute a class to the Wollok lib SDK
 * [Changing the Language] (Development - Design - Changing the Language): how to add a syntax element and change all parts of the language to intepret, check, run and test that element
+* [Template Proposals] (Development - Template Proposals): how to add a template proposal (autocomplete) for a language element. 
 * [[Icons]]
 
 Others:
