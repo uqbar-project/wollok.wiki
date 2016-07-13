@@ -4,7 +4,7 @@ Templates proposals are code assist elements like the following screenshots
 
 <img width="418" alt="screen shot 2016-07-12 at 22 55 43" src="https://cloud.githubusercontent.com/assets/4428120/16789420/d238bb1c-4883-11e6-857f-bd7f8591ce35.png">
 
-XText has a way to add new proposals for your language described in ((this link)[http://www.eclipse.org/Xtext/documentation/310_eclipse_support.html#templates]) (also check xtext doc in depth)
+XText has a way to add new proposals for your language described in [this link](http://www.eclipse.org/Xtext/documentation/310_eclipse_support.html#templates) (also check xtext doc in depth)
 
 But **we have built our own small internal DSL to make it easier to add new templates** for a given language element (semantic model).
 
