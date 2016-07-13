@@ -18,7 +18,9 @@ Add a new entry like the following
 << WNamedObject >>
 '''object ${objectName} {
 	
-}'''
+}
+'''
+
 ```
 
 Internally they are all messages and it is a tricky way to model a DSL in xtend with operator overloading.
@@ -35,6 +37,7 @@ For example if you want to add a new template for an if expression
    }
    else {
    }
+'''
 ```
 
 In the template you can **include variables** with the form 
@@ -47,6 +50,7 @@ For example
    }
    else {
    }
+'''
 ```
 
 Names are arbitrary. They won't do much, just that it tells de IDE that the user will need to fill something there.
