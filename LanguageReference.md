@@ -2,6 +2,11 @@
 
 This is the Wollok programming language reference guide.
 
+# Table of Contents
+1. [Wollok Files](#Wollok Files)
+1. [Wollok Programs](#Wollok Programs)
+
+
 # Wollok Files #
 
 Wollok has currently three kinds of files which represents different concepts:
