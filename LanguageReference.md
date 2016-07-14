@@ -3,8 +3,8 @@
 This is the Wollok programming language reference guide.
 
 # Table of Contents
-1. [Wollok Files](#Wollok Files)
-1. [Wollok Programs](#Wollok Programs)
+1. [Wollok Files](#wollok-files)
+1. [Wollok Programs](#wollok-programs)
 
 
 # Wollok Files #
