@@ -1,6 +1,6 @@
 * [[Home]]
 
-* [[Language Reference |LanguageReference]
+* [[Language Reference |LanguageReference]]
 
 * Environment
  * [[Creating a local environment|Development---Environment-Setup]] 
