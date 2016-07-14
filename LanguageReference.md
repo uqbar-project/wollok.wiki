@@ -7,7 +7,7 @@ This is the Wollok programming language reference guide.
  1. [Wollok Programs](#wollok-programs)
  1. [References: Variables and Values](#references-variables-and-values)
  1. [Comments] (#comments)
- 1. [Basic Objects](#basic-objects)
+ 1. [Basic Objects](#basic-objects)  
   1.1. [Numbers](#numbers)
  1. [User Objects](#user-objects)
  1. [Messages](#messages)
