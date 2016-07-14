@@ -126,7 +126,7 @@ With the form
 	}
 ```
 
-* **@Check* indicates that it is a static check. Important. This is XText.
+* **@Check** indicates that it is a static check. Important. This is XText.
 * **@DefaultSeverity:** this one is our own. Because we have a mechanism on top of XText validations to automatically make the severity configurable (ERROR, WARNING, INFO, and enabled / disabled them). So you specify the default level. But the user can always change it.
 * **methodName**: here we follow the convention to use the same name of the file we created for its test.
 * **SemanticModelToCheck**: you will receive an objecto to test. It will an instance of one of your semantic model (language element) derived from the grammar. For example you can receive an "If" or a "Class" declaration, "VariableReference", etc. You check that !
