@@ -134,6 +134,50 @@ Here is an example:
     }
 ```
 
+## Autocomplete (CodeAssists / TemplateProposals)
+
+This is also static so we use XPECT for this tests.
+We have an specific test class that extends XPECT to add a new check for proposals.
+
+**org.uqbar.project.wollok.tests.proposals.WollokContentAssistTest**
+
+Here is a sample test:
+
+```xtend
+/* XPECT_SETUP org.uqbar.project.wollok.tests.proposals.WollokContentAssistTest END_SETUP */
+
+class Golondrina {
+	var energia = 100
+	method getEnergia() {
+		/* XPECT proposals at 'energia' ---
+			"Value", #, (,
+			Create Object - Create a new object element, [, false, if, new, null, object, return, super, self, throw, true, try, {
+		--- */
+		return energia
+	}
+}
+```
+
+This tells that when autocompleting at "energia" (just after the return) it expect a list with the following proposals:
+* Value
+* #
+* (
+* Create Object - Create a new object element,
+* [
+* false
+* if
+* new
+* null
+* object
+* return
+* super
+* self
+* throw
+* true
+* try
+* {
+
+
 ## Scoping
 
 Scoping can also be checked with XPect
