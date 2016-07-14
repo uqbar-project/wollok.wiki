@@ -3,10 +3,10 @@
 This is the Wollok programming language reference guide.
 
 # Table of Contents
- 1. [Wollok Files](#wollok-files)
- 1. [Wollok Programs](#wollok-programs)
- 1. [References: Variables and Values](#references-variables-and-values)
- 1. [Comments] (#comments)
+1. [Wollok Files](#wollok-files)
+1. [Wollok Programs](#wollok-programs)
+1. [References: Variables and Values](#references-variables-and-values)
+1. [Comments] (#comments)
 1. [Basic Objects](#basic-objects)  
     1. [Numbers](#numbers)
         1. [Booleans](#booleans)
