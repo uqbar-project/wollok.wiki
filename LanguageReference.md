@@ -45,7 +45,6 @@ This is the Wollok programming language reference guide.
 1. [Advanced Features](#advanced-features)  
     1. [Type System](#type-system)  
     1. [WollokDocs](#wollokdocs)  
-    1. [WollokDocs](#wollokdocs)  
     1. [Exception Handling Mechanism](#exception-handling-mechanism)  
         1. [Throw](#throw)
         1. [Try-Catch](#try-catch) 
