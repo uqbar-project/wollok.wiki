@@ -1360,8 +1360,8 @@ program p {
 }
 ```
 
-This program catches any MyException raised but the code inside the **try** block.
-(NOTE: the code within the catch here could actually be considered a 'bad practice', depending on the context of the program. One should be very careful writing catch code that just logs the error.)
+This program catches any MyException raised by the code inside the **try** block.
+(NOTE: the code within the catch here could actually be considered a 'bad practice', depending on the context of the program. One should be very careful when writing catch code that just logs the error.)
 
 ### Then Always ###
 
