@@ -1553,7 +1553,7 @@ class ConsoleObject {
 	}
 
 	def readInt() {
-		const line = reader.readLine
+		val line = reader.readLine
 		Integer.parseInt(line)
 	}
 }
