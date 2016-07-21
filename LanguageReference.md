@@ -14,7 +14,7 @@ This is the Wollok programming language reference guide.
     1. [Equality](#equality-expressions)
     1. [Comparissons](#comparing-expressions)
 1. [User Objects](#user-objects)  
-    1. [Named Objects (WKO: Well-known objects)](#named-objects-aka-well-known-objects-or-just-wkos)
+    1. [Named Objects (WKO: Well-Known Objects)](#named-objects-aka-well-known-objects-or-just-wkos)
     1. [Object Literals](#object-literals)
     1. [Methods](#methods) 
     1. [Instance Variables](#instance-variables)  
