@@ -36,7 +36,7 @@ This is the Wollok programming language reference guide.
         1. [Multiple Constructor](#multiple-constructor) 
         1. [Constructor Delegation](#constructor-delegation) 
         1. [No Constructor Inheritance](#no-constructor-inheritance) 
-        1. [Values Initialisation in Constructors](#values-initialisation-in-constructors) 
+        1. [Constants Initialisation in Constructors](#constants-initialisation-in-constructors) 
     1. [Object Inheritance](#objects-inheritance)  
 1. [Polymorphism - Part II: now with Classes](#polymorphism---part-ii)
 1. [Modularization](#modularization)  
@@ -925,13 +925,11 @@ Sometimes you are forced to explicitly declare a superclass constructor delegati
 Although we have said that constructors are kind of special methods, they don't share all the characteristics of methods.
 For example constructors cannot be inherited. Each class defines its own constructors, which in turn can delegate to a superclass constructor (as we have seen before). But they are not automatically inherited.
 
-### Values initialisation in Constructors ###
+### Constants Initialisation in Constructors ###
 
-We have already seen that there is a special type of reference which is immutable: the **values**.
-There's a special case with classes where you might declare a value reference that won't be assigned in that same line, but after that.
-But that doesn't mean anywhere.
-These are "instances values".
-This values are **assigned at construction time and cannot be modified after that**.
+We have already seen that there is a special type of reference which is immutable: the **constants**.
+There's a special case when working with classes where you want to declare a constant reference that won't be assigned in that same line, but afterwards. That *doesn't mean anywhere*. These are "instance constants".
+This constants are references that are **assigned at construction time and cannot be modified after that**.
 Here is an example:
 
 ```xtend
@@ -946,8 +944,8 @@ class ImmutablePoint {
 }
 ```
 
-It could sound weird because we are assigning a value, this is completely valid.
-Once assigned the reference cannot change anymore. This gives flexibility avoiding boilerplate code (and state)
+It could sound weird because we are assigning a constant, but this is completely valid.
+Once assigned, the reference cannot be changed anymore. This gives flexibility avoiding boilerplate code (and state).
 
 ### Objects Inheritance ###
 
@@ -959,9 +957,9 @@ object lassie inherits Dog {
 }
 ```
 
-This could be a natural place for migrating a program which initially started as objects and then part of the behaviour was moved to classes in order to reuse code. Sometimes you want to keep using WKO's while combining them with classes.
+This could be a natural place for migrating a program which initially started as objects and then part of the behavior was moved to classes in order to reuse code. Sometimes you want to keep using WKO's while combining them with classes.
 
-Then there is a special case when the class you want to inherit from defines constructors. The object must call a superclass constructor explicitly. And here is the syntax for that:
+In the special case where the class you want to inherit from defines constructors, the object must call that class constructor explicitly. Here is the syntax to do that:
 
 ```xtend
 object lassie inherits Dog("Lassie", 3) {
@@ -978,7 +976,7 @@ class Dog {
 # Polymorphism - Part II #
 
 Wollok combines objects and classes in a single language, and therefore in programs.
-Polymorphism with classes work in the same way as with objects. It doesn't matter if the object is an instance of a class or a WKO or an anonymous one, they can potentially be used polymorphically.
+Polymorphism with classes work in the exact same way as when you only have objects. It doesn't matter if the object is an instance of a class or a WKO or even an anonymous one, they can potentially be used polymorphically.
 
 **Two objects can be used polymorphically if they understand a common set of messages.**
 
@@ -1012,15 +1010,15 @@ Then:
 There's no need to have a common base class for objects to be treated polymorphically. As previously stated, the only important thing is the set of messages the object understands. *Forget about the class, it might not even have one!*
 Both classes Plane and Bird could be part of different hierarchies, but their instances would still be polymorphic for some other object that wants to make them fly.
 
-Some languages like Java force you to define a type, an interface, for make them polymorphic. We don't.
-Still our compiler is able to check whether the message sending is valid.
+Some languages like Java force you to define a type, an interface, to make them polymorphic. Wollok doesn't.
+Still our compiler is able to check whether the message being sent is valid.
 
 Now, besides classes, there could be polymorphism between classes and objects.
 Examples
 ```xtend
     const boomerang = object {
           method fly(to) {
-               // ... goes, and then goes back here
+               // ... it goes, and then it comes back here
           }
     }
 
@@ -1032,7 +1030,7 @@ Examples
 
 # Modularization #
 
-Wollok provides a set of rules and language constructions in order to promote modularization. That is, separating classes and programs in order to be reused in different other programs / libraries.
+Wollok provides a set of rules and language constructions in order to promote modularization. That is, separating classes and programs in order to be reused in other programs / libraries.
 
 ## Packages ##
 
@@ -1088,9 +1086,9 @@ package birds {
 
 This class FQN is: **birds.SwimmingBird**
 
-While coding within this package, you can refer classes with their **shortname** (here SwimmingBird). This is valid as long as they are also defined within the same package.
+While coding within this package, you can refer classes with their **shortname** (here SwimmingBird).
 
-To refer to a class from outside of the package you MUST use the FQN.
+To refer to a class from outside of the package you MUST use the FQN. 
 
 To avoid writing FQN names all over the code, you can use imports as described in the next section.
 
@@ -1101,17 +1099,17 @@ To avoid writing FQN names all over the code, you can use imports as described i
 
 ## Imports and Namespaces ##
 
-In order of avoiding name clashes with the classes, mixins and objects; Wollok implements a powerful namespace and import scheme.
+In order to avoid name clashes with the classes, mixins and objects, Wollok implements a powerful namespace and import scheme.
 
-As this language is intended to be used by learners the mechanism is based in convention over configuration; so many of the things occurs _automatically_. Even though the behavior is easy to understand.
+As this language is intended to be used by learners, the mechanism is based in convention over configuration. So, many of these things occurs _automatically_, even though the behavior is easy to understand.
 
-So these are the rules:
+The rules are the following:
 
 - Each entity (Object, Mixin or Class) in the language is member of a package.
 - Each file describes a new package.
-- The entities in the same package do not need to import nothing on the same package.
-- All the Basic objects in the language are auto imported (all the objects, classes and mixin in the packages wollok.lang and wollok.lib)
-- The files that are inside a directory has a parent package named as the parent directory
+- Entities in the same package do not need to import anything from the same package.
+- All basic objects in the language are auto-imported (all the objects, classes and mixins in the packages wollok.lang and wollok.lib).
+- The files that are inside a directory have a parent package named as their parent directory.
 - You can import entities with the **import** keyword, by the full name or using wildcards.
 - You can create a sub-package inside a file using the keyword **package**.
 
@@ -1126,8 +1124,8 @@ The basic example is when you have the following file structure:
      object alpiste {....}
 ```
 
-In this example both objects can access the objects, as both are in the same namespace (called model).
-If you execute this with the REPL you can see that you can send messages to both objects, just using its name. 
+In this example both objects can access each other, as both of them are in the same namespace (called model).
+If you execute this with the REPL, you can see that you can send messages to both objects, just using its name. 
 
 Let's pass to a more complex example:
 
@@ -1145,10 +1143,9 @@ Let's pass to a more complex example:
         pepita.fly(20)
      }
 ```
-Here in order of using the objects in the other package, I have to import them. As you see, the program and the objects are in different packages. If I want to use also the _alpiste_ object, I have to add the line ```import model.alpiste``` or change the existing import line with ```import model.*```, which will import all the entities in the _model_ package.
+Here, in order of using the objects in the other package, you have to import them. As you see, the program and the objects are in different packages. If I want to use the _alpiste_ object also, I will have to add the line ```import model.alpiste``` or change the existing import line with ```import model.*```, which will import all the entities in the _model_ package.
 
-Let's have a more complex example:
-
+Let's see an even more complex example:
 
 * src
   * model/
