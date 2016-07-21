@@ -204,6 +204,12 @@ They are also immutable objects, but support operations which returns new string
 const helloWorld = aString + another + " !"
 ```
 
+One of the most common problems while working with strings is the representation of a "new line" character or "line separator", given that it changes along with the operative system (OS). In order to get the correct representation in the underlying OS, you can request it to ```console```:
+
+```xtend
+const article = "This is the title" + console.newline() + "This is a very short article."
+```
+
 ## Equality Expressions ##
 
 The following expressions are meant to compare objects and are evaluated to boolean values:
