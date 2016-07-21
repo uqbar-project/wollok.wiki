@@ -534,14 +534,13 @@ Notice that it uses _curly braces_
 
 ## Closures ##
 
-For a detailed explanation see [wikipedia](http://en.wikipedia.org/wiki/Closure_(computer_programming))
-Here we'll just say that a closure is an object that represents a "piece of code" that can be manipulated. Specifically it can be executed at any time. As many times as you want.
-But they can also be assigned to references, be passed as parameters, as well as be returned.
+For a detailed explanation see [wikipedia](http://en.wikipedia.org/wiki/Closure_(computer_programming)).
+Here, we'll just say that a closure is an object that represents a "piece of code" that can be manipulated. Specifically, it can be executed at any time, as many times as you want.
+But they can also be assigned to references, be passed as parameters, as well as be returned. After all, they are objects!
 
 Wollok support closures through literals.
 
 Here is an example:
-
 
 ```xtend
 const helloWorld = { "helloWorld" }
@@ -552,7 +551,7 @@ response == "helloWorld"      // true
 
 The first line defines a closure that doesn't take any parameter. The second one executes the closure sending the message **apply()** to it.
 
-Here is one that receives a parameter:
+Here is one that receives a single parameter:
 
 ```xtend
 const helloWorld = { to => "hello " + to }
@@ -564,12 +563,11 @@ So, the syntax for closures is:
 
 ```groovy
 {param1, param2, ..., paramN => /* code */ }
-
 ```
 
 There's a special fact about closures: they have access to their own parameters, but also to any other reference that was available at the place where it was defined.
 This makes them really powerful.
-Here is a silly example:
+Here is a very simple example:
 
 ```xtend
 var to = "world"
@@ -581,7 +579,7 @@ to = "someone else"
 helloWorld.apply() == "hello someone else"      // true
 ```
 
-Check that the code within the closure access the "to" variable that is defined outside of it, in the program.
+Check how the code within the closure can access the "to" variable that is defined outside of it, in the program.
 
 If we change this reference, then executing the closure will have another effect (as shown in the second call)
 
@@ -624,13 +622,13 @@ allPositives == true      // true
 ```xtend
 const numbers = [23, 2, 1]
 			
-var greaterThanOneElements = numbers.filter { n | n > 1 }
+var greaterThanOneElements = numbers.filter { n => n > 1 }
 	
 greaterThanOneElements.size() == 2      // TRUE
 
 ```
 
-**map** returns a new collection whose elements are the result of performing a trasnformation on each element of the original collection through the given closure.
+**map** returns a new collection whose elements are the result of performing a *transformation* on each element of the original collection through the given closure.
 
 ```xtend
 const numbers = [10, 20, 30]
@@ -641,6 +639,8 @@ halfs.contains(5)       // TRUE
 halfs.contains(10)      // TRUE
 halfs.contains(15)      // TRUE
 ```
+
+Have in mind that *it doesn't actually transform the element*, but obtains a new object as a result of applying the closure to it.
 
 # Classes #
 
