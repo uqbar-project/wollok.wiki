@@ -1542,7 +1542,7 @@ package wollok.lib
 //...
 
 class ConsoleObject {
-	const reader = new BufferedReader(new InputStreamReader(System.in))
+	val reader = new BufferedReader(new InputStreamReader(System.in))
 
 	def println(Object obj) {
 		WollokInterpreter.getInstance().getConsole().logMessage("" + obj);
