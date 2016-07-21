@@ -5,7 +5,7 @@ This is the Wollok programming language reference guide.
 # Table of Contents
 1. [Wollok Files](#wollok-files)
 1. [Wollok Programs](#wollok-programs)
-1. [References: Variables and Values](#references-variables-and-values)
+1. [References: Variables and Constants](#references-variables-and-constants)
 1. [Comments] (#comments)
 1. [Basic Objects](#basic-objects)  
     1. [Numbers](#numbers)
@@ -85,9 +85,9 @@ program helloWorld {
 This program just prints "Hello World!" to the console.
 Further sections will explain all parts of the "console.println(...)" expression. For now, you can think of it as if it was an out-of-the-box function available to programs. Or as another instruction.
 
-# References: Variables and Values #
+# References: Variables and Constants #
 
-In Wollok (as in many other languages) there are two types of references: variables and values.
+In Wollok (as in many other languages) there are two types of references: variables and constants.
 
 A **Variable** is a reference whose value can be changed at any time in the code. That's why it's called "variable" :)
 Note that here we use the term "change" but applied to the "reference" and not to the pointed object.
