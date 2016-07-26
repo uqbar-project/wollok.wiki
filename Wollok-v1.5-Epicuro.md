@@ -15,7 +15,18 @@ But also, there are new helpful methods in several classes:
 ## Wollokdoc
 (Almost) every class & method is now documented in (Wollok)doc, with examples
 
-// TODO: Window
+```java
+	/**
+	 * Answers a new List that contains the elements of self collection 
+	 * sorted by a criteria given by a closure. The closure receives two objects
+	 * X and Y and Answers a boolean, true if X should come before Y in the 
+	 * resulting collection.
+	 * @returns a new List
+	 * Example:
+	 *      const usersByAge = users.sortedBy({ a, b => a.age() < b.age() }) 
+	 */
+	method sortedBy(closure) = self.copy().asList().sortBy(closure)
+```
 
 ## Check
 
