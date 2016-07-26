@@ -46,7 +46,7 @@ Static Diagram is fixed. So you can add this view whenever you want:
 **New Features:**
 
 * You can now export diagram to PNG
-
+![image](https://cloud.githubusercontent.com/assets/4549002/17155290/cff20804-535a-11e6-85da-2dfad3f9a7e3.png)
 * WKO & Mixins are located at first row
  * Classes are below that line, but if no objects and mixins are found, classes take their place
  * WKO locate left-side Mixins
