@@ -18,3 +18,4 @@ Bugfixes:
 * You can run a REPL without needing a Wollok file
 
 ## Diagrams
+Static Diagram is fixed. So you can add this view whenever you want:
