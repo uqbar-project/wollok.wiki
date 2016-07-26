@@ -1,6 +1,19 @@
 # Language
 
 ## New Features
+There are several new classes:
+
+* Date
+* Interval: a continuous set of real numbers
+* Dictionary: a key/value implementation
+
+But also, there are new helpful methods in several classes:
+* String
+* numbers
+* Collections
+
+## Wollokdoc
+(Almost) every class & method is now documented in (Wollok)doc, with examples
 
 ## Check
 
