@@ -15,12 +15,19 @@ But also, there are new helpful methods in several classes:
 ## Wollokdoc
 (Almost) every class & method is now documented in (Wollok)doc, with examples
 
+// TODO: Window
+
 ## Check
 
 # IDE
 
 ## Editor
 Fixes: There was a strange behavior when editing a Wollok class, object, program or test. Duplicate lines appeared or disappeared.
+
+## SVN Integration
+Now Wollok comes with SVN integration through subversive plugin.
+
+// TODO: Window
 
 ## Quickfixes
 
