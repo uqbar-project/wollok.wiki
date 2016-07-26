@@ -19,12 +19,15 @@ But also, there are new helpful methods in several classes:
 
 # IDE
 
+## Editor
+Fixes: There was a strange behavior when editing a Wollok class, object, program or test. Duplicate lines appeared or disappeared.
+
 ## Quickfixes
 
 ## Refactors
 
 ## REPL
-Bugfixes:
+**New features:**
 
 * Now REPL allows pasting text from clipboard
 * It also copies plain text and RTF without adding ANSI escape characters
