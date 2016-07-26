@@ -41,7 +41,7 @@ Now Wollok comes with SVN integration through subversive plugin.
 * You can run a REPL without needing a Wollok file
 
 ## Diagrams
-Static Diagram is fixed. So you can add this view whenever you want:
+You can activate Static Diagrams by selecting Window > Show View > Other... Static Diagram
 
 **New Features:**
 
