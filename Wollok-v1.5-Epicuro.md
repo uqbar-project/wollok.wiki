@@ -15,18 +15,7 @@ But also, there are new helpful methods in several classes:
 ## Wollokdoc
 (Almost) every class & method is now documented in (Wollok)doc, with examples
 
-```java
-	/**
-	 * Answers a new List that contains the elements of self collection 
-	 * sorted by a criteria given by a closure. The closure receives two objects
-	 * X and Y and Answers a boolean, true if X should come before Y in the 
-	 * resulting collection.
-	 * @returns a new List
-	 * Example:
-	 *      const usersByAge = users.sortedBy({ a, b => a.age() < b.age() }) 
-	 */
-	method sortedBy(closure) = self.copy().asList().sortBy(closure)
-```
+![image](https://cloud.githubusercontent.com/assets/4549002/17155608/2dff4762-535c-11e6-92e7-733bf93d880d.png)
 
 ## Check
 
@@ -72,4 +61,3 @@ Static Diagram is fixed. So you can add this view whenever you want:
 * connections were in a weird position if you scrolled down or resized the diagram. 
 * If a WKO & a class shared the same mixin, it appeared twice. 
 * Instance variable names didn't appear in diagram. 
-
