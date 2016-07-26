@@ -20,16 +20,20 @@ Bugfixes:
 ## Diagrams
 Static Diagram is fixed. So you can add this view whenever you want:
 
-New Features: 
+**New Features:**
+
 * You can now export diagram to PNG
 * WKO & Mixins are located at first row
  * Classes are below that line, but if no objects and mixins are found, classes take their place
  * WKO locate left-side Mixins
-* Now WKO don't show inheritance line to __Object class__. But if a WKO inherits from another class, this connector appears in the diagram. Connections between objects and mixins are shown
+* Now WKO don't show inheritance line to _Object class_. 
+ * But if a WKO inherits from another class, this connector appears in the diagram. 
+ * Inheritance connections between WKO and mixins are always shown
 * Superclasses located in a centered-align position based on how many subclasses they have
 * **Accessors methods** are now filtered, checking a method that has same name as a variable, as Wollok convention establishes (not checking for set/get methods)
 
-Fixed bugs: 
+**Fixed bugs:**
+
 * connections were in a weird position if you scrolled down or resized the diagram. 
 * If a WKO & a class shared the same mixin, it appeared twice. 
 * Instance variable names didn't appear in diagram. 
