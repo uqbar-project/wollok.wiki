@@ -33,6 +33,10 @@ It also warns the developer when using a variable just to return a value:
 
 ![image](https://cloud.githubusercontent.com/assets/4549002/17172301/c8e34dbe-53ca-11e6-8211-994bb0042f8c.png)
 
+Common bad smells like if (true) return true else false are now marked as errors: :smile_cat: 
+
+![image](https://cloud.githubusercontent.com/assets/4549002/17172426/71f868b2-53cb-11e6-8c05-30167eeecc32.png)
+
 # IDE
 
 ## Editor
