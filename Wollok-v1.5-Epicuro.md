@@ -14,7 +14,7 @@ But also, there are new helpful methods in several classes:
 * **numbers**
 * **collections**
 
-Remember, you can search it in IDE by pressing Ctrl + Shift + F3 and entering a Class Name
+Remember, you can search it by pressing Ctrl + Shift + F3 and entering a Class Name
 
 ![image](https://cloud.githubusercontent.com/assets/4549002/17170623/5d5d3cbe-53c3-11e6-8086-c47df70caf3d.png)
 
@@ -37,10 +37,11 @@ Common bad smells like if (true) return true else false are now marked as errors
 
 ![image](https://cloud.githubusercontent.com/assets/4549002/17172426/71f868b2-53cb-11e6-8c05-30167eeecc32.png)
 
+
 # IDE
 
 ## Editor
-There was a strange behavior when editing a Wollok class, object, program or test. Duplicate lines appeared or were .
+In version 1.4.x there was a strange behavior when editing a Wollok class, object, program or test. Duplicate lines appeared or extra newlines where inserted between lines. This issue is fixed.
 
 ## SVN Integration
 Now Wollok comes with SVN integration through subversive plugin.
@@ -48,10 +49,6 @@ Now Wollok comes with SVN integration through subversive plugin.
 ![image](https://cloud.githubusercontent.com/assets/4549002/17162413/36a110a0-538c-11e6-9939-0cd22683bd34.png)
 
 ![image](https://cloud.githubusercontent.com/assets/4549002/17162432/80088f5c-538c-11e6-95a9-f2f7b830b0c0.png)
-
-## Quickfixes
-
-## Refactors
 
 ## REPL
 **New features:**
