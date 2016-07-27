@@ -7,10 +7,13 @@ There are several new classes:
 * **Interval:** a continuous set of real numbers
 * **Dictionary:** a key/value implementation
 
+![image](https://cloud.githubusercontent.com/assets/4549002/17170349/fe20ee22-53c1-11e6-87e1-2517003a5490.png)
+
 But also, there are new helpful methods in several classes:
 * **String**
 * **numbers**
 * **collections**
+
 
 ## Wollokdoc
 (Almost) every class & method is now documented in (Wollok)doc, with examples
