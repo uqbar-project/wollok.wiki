@@ -15,7 +15,7 @@ But also, there are new helpful methods in several classes:
 * **collections**
 
 ![image](https://cloud.githubusercontent.com/assets/4549002/17170474/95fa1048-53c2-11e6-82dc-625b31c2b8eb.png)
-
+Format: ![Alt Text](url)
 
 ## Wollokdoc
 (Almost) every class & method is now documented in (Wollok)doc, with examples
