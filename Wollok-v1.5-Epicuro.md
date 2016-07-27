@@ -27,7 +27,9 @@ There was a strange behavior when editing a Wollok class, object, program or tes
 ## SVN Integration
 Now Wollok comes with SVN integration through subversive plugin.
 
-// TODO: Window
+![image](https://cloud.githubusercontent.com/assets/4549002/17162413/36a110a0-538c-11e6-9939-0cd22683bd34.png)
+
+![image](https://cloud.githubusercontent.com/assets/4549002/17162432/80088f5c-538c-11e6-95a9-f2f7b830b0c0.png)
 
 ## Quickfixes
 
