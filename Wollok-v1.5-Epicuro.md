@@ -14,6 +14,10 @@ But also, there are new helpful methods in several classes:
 * **numbers**
 * **collections**
 
+Remember, you can search it in IDE by pressing Ctrl + Shift + F3 and entering a Class Name
+
+![image](https://cloud.githubusercontent.com/assets/4549002/17170623/5d5d3cbe-53c3-11e6-8086-c47df70caf3d.png)
+
 ## Wollokdoc
 (Almost) every class & method is now documented in (Wollok)doc, with examples
 
