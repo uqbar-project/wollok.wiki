@@ -22,7 +22,7 @@ But also, there are new helpful methods in several classes:
 # IDE
 
 ## Editor
-Fixes: There was a strange behavior when editing a Wollok class, object, program or test. Duplicate lines appeared or disappeared.
+There was a strange behavior when editing a Wollok class, object, program or test. Duplicate lines appeared or were .
 
 ## SVN Integration
 Now Wollok comes with SVN integration through subversive plugin.
@@ -32,11 +32,6 @@ Now Wollok comes with SVN integration through subversive plugin.
 ## Quickfixes
 
 ## Refactors
-
-## Debugger
-Wollok Debugger was fully refactored to improve performance and be thread-safe.
-
-
 
 ## REPL
 **New features:**
