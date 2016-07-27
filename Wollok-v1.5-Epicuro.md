@@ -33,6 +33,11 @@ Now Wollok comes with SVN integration through subversive plugin.
 
 ## Refactors
 
+## Debugger
+Wollok Debugger was fully refactored to improve performance and be thread-safe.
+
+
+
 ## REPL
 **New features:**
 
