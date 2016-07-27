@@ -24,8 +24,11 @@ Remember, you can search it by pressing Ctrl + Shift + F3 and entering a Class N
 ![image](https://cloud.githubusercontent.com/assets/4549002/17155608/2dff4762-535c-11e6-92e7-733bf93d880d.png)
 
 ## Libraries
-There was a major refactor in built-in wollok libraries. Now you have several extensible .wlk libs:
-TODO: Window
+There was a major refactor in built-in wollok libraries. Now you have several extensible and shorter .wlk libs:
+
+* lang.wlk
+* lib.wlk
+* game.wlk
 
 ## Checks
 
