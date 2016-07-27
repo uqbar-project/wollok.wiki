@@ -69,3 +69,6 @@ You can activate Static Diagrams by selecting Window > Show View > Other... Stat
 * connections were in a weird position if you scrolled down or resized the diagram. 
 * If a WKO & a class shared the same mixin, it appeared twice. 
 * Instance variable names didn't appear in diagram. 
+
+# Issues solved
+You can see [here](https://github.com/uqbar-project/wollok/milestone/6?closed=1) a list of all issues solved in this release.
