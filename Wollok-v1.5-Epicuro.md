@@ -26,9 +26,11 @@ Remember, you can search it in IDE by pressing Ctrl + Shift + F3 and entering a 
 ## Checks
 
 Now Wollok validates that you should use 'self' word inside a WKO and not the name of the referenced WKO:
+
 ![image](https://cloud.githubusercontent.com/assets/4549002/17172042/b5bd609a-53c9-11e6-8c8b-e37c519652f8.png)
 
 It also warns the developer when using a variable just to return a value:
+
 ![image](https://cloud.githubusercontent.com/assets/4549002/17172301/c8e34dbe-53ca-11e6-8211-994bb0042f8c.png)
 
 # IDE
