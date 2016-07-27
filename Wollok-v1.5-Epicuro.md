@@ -23,7 +23,12 @@ Remember, you can search it in IDE by pressing Ctrl + Shift + F3 and entering a 
 
 ![image](https://cloud.githubusercontent.com/assets/4549002/17155608/2dff4762-535c-11e6-92e7-733bf93d880d.png)
 
-## Check
+## Checks
+
+Now Wollok validates that you should use 'self' word inside a WKO and not the name of the referenced WKO:
+
+![image](https://cloud.githubusercontent.com/assets/4549002/17172042/b5bd609a-53c9-11e6-8c8b-e37c519652f8.png)
+
 
 # IDE
 
