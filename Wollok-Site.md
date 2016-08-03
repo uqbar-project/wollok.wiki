@@ -1,0 +1,37 @@
+If you want to collaborate with Wollok Site, you must install Jekyll (Ruby based) on your system. Follow this steps.
+
+# Install Ruby & RVM
+If you are in Linux, this is a good tutorial: http://tecadmin.net/install-ruby-on-rails-on-ubuntu/
+
+# Checkout Site branch
+There is a special branch (that we should **never ever** merge into dev or master) called gh-pages-with-hyde
+
+```
+# git checkout gh-pages-with-hyde
+```
+
+Pull new changes
+
+# Install Jekyll
+
+```
+gem install jekyll
+```
+
+# Install dependencies
+
+```
+gem install github-pages
+```
+
+# Run Jekyll
+
+```
+jekyll server
+```
+
+If you see an error like "cannot load such file -- bundler (LoadError)" you should do a
+```
+gem install bundler
+```
+
