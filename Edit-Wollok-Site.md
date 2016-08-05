@@ -21,6 +21,7 @@ gem install jekyll
 # Install dependencies
 
 ```
+# gem install bundler
 # gem install github-pages
 # gem install jekyll-multiple-languages-plugin
 ```
@@ -33,8 +34,8 @@ jekyll server --incremental
 
 incremental is important to reload changes in an active server :smile: 
 
-If you see an error like "cannot load such file -- bundler (LoadError)" you should do a
+If you see an error like "cannot load such file -- bundler (LoadError)" you should see which rake is missing, and do
 ```
-gem install bundler
+# gem install -rake-
 ```
 
