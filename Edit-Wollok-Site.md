@@ -40,7 +40,7 @@ If you see an error like "cannot load such file -- bundler (LoadError)" you shou
 # gem install -rake-
 ```
 
-## My RVM does not work
+## RVM is not a function?
 Ok, see this pages:
 * [Linux Mint] (https://forums.linuxmint.com/viewtopic.php?t=151758)
 * [Ubuntu] (https://rvm.io/integration/gnome-terminal)
