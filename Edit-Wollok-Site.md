@@ -31,7 +31,7 @@ gem install jekyll
 jekyll server --incremental
 ```
 
--- incremental is important to reload changes in an active server :smile: 
+incremental is important to reload changes in an active server :smile: 
 
 If you see an error like "cannot load such file -- bundler (LoadError)" you should do a
 ```
