@@ -56,4 +56,4 @@ Try deleting Gemfile.lock and jekyll server afterwards.
 
 # Internationalization
 
-We use [this](https://github.com/Anthony-Gaudino/jekyll-multiple-languages-plugin) Jekyll plugin for i18n  internationalization.
+[This](https://github.com/Anthony-Gaudino/jekyll-multiple-languages-plugin) Jekyll plugin does not work with github pages.
