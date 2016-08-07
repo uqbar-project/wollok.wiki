@@ -246,17 +246,17 @@ This will probably need to be done on each test, since when the wollok interpret
 So here is a template for this kind of tests
 
 ```xtend
-        @Test	
+    @Test	
 	def void mydebuggertest() {
 		'''
-                    // WOLLOK CODE
+                // WOLLOK CODE
 		'''.debugSession [
 			setBreakPoint(4)
 		   	expect [ 
 				on(/* EVENT */)
-                                  .checkThat [vm | /* CHECK */ ]
-                                  .thenDo[ /* ACTION */ ]
-                                on(...)
+                              .checkThat [vm | /* CHECK */ ]
+                              .thenDo[ /* ACTION */ ]
+                            on(...)
 			]
 		]		
 	}
