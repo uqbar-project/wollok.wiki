@@ -10,7 +10,7 @@ mvn clean install
 
 That will run all of our tests cases. That includes:
 * JUnit test cases
-* XPect tests
+* [XPect](http://www.xpect-tests.org/) tests
 
 # Writing Tests
 
@@ -183,6 +183,103 @@ This tells that when autocompleting at "energia" (just after the return) it expe
 
 ## Scoping
 
-Scoping can also be checked with XPect
+Scoping can also be checked with [XPect](http://www.xpect-tests.org/)
 Although we are not doing that already :(
 We should spent some time researching how to do this.
+
+## Debugger
+
+There are many ways to test the debugger, since it is a complex architecture. When you actually debug a program using the IDE, it is launching a separated JVM so to be able to debug it the IDE "connects" to that wollok VM. This means that the debugger is implemeted as an interprocess comunication. In particular we use [RMI](https://es.wikipedia.org/wiki/Java_Remote_Method_Invocation).
+So there are several tests covering different parts of that whole architecture.
+
+Tests classes
+* **DebugWithoutThreadingTestCase**: it tests the execution of a program without the sockets communication (all in the same VM) and actually without the real debugger implementation that handles multithreading to be able to pause, resume, etc. So basically is more like an "interpreter" test than a debugger test. It just assert program elements evaluation order.
+* **InterpreterEvaluationOrderTestCase**: our first test. Similar to the previously mentioned, just that it uses Mockito. It asserts over the way the interpreter notifies the debugger (which is a listener)
+* **AbstractXDebuggingTestCase**: this is the **most complete kind of test** for the debugger. It sets-up the communication between the debugger client and the wollok JVM just like in a real execution with RMI. It also uses the XDebuggerImpl which means multithreading and ability to pause, resume, step-into, etc.. execution. We are building a DSL like infrastructure for this kind of tests, since having such a power means the test could be complex to write.
+**This is the recommended way to go if you want to add new tests to the debugger**
+
+Sample **AbstractXDebuggingTestCase** test:
+
+```xtend
+        @Test	
+	def void hittingABreakPointShouldRiseAndEvent() {
+		'''
+			program abc {
+				console.println("hello")
+				var a = 123
+				console.println("a is" + a)
+			}
+		'''.debugSession [
+			setBreakPoint(4)
+		   	expect [ 
+				on(suspended).thenDo[ resume ]
+				on(breakPointHit(4))
+					.checkThat [vm |
+						val frames = vm.stackFrames
+						// 1 stack level
+						assertNotNull(frames)
+						assertEquals(1, frames.size)
+						
+						// 1 variable (a = 123)
+						assertEquals(1, frames.get(0).variables.size)
+						frames.get(0).variables.get(0) => [
+							assertEquals("a", variable.name)
+							assertEquals("123", value.stringValue)	
+						]
+					]
+					.thenDo [ resume ]
+			]
+		]		
+	}
+```
+
+This will set a breakpoint on the last line of the program and assert that there's an "a" variable in the current stackframe with value "123". Then it will resume execution.
+
+Notice this initial step
+
+```xtend
+	on(suspended).thenDo[ resume ]
+```
+
+This will probably need to be done on each test, since when the wollok interpreter runs with the real debugger it pauses automatically just before starting to evaluate, waiting for the client to call "resume".
+
+So here is a template for this kind of tests
+
+```xtend
+        @Test	
+	def void mydebuggertest() {
+		'''
+                    // WOLLOK CODE
+		'''.debugSession [
+			setBreakPoint(4)
+		   	expect [ 
+				on(/* EVENT */)
+                                  .checkThat [vm | /* CHECK */ ]
+                                  .thenDo[ /* ACTION */ ]
+                                on(...)
+			]
+		]		
+	}
+```
+
+Where EVENTs are provided by static methods from the superclass:
+* **started()**
+* **suspended()**
+* **breakPointHit(nr)**
+
+CHECK is basically your code doing assertions.
+The "vm" parameter gives you the remote interface to the wollok interpreter so you can call "getStackFrames()" for example, to retrieve the actual state of the vm.
+
+ACTIONs are also provided as methods of the closure single parameter (there avoided by using xtend's it implicit receptor). The type of this object is DebugCommandHandler.
+Some of the actions:
+* pause()
+* resume()
+* stepOver()
+* stepInto()
+* stepReturn()
+* exit()
+* setBreakpoint(URI, lineNumber)
+* clearBreakpoint(URI, lineNumber)
+
+
+
