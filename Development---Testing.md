@@ -254,9 +254,9 @@ So here is a template for this kind of tests
 			setBreakPoint(4)
 		   	expect [ 
 				on(/* EVENT */)
-              .checkThat [vm | /* CHECK */ ]
-              .thenDo[ /* ACTION */ ]
-            on(...)
+                 .checkThat [vm | /* CHECK */ ]
+                 .thenDo[ /* ACTION */ ]
+               on(...)
 			]
 		]		
 	}
