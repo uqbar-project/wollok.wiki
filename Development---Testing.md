@@ -20,7 +20,10 @@ Here are some:
 * **Runtime behaviour**
 * **Static Validations/Checks**
 * **Formatter**
+* **Autocomplete/Code Assist**
 * **Scoping**
+* **Debugger**
+
 
 ## Runtime Behaviour (interpreter execution)
 
@@ -28,12 +31,12 @@ This tests validates the expected behaviour of a wollok program execution.
 For example when if I call a method that changes the value of an instance variable, then I expect exactly that. After calling it, the instance variable must have changed.
 
 The best way to test this is to extend from
-```
+```java
 org.uqbar.project.wollok.tests.interpreter.AbstractWollokInterpreterTestCase
 ```
 
 Then the tests methods are basically **wollok code** as a rich string which will include this pattern:
-```
+```bash
    << some code to be tested >>
    << some code that executes the case >>
    << some code asserting expecting post execution state >>
