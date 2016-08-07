@@ -34,6 +34,23 @@ jekyll server --incremental
 
 incremental is important to reload changes in an active server :smile: 
 
+Then you can navigate a local site in http://localhost:4000
+
+```
+fernando@dodain-pc ~/workspaces/wollok-dev/wollok $ jekyll server --incremental
+Configuration file: /home/fernando/workspaces/wollok-dev/wollok/_config.yml
+            Source: /home/fernando/workspaces/wollok-dev/wollok
+       Destination: /home/fernando/workspaces/wollok-dev/wollok/_site
+ Incremental build: enabled
+      Generating... 
+   GitHub Metadata: No GitHub API authentication could be found. Some fields may be missing or have incorrect data.
+                    done in 61.768 seconds.
+ Auto-regeneration: enabled for '/home/fernando/workspaces/wollok-dev/wollok'
+Configuration file: /home/fernando/workspaces/wollok-dev/wollok/_config.yml
+    Server address: http://127.0.0.1:4000/
+  Server running... press ctrl-c to stop.
+```
+
 ## Troubleshooting
 If you see an error like "cannot load such file -- bundler (LoadError)" you should see which rake is missing, and do
 ```
