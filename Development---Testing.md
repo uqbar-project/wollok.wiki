@@ -249,28 +249,28 @@ So here is a template for this kind of tests
     @Test	
 	def void mydebuggertest() {
 		'''
-                // WOLLOK CODE
+            // WOLLOK CODE
 		'''.debugSession [
 			setBreakPoint(4)
 		   	expect [ 
 				on(/* EVENT */)
-                              .checkThat [vm | /* CHECK */ ]
-                              .thenDo[ /* ACTION */ ]
-                            on(...)
+                          .checkThat [vm | /* CHECK */ ]
+                          .thenDo[ /* ACTION */ ]
+                        on(...)
 			]
 		]		
 	}
 ```
 
-Where EVENTs are provided by static methods from the superclass:
+Where **EVENTs** are provided by static methods from the superclass:
 * **started()**
 * **suspended()**
 * **breakPointHit(nr)**
 
-CHECK is basically your code doing assertions.
+**CHECK** is basically your code doing assertions.
 The "vm" parameter gives you the remote interface to the wollok interpreter so you can call "getStackFrames()" for example, to retrieve the actual state of the vm.
 
-ACTIONs are also provided as methods of the closure single parameter (there avoided by using xtend's it implicit receptor). The type of this object is DebugCommandHandler.
+**ACTIONs** are also provided as methods of the closure single parameter (there avoided by using xtend's it implicit receptor). The type of this object is DebugCommandHandler.
 Some of the actions:
 * pause()
 * resume()
