@@ -81,3 +81,12 @@ If you push to branch gh-pages-with-hyde the site will be automatically publishe
 
 Although we don't need to do anything, here's [the tutorial that shows how to accomplish this task](https://www.netlify.com/blog/2015/10/28/a-step-by-step-guide-jekyll-30-on-netlify) just in case we forget.
 
+# Picture effects
+Images are cropped using [this online application](https://pixlr.com/express/)
+Effects are
+* Effect | Unicolor | Amy
+* Adjustment - Color 
+ * Hue -16
+ * Saturation 30
+ * Brightness 0
+* You can also make adjustments Blur or Sharpen
