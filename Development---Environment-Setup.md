@@ -46,6 +46,15 @@ mvn clean install
 ```
 **You need to have an internet connection for the build, since maven tycho plugins required this :(**
 
+Be sure that
+
+* you are pointing to a JDK 1.8 in JAVA_HOME environment variable
+* it is recommended to configure MAVEN_OPTS with this setting 
+
+```bash
+MAVEN_OPTS=-Xmx2048m -XX:MaxPermSize=1024m
+```
+
 # Importing the code into the IDE #
 
 After you have built it with maven you can import all the projects into eclipse by using the **"Import existing Maven project"** option and selecting all the projects in the repository.
