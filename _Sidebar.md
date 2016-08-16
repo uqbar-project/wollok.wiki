@@ -12,3 +12,5 @@
  * [Adding a Template Proposals] (Development - Template Proposals)
  * [Adding a New Static Validation] (Development - Adding a New Static Validation)
  * [[Icons]]
+
+* [Edit Site](Edit site]
