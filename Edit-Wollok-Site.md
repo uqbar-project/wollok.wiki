@@ -23,7 +23,6 @@ gem install jekyll
 ```
 # gem install bundler
 # gem install github-pages
-# gem install jekyll-multiple-languages-plugin
 ```
 
 # Run Jekyll
