@@ -38,6 +38,26 @@ git clone https://github.com/uqbar-project/wollok.git
 git checkout dev
 ```
 
+Be sure that
+
+* you are pointing to a JDK 1.8 in JAVA_HOME environment variable
+* it is recommended to configure MAVEN_OPTS with this setting 
+
+```bash
+MAVEN_OPTS=-Xmx2048m
+```
+
+You can check this configuration
+
+```bash
+fernando@dodain-pc ~ $ mvn -v
+Apache Maven 3.3.9 (bb52d8502b132ec0a5a3f4c09453c07478323dc5; 2015-11-10T13:41:47-03:00)
+Maven home: /usr/local/apache-maven-3.3.9
+Java version: 1.8.0_45, vendor: Oracle Corporation
+Java home: /usr/lib/jvm/jdk1.8.0_45/jre
+Default locale: en_US, platform encoding: UTF-8
+```
+
 Then run perform a maven build to run all the tests and make sure it all runs fine
 
 ```bash
@@ -46,14 +66,6 @@ mvn clean install
 ```
 **You need to have an internet connection for the build, since maven tycho plugins required this :(**
 
-Be sure that
-
-* you are pointing to a JDK 1.8 in JAVA_HOME environment variable
-* it is recommended to configure MAVEN_OPTS with this setting 
-
-```bash
-MAVEN_OPTS=-Xmx2048m -XX:MaxPermSize=1024m
-```
 
 # Importing the code into the IDE #
 
