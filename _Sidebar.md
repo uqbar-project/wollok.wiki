@@ -13,4 +13,4 @@
  * [Adding a New Static Validation] (Development - Adding a New Static Validation)
  * [[Icons]]
 
-* [How To Edit Wollok Site](Edit site)
+* [How To Edit Wollok Site](Edit Wollok Site)
