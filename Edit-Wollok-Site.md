@@ -56,6 +56,11 @@ If you see an error like "cannot load such file -- bundler (LoadError)" you shou
 # gem install -rake-
 ```
 
+## You have activated colorator 1.0 but ...
+
+An error like this in Linux is solved by setting "true" to "Run command as a login shell" in Terminal settings (Edit > Profile Preferences... Title and Command)
+
+
 ## RVM is not a function?
 Ok, see this pages:
 * [Linux Mint] (https://forums.linuxmint.com/viewtopic.php?t=151758)
