@@ -2,13 +2,13 @@ So, I want to define a new class. What should I do?
 
 # Define a Wollok class/object
 
-Edit [wollok.wlk](https://github.com/uqbar-project/wollok/blob/dev/org.uqbar.project.wollok.lib/src/wollok.wlk)  file in project org.uqbar.project.wollok.lib, source folder src.
+Edit [lang.wlk](https://github.com/uqbar-project/wollok/blob/dev/org.uqbar.project.wollok.lib/src/wollok/lang.wlk) file in project org.uqbar.project.wollok.lib, source folder src.
 Let's suppose you want to define a **Range** class. Choose a name, like Range. Then you have to think
 * whether you will use a native class behind
 * or if you want to define a pure Wollok class/object
 
 # Wollok classes, references and methods
-The latter option is easy to implement... Go to [wollok.wlk](https://github.com/uqbar-project/wollok/blob/dev/org.uqbar.project.wollok.lib/src/wollok.wlk) and write your definition
+The latter option is easy to implement... Go to [lang.wlk](https://github.com/uqbar-project/wollok/blob/dev/org.uqbar.project.wollok.lib/src/lang.wlk) and write your definition
 
 ``` scala
 /**
@@ -36,10 +36,10 @@ Here you define
 
 # Native methods
 
-Certain methods are awkward to implement. Then you can use native clause in [wollok.wlk](https://github.com/uqbar-project/wollok/blob/dev/org.uqbar.project.wollok.lib/src/wollok.wlk):
+Certain methods are awkward to implement. Then you can use native clause in [lang.wlk](https://github.com/uqbar-project/wollok/blob/dev/org.uqbar.project.wollok.lib/src/wollok/lang.wlk):
 
 ``` java
-method aNativeMethod() native
+method forEach(closure) native
 ```
 
 A method without a body and that uses the **native** keyword. But it also has a regular Wollok method.
@@ -47,7 +47,6 @@ This is a native class. One that has at least one native method.
 So where's that method's implementation/code ?
 For that we have the **java side**
 
-There should be a corresponding [Range](https://github.com/uqbar-project/wollok/blob/dev/org.uqbar.project.wollok.lib/src/wollok/lang/Range.xtend) class in WDK with the same package in java/xtend (see below).
 
 # Native classes in WDK Lib
 
@@ -92,7 +91,7 @@ Every time someone instantiates the MyNative wollok class in a Wollok program, t
 
 Every wollok "native" method has its corresponding native implementation in Java/Xtend/etc.
 
-| wollok.wlk - Wollok Range class | Range.xtend |
+| lang.wlk - Wollok Range class | Range.xtend |
 | --- | --- |
 | `method forEach(closure) native` | `def void forEach(WollokObject proc) {` |
 
@@ -100,7 +99,7 @@ Now there are some situations where the java-side method cannot have the same na
 For example because of java reserved words, or in case you want to expose a message with a symbol like "+", etc.
 For these cases there's a special annotations **@NativeMessage("...")** you can use in the java-side that tells Wollok which message is this method implementing.
 
-| wollok.wlk - Wollok WDate class | WDate.xtend |
+| lang.wlk - Wollok WDate class | WDate.xtend |
 | --- | --- |
 | `method <(_aDate) native` | `@NativeMessage("<")` <br> `def lessThan(WDate aDate) {` |
 
@@ -109,7 +108,7 @@ NativeMessage annotation needs the name of the wollok method, then Wollok Interp
 Just to clarify: if you don't change the wollok method name, you don't need to use @NativeMessage.
 
 # Constructors
-A Wollok class should define its own constructors. Let's take a look into WDate wollok definition in [wollok.wlk](https://github.com/uqbar-project/wollok/blob/dev/org.uqbar.project.wollok.lib/src/wollok.wlk):
+A Wollok class should define its own constructors. Let's take a look into WDate wollok definition in [lang.wlk](https://github.com/uqbar-project/wollok/blob/dev/org.uqbar.project.wollok.lib/src/wollok/lang.wlk):
 
 ``` java
 class Date {
@@ -291,7 +290,7 @@ def plusDays(int days) {
 In the same fashion you can also define native objects
 
 Here is the Wollok side:
-**wollok.wlk**
+**lang.wlk**
 ```xtend
 package lib {
 	object console {
