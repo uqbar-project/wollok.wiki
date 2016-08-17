@@ -10,7 +10,7 @@ Let's suppose you want to define a **Range** class. Choose a name, like Range. T
 # Wollok classes, references and methods
 The latter option is easy to implement... Go to [wollok.wlk](https://github.com/uqbar-project/wollok/blob/dev/org.uqbar.project.wollok.lib/src/wollok.wlk) and write your definition
 
-``` java
+``` scala
 /**
  * @since 1.3
  */
@@ -36,15 +36,21 @@ Here you define
 
 # Native methods
 
-Certain methods are awkward to implement, like forEach. Then you can use native clause in [wollok.wlk](https://github.com/uqbar-project/wollok/blob/dev/org.uqbar.project.wollok.lib/src/wollok.wlk):
+Certain methods are awkward to implement. Then you can use native clause in [wollok.wlk](https://github.com/uqbar-project/wollok/blob/dev/org.uqbar.project.wollok.lib/src/wollok.wlk):
 
 ``` java
-		method forEach(closure) native
+method aNativeMethod() native
 ```
+
+A method without a body and that uses the **native** keyword. But it also has a regular Wollok method.
+This is a native class. One that has at least one native method.
+So where's that method's implementation/code ?
+For that we have the **java side**
 
 There should be a corresponding [Range](https://github.com/uqbar-project/wollok/blob/dev/org.uqbar.project.wollok.lib/src/wollok/lang/Range.xtend) class in WDK with the same package in java/xtend (see below).
 
 # Native classes in WDK Lib
+
 Project org.uqbar.project.wollok.lib has several packages
 * wollok.lang
 * wollok.lib
@@ -75,7 +81,12 @@ class Range extends AbstractJavaWrapper<IntegerRange> {
 	
 }
 ```
-You can see here the real implementation of forEach method
+
+Notice that the java class resolution is based on a naming convention.
+The wollok class full name is **"wollok.classes.natives.MyNative"**, therefore Wollok expects to find a java class with that exact name, somewhere in the classpath.
+
+Every time someone instantiates the MyNative wollok class in a Wollok program, the interpreter will also instantiate one of such java classes. So you can also store state in the native object.
+
 
 ## Native methods in depth
 
@@ -85,7 +96,9 @@ Every wollok "native" method has its corresponding native implementation in Java
 | --- | --- |
 | `method forEach(closure) native` | `def void forEach(WollokObject proc) {` |
 
-But, what happens if you want to map a method with a different name in Java? And what if you want to use a Java reserved word or symbol? Then you can use @NativeMessage annotation, like in < message for WDates:
+Now there are some situations where the java-side method cannot have the same name as the Wollok side.
+For example because of java reserved words, or in case you want to expose a message with a symbol like "+", etc.
+For these cases there's a special annotations **@NativeMessage("...")** you can use in the java-side that tells Wollok which message is this method implementing.
 
 | wollok.wlk - Wollok WDate class | WDate.xtend |
 | --- | --- |
@@ -96,9 +109,6 @@ NativeMessage annotation needs the name of the wollok method, then Wollok Interp
 Just to clarify: if you don't change the wollok method name, you don't need to use @NativeMessage.
 
 # Constructors
-How should I define a constructor? Well, if you model a **wollok wko** object is already instantiated and you can jump to next section.
-
-## Wollok class
 A Wollok class should define its own constructors. Let's take a look into WDate wollok definition in [wollok.wlk](https://github.com/uqbar-project/wollok/blob/dev/org.uqbar.project.wollok.lib/src/wollok.wlk):
 
 ``` java
@@ -115,22 +125,51 @@ const el2001 = new Date(4, 5, 2001)
 const hoy = new Date()
 ``` 
 
-Native objects have 3 possible constructors in WDate.xtend:
+# Access to Wollok Object 
 
-``` java
-new() { ... }
+Sometimes the native class might need access to the Wollok object instance, because there could be state or behaviour there defined in Wollok.
+For that there's a convention-over-configuration based on constructors.
 
-new(WollokObject obj) {
-     // here you can access wollok object 
-     // (referenced in Wollok as el2001 or hoy)
-     // in Range, you can access a Wollok reference like start or end...
-     obj.resolve("start").wollokToJava(Integer) as Integer 
+A native Java class might have one of the following constructors
 
-new(WollokObject obj, WollokInterpreter interpreter) {
-     // interpreter allows you to evaluate 
-     // a wollok expression
-     
-``` 
+* **new()**: empty constructor, won't give you access to the object
+* **new(WollokObject)**: Wollok will pass you the Wollok object instance upon instantiation
+* **new(WollokObject, WollokInterpreter)**: in case you also need the interpreter instance.
+
+Here is a small example showing access from java to the Wollok side.
+
+**Wollok side**
+```xtend
+class MyNativeWithAccessToObject {
+   var initialValue = 42
+   method lifeMeaning() native
+   method newDelta(d) native
+
+   method initialValue() {
+      return initialValue
+   } 
+}
+```
+Then **xtend-side**
+```xtend
+class MyNativeWithAccessToObject {
+   const WollokObject obj
+   var delta = 100
+	
+   new(WollokObject obj) {
+      self.obj = obj
+   }
+	
+   def lifeMeaning() {
+      // accessing initialValue Wollok reference
+      delta + (obj.resolve("initialValue") as WollokInteger).wrapped
+   }
+	
+   def newDelta(int newValue) {
+      delta = newValue
+   }	
+}
+```
 
 # Conversions between Java and Wollok
 
@@ -247,69 +286,7 @@ def plusDays(int days) {
 - Don't try to return another type of object in a constructor method. For example, if you are instantiating a Range, don't return a list.
 
 
-## Natives
-
-Wollok interpreter (runtime) is implemented in Java. This means that behind stages there are java classes and objects running your program.
-As all young languages it would be quiet common to find that Wollok misses some utility classes, frameworks or libraries that you could have in any other commercial languages. So in order to compensate that Wollok includes a mechanism to define Wollok classes and objects as "natives". This means that part of it will be actually implemented natively in Java code (or Xtend).
-
-### Native Classes
-
-One common case is to define a class as native. That involves a couple of parts.
-
-The Wollok side :
-
-**wollok.wlk**
-```xtend
-package classes.natives {
-
-	class MyNative {
-		method aNativeMethod() native
-		
-		method uppercased() {
-			return self.aNativeMethod().toUpperCase()
-		} 
-	}
-
-}
-```
-
-Notice that there is a method without a body and that uses the **native** keyword. But it also has a regular Wollok method.
-This is a native class. One that has at least one native method.
-So where's that method's implementation/code ?
-
-For that we have the **java side**
-
-```java
-package wollok.classes.natives;
-
-public class MyNative {
-	
-	public String aNativeMethod() {
-		return "Native hello message!";
-	}
-
-}
-```
-
-Notice that the java class resolution is based on a naming convention.
-The wollok class full name is **"wollok.classes.natives.MyNative"**, therefore Wollok expects to find a java class with that exact name, somewhere in the classpath.
-Every time someone instantiates the MyNative wollok class in a Wollok program, the interpreter will also instantiate one of such java classes. So you can also store state in the native object.
-
-Here is a sample usage for this case:
-```xtend
-import wollok.classes.natives.MyNative
-
-program nativeSample {
-	const obj = new MyNative()
-	const response = obj.aNativeMethod()
-	
-	console.println(response)            // SHOWS: Native hello message!
-	
-	console.println(obj.uppercased())    // SHOWS: NATIVE HELLO MESSAGE!
-}
-```
-
-### Native Objects
+# Native Objects
 
 In the same fashion you can also define native objects
 
@@ -358,72 +335,7 @@ Notice that the convention for the name is pretty similar to the one for classes
 
 __(This console sample is actually one of the Wollok built-in objects part of the library)__
 
-### Access to Wollok Object ###
-
-Sometimes the native class might need access to the Wollok object instance, because there could be state or behaviour there defined in Wollok.
-For that there's a convention-over-configuration based on constructors.
-
-A native Java class might have one of the following constructors
-
-* **new()**: empty constructor, won't give you access to the object
-* **new(WollokObject)**: Wollok will pass you the Wollok object instance upon instantiation
-* **new(WollokObject, WollokInterpreter)**: in case you also need the interpreter instance.
-
-Here is a small example showing access from java to the Wollok side.
-
-**Wollok side**
-```xtend
-class MyNativeWithAccessToObject {
-   var initialValue = 42
-   method lifeMeaning() native
-   method newDelta(d) native
-
-   method initialValue() {
-      return initialValue
-   } 
-}
-```
-Then **xtend-side**
-```xtend
-class MyNativeWithAccessToObject {
-   const WollokObject obj
-   var delta = 100
-	
-   new(WollokObject obj) {
-      self.obj = obj
-   }
-	
-   def lifeMeaning() {
-      delta + (obj.resolve("initialValue") as WollokInteger).wrapped
-   }
-	
-   def newDelta(int newValue) {
-      delta = newValue
-   }	
-}
-```
-
-### Method aliases and @NativeMethod ###
-
-We have seen that Wollok matches a given "Wollok native method" with a java method by convention using the same name.
-
-```xtend
-   method lifeMeaning() native      -->     public [type] lifeMeaning() { ... }
-```
-
-Now there are some situations where the java-side method cannot have the same name as the Wollok side.
-For example because of java reserved words, or in case you want to expose a message with a symbol like "+", etc.
-For these cases there's a special annotations **@NativeMessage("...")** you can use in the java-side that tells Wollok which message is this method implementing.
-
-Example:
-
-```xtend
-
-method assert(other) native     -->  @NativeMessage("assert") def assertImpl(boolean b) { ... }
-```
-
-
-### Caveats about natives ###
+# Caveats about natives 
 
 There are a couple of limitations or warning when working with natives objects / classes
 
