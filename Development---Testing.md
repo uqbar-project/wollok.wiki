@@ -180,6 +180,34 @@ This tells that when autocompleting at "energia" (just after the return) it expe
 * try
 * {
 
+## Quick Fixes
+
+Tests the transformations done by quickfixes. This kinds of tests inherits from **AbstractWollokQuickFixTestCase**.
+They look like this (initial code -> fixed code)
+
+```xtend
+@Test
+def testCapitalizeName(){
+			val initial = #['''
+		class myClass{
+			method someMethod(){
+				return null
+			}
+		}
+	''']
+
+	val result = #['''
+		class MyClass{
+			method someMethod(){
+				return null
+			}
+		}
+	''']
+	assertQuickfix(initial, result, Messages.WollokDslQuickfixProvider_capitalize_name)
+}
+```
+
+The last parameter is the message of the quickfix to apply
 
 ## Scoping
 
