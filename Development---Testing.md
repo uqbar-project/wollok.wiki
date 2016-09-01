@@ -21,6 +21,7 @@ Here are some:
 * **Static Validations/Checks**
 * **Formatter**
 * **Autocomplete/Code Assist**
+* **Quick Fixes**
 * **Scoping**
 * **Debugger**
 
