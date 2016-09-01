@@ -188,7 +188,7 @@ They look like this (initial code -> fixed code)
 ```xtend
 @Test
 def testCapitalizeName(){
-			val initial = #['''
+		val initial = #['''
 		class myClass{
 			method someMethod(){
 				return null
