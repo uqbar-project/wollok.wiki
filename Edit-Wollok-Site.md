@@ -18,11 +18,11 @@ Pull new changes
 gem install jekyll
 ```
 
-# Install dependencies
+# Install and build dependencies
 
 ```
 # gem install bundler
-# gem install github-pages
+# bundle install
 ```
 
 # Run Jekyll
