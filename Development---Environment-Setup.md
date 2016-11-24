@@ -9,8 +9,9 @@
 
 ### IDE
 
- * Download **XText 2.9.0** (it is build on top of Eclipse Mars. So if you like you can download eclipse mars and then install xtext with its update site)
- * Install **xsemantics** plugin from update site (use the version that matches xtext 2.9.0. Currently 1.9)
+ * Download Eclipse Neon from http://www.eclipse.org/downloads/
+ * Download **XText 2.10.x** (install xtext with its update site, from this link: http://www.eclipse.org/Xtext/download.html)
+ * Install **xsemantics** plugin from update site (use the version that matches xtext 2.10.x. Currently 1.10)
 ```
 http://master.dl.sourceforge.net/project/xsemantics/updates/releases/
 ```
