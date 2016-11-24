@@ -3,15 +3,14 @@
 ## General requirements
 * Maven 3.2.x
 * Java 1.8.x (wollok >= 1.3.0)
-* Java 1.7.x (wollok <= 1.2.0)
 
 ## For Current Wollok Versions
 
 ### IDE
 
  * Download Eclipse Neon from http://www.eclipse.org/downloads/
- * Download **XText 2.10.x** (install xtext with its update site, from this link: http://www.eclipse.org/Xtext/download.html)
- * Install **xsemantics** plugin from update site (use the version that matches xtext 2.10.x. Currently 1.10)
+ * Download **XText 2.10.0** (install xtext with its update site, from this link: http://www.eclipse.org/Xtext/download.html)
+ * Install **xsemantics** plugin from update site (use the version that matches xtext 2.10.0. Currently 1.10)
 ```
 http://master.dl.sourceforge.net/project/xsemantics/updates/releases/
 ```
@@ -87,21 +86,9 @@ Window > Preferences > Find "target" and set "Target Platform" to definition in 
 If there are errors in this target platform definition, you should Edit it, and then Reload it (you must have Internet connection).
 
 
-## For Wollok <= 1.2.0
-
-# IDE
-
-Similar steps as the current version, just that you need to use **XText 2.7.3**, and it's a little bit more complicated to get.
-
- * Download [Eclipse Luna version](https://www.eclipse.org/downloads/packages/eclipse-ide-java-developers/lunasr2) (you MUST use LUNA and not a newer version!) 
- * Download [eclipse's XText distribution v2.7.3](http://www.eclipse.org/downloads/download.php?file=/modeling/tmf/xtext/downloads/drops/2.7.3/R201411190455/tmf-xtext-Update-2.7.3.zip)
- * Install it as an archived repository - Help -> Install New Software -> Add (work with) -> Archive
- * XSemantics: use version 1.7
-
-
 # Running tests
 
-Run all JUNIt tests from eclipse by right-clicknig the "org.uqbar.project.wollok.test" project.
+Run all JUNIt tests from eclipse by right-clicking the "org.uqbar.project.wollok.test" project.
 
 If your machine is in a different locale/language than english, then some tests will fail, since they expect english messages.
 To fix that configure the Run Configuration for the test adding the following JVM arguments
