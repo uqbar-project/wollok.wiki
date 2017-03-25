@@ -9,7 +9,7 @@
 ### IDE
 
  * Download Eclipse Neon from http://www.eclipse.org/downloads/
-Select "DSL Eclipse" Installation. This installs **XText 2.10.0** (so you don't have to use its update site, http://www.eclipse.org/Xtext/download.html)
+Select "Eclipse DSL Tools" Installation. This installs **XText 2.10.0** (so you don't have to use its update site, http://www.eclipse.org/Xtext/download.html)
 
  * Install **xsemantics** plugin from update site (use the version that matches xtext 2.10.0. Currently 1.10)
 ```
