@@ -9,13 +9,14 @@
 ### IDE
 
  * Download Eclipse Neon from http://www.eclipse.org/downloads/
- * Download **XText 2.10.0** (install xtext with its update site, from this link: http://www.eclipse.org/Xtext/download.html)
-**Be careful**: Maybe this [link](http://www.eclipse.org/downloads/download.php?file=/modeling/tmf/xtext/downloads/drops/2.10.0/R201605250459/tmf-xtext-Update-2.10.0.zip&mirror_id=576) it's the only that could lead you to happiness (there's a Xtext 2.11 Version so nothing below will work)
+Select "DSL Eclipse" Installation. This installs **XText 2.10.0** (so you don't have to use its update site, http://www.eclipse.org/Xtext/download.html)
+
  * Install **xsemantics** plugin from update site (use the version that matches xtext 2.10.0. Currently 1.10)
 ```
 http://master.dl.sourceforge.net/project/xsemantics/updates/releases/
 ```
- * Install **xpect** from update site (same as for xsemantics)
+
+ * Install **xpect** from update site (same as for xsemantics). Xpect 0.1.0 Version & JDT Unit Extension 0.1.0.
 ```
 http://www.xpect-tests.org/updatesite/nightly/
 ```
