@@ -10,6 +10,7 @@
 
  * Download Eclipse Neon from http://www.eclipse.org/downloads/
  * Download **XText 2.10.0** (install xtext with its update site, from this link: http://www.eclipse.org/Xtext/download.html)
+**Be careful**: Maybe this [link](http://www.eclipse.org/downloads/download.php?file=/modeling/tmf/xtext/downloads/drops/2.10.0/R201605250459/tmf-xtext-Update-2.10.0.zip&mirror_id=576) it's the only that could lead you to happiness (there's a Xtext 2.11 Version so nothing below will work)
  * Install **xsemantics** plugin from update site (use the version that matches xtext 2.10.0. Currently 1.10)
 ```
 http://master.dl.sourceforge.net/project/xsemantics/updates/releases/
