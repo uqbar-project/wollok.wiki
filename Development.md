@@ -36,5 +36,5 @@ The following pages contain useful information for Wollok developers.
 * <img src="https://cloud.githubusercontent.com/assets/4549002/24625778/76ccf10c-1886-11e7-8cfe-24ea228a1789.png" height="24px" width="24px"/>[ Adding a Template Proposals](Development---Template-Proposals): how to add a template proposal (autocomplete) for a language element. 
 * <img src="https://cloud.githubusercontent.com/assets/4549002/24626124/a49457ba-1886-11e7-932b-21c7ee7a4fa9.png" height="24px" width="24px"/>[ Adding a New Static Validation](Development---Adding-a-New-Static-Validation): how to add a new static check/validation (warning / error)
 * <img src="https://cloud.githubusercontent.com/assets/4549002/24626202/e232d222-1886-11e7-902b-f60732001e48.png" height="24px" with="24px"/>[ Adding a QuickFix](Development---Adding-a-QuickFix)
-* <img src="https://cloud.githubusercontent.com/assets/4549002/24626250/0a6e4ece-1887-11e7-8b7d-45e410b89ee0.png" height="24px" with="24px"/>[[Deploying Wollok]], including Wollok SCM, developing a local Wollok product, mirroring, etc.
+* <img src="https://cloud.githubusercontent.com/assets/4549002/24626250/0a6e4ece-1887-11e7-8b7d-45e410b89ee0.png" height="24px" with="24px"/>[[Deploying Wollok]]: how to build & release Wollok products in a SCM environment
 
