@@ -6,7 +6,7 @@ Wollok is being developed on top of XText stack. So, if you are not familiar wit
 
 # Wollok Design
 
-* [Interpreter Design](Development - Design - Interpreter)
+* [Interpreter Design](Development---Design---Interpreter)
 * [Natives Objects Implementation](Development---Design---Natives-Mechanism-Implementation)
 
 # Contribution workflow
