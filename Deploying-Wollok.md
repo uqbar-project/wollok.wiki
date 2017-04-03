@@ -1,6 +1,5 @@
 
-Deploying Wollok
- * [Generating Products Locally](Development - Generating Products)
- * [Mirroring Eclipse Repositories](Mirroring Eclipse Repositories)
- * [Releasing](https://github.com/uqbar-project/wollok/wiki/Development---Releasing)
- * [[Icons]]
+ * [Generating Products Locally](Development---Generating-Products)
+ * [Mirroring Eclipse Repositories](Mirroring-Eclipse-Repositories)
+ * [Releasing](Development---Releasing)
+ * [[Icons]]: how to build product icons
