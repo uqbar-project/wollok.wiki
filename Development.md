@@ -32,9 +32,9 @@ The following pages contain useful information for Wollok developers.
 * <img src="https://cloud.githubusercontent.com/assets/4549002/24625277/e39387bc-1884-11e7-8645-19f96354381e.png" height="24px" width="24px"/>[ Developer Environment Setup](https://github.com/uqbar-project/wollok/wiki/Development---Environment-Setup)
 * <img src="https://cloud.githubusercontent.com/assets/4549002/24625352/2494e198-1885-11e7-8e74-d45a503feb12.png"  height="24px" width="24px"/>[ Developing a Wollok SDK Class](Developing-a-Wollok-Class): Contribute a class to the Wollok lib SDK
 * <img src="https://cloud.githubusercontent.com/assets/4549002/24624961/d31a3224-1883-11e7-9be7-3e742b4e5ae8.png" height="24px" width="24px"/>[ Changing the Language](Development---Design---Changing-the-Language): how to add a syntax element and change all parts of the language to intepret, check, run and test that element
-* <img src="https://cloud.githubusercontent.com/assets/4549002/24625307/f9431f32-1884-11e7-9c81-bec5cfbd8926.png" height="24px" width ="24px"/>[Testing](Development---Testing): how to run wollok tests and how to write them.
-* [Adding a Template Proposals](Development---Template-Proposals): how to add a template proposal (autocomplete) for a language element. 
-* [Adding a New Static Validation](Development---Adding-a-New-Static-Validation): how to add a new static check/validation (warning / error)
-* [Adding a QuickFix](Development---Adding-a-QuickFix)
-* [[Deploying Wollok]], including Wollok SCM, developing a local Wollok product, mirroring, etc.
+* <img src="https://cloud.githubusercontent.com/assets/4549002/24625307/f9431f32-1884-11e7-9c81-bec5cfbd8926.png" height="24px" width ="24px"/>[ Testing](Development---Testing): how to run wollok tests and how to write them.
+* <img src="https://cloud.githubusercontent.com/assets/4549002/24625778/76ccf10c-1886-11e7-8cfe-24ea228a1789.png" height="24px" width="24px"/>[ Adding a Template Proposals](Development---Template-Proposals): how to add a template proposal (autocomplete) for a language element. 
+* <img src="https://cloud.githubusercontent.com/assets/4549002/24626124/a49457ba-1886-11e7-932b-21c7ee7a4fa9.png" height="24px" width="24px"/>[ Adding a New Static Validation](Development---Adding-a-New-Static-Validation): how to add a new static check/validation (warning / error)
+* <img src="https://cloud.githubusercontent.com/assets/4549002/24626202/e232d222-1886-11e7-902b-f60732001e48.png" height="24px" with="24px"/>[ Adding a QuickFix](Development---Adding-a-QuickFix)
+* <img src="https://cloud.githubusercontent.com/assets/4549002/24626250/0a6e4ece-1887-11e7-8b7d-45e410b89ee0.png" height="24px" with="24px"/>[[Deploying Wollok]], including Wollok SCM, developing a local Wollok product, mirroring, etc.
 
