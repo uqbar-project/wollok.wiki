@@ -9,8 +9,8 @@
  * [Design Natives Mechanism Implementation](Development   Design   Natives Mechanism Implementation)
  * [Adding a Template Proposals] (Development - Template Proposals)
  * [Adding a New Static Validation] (Development - Adding a New Static Validation)
- * [Interpreter Design](Development   Design   Interpreter)
- * [Changing the Language] (Development - Design - Changing the Language)
+ * [[Interpreter Design|(Development   Design   Interpreter)]]
+ * [[Changing the Language|(Development - Design - Changing the Language)]]
 
 * All about Deploys
  * [Generating Products Locally](Development - Generating Products)
