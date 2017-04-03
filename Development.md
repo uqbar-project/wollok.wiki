@@ -30,8 +30,8 @@ We use standard open source practices with github.
 The following pages contain useful information for Wollok developers.
 
 * <img src="https://cloud.githubusercontent.com/assets/4549002/24624776/43ccf3e0-1883-11e7-958d-b2b7e01ffc85.png" height="24px" width="24px"/>[ Developer Environment Setup](https://github.com/uqbar-project/wollok/wiki/Development---Environment-Setup)
-* <img src="https://cloud.githubusercontent.com/assets/4549002/24624961/d31a3224-1883-11e7-9be7-3e742b4e5ae8.png"  height="24px" width="24px"/>[ Developing a Wollok SDK Class](Developing-a-Wollok-Class): Contribute a class to the Wollok lib SDK
-* <https://cloud.githubusercontent.com/assets/4549002/24625034/1fa7e960-1884-11e7-93f7-44703d895ff2.png/>[ Changing the Language](Development---Design---Changing-the-Language): how to add a syntax element and change all parts of the language to intepret, check, run and test that element
+* <img src="https://cloud.githubusercontent.com/assets/4549002/24625034/1fa7e960-1884-11e7-93f7-44703d895ff2.png"  height="24px" width="24px"/>[ Developing a Wollok SDK Class](Developing-a-Wollok-Class): Contribute a class to the Wollok lib SDK
+* <img src="https://cloud.githubusercontent.com/assets/4549002/24624961/d31a3224-1883-11e7-9be7-3e742b4e5ae8.png" height="24px" width="24px"/>[ Changing the Language](Development---Design---Changing-the-Language): how to add a syntax element and change all parts of the language to intepret, check, run and test that element
 * [Testing](Development---Testing): how to run wollok tests and how to write them.
 * [Adding a Template Proposals](Development---Template-Proposals): how to add a template proposal (autocomplete) for a language element. 
 * [Adding a New Static Validation](Development---Adding-a-New-Static-Validation): how to add a new static check/validation (warning / error)
