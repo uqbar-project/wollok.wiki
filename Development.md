@@ -18,7 +18,7 @@ We use standard open source practices with github.
 1. Fork the repository
 1. Create a feature branch for you to work
 1. Commit changes and push the new branch to your repo
-1. Once you think it is ok and passes all the tests then **create a Pull Request to integrate that branch agains our repository's **dev branch**
+1. Once you think it is ok and passes all the tests then **create a Pull Request (PR)** to integrate that branch against our repository's **dev branch**
 
 **If you have access to our repository then**
 
