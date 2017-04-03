@@ -29,7 +29,7 @@ We use standard open source practices with github.
 
 The following pages contain useful information for Wollok developers.
 
-* <img src="https://cloud.githubusercontent.com/assets/4549002/24624776/43ccf3e0-1883-11e7-958d-b2b7e01ffc85.png" height="48px" width="48px">[Developer Environment Setup](https://github.com/uqbar-project/wollok/wiki/Development---Environment-Setup)
+* <img src="https://cloud.githubusercontent.com/assets/4549002/24624776/43ccf3e0-1883-11e7-958d-b2b7e01ffc85.png" height="24px" width="24px">[Developer Environment Setup](https://github.com/uqbar-project/wollok/wiki/Development---Environment-Setup)
 * [Developing a Wollok SDK Class](Developing-a-Wollok-Class): Contribute a class to the Wollok lib SDK
 * [Changing the Language](Development---Design---Changing-the-Language): how to add a syntax element and change all parts of the language to intepret, check, run and test that element
 * [Testing](Development---Testing): how to run wollok tests and how to write them.
