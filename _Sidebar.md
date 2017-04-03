@@ -5,7 +5,7 @@
 * [Development](Development)
  * [Developer Environment Setup](https://github.com/uqbar-project/wollok/wiki/Development---Environment-Setup)
  * [Testing Wollok](https://github.com/uqbar-project/wollok/wiki/Development---Testing)
- * [Developing a Wollok SDK Class](Developing_a_Wollok_Class.md)
+ * [[Developing a Wollok SDK Class|Developing_a_Wollok_Class]]
  * [Design Natives Mechanism Implementation](Development   Design   Natives Mechanism Implementation)
  * [Adding a Template Proposals] (Development - Template Proposals)
  * [Adding a New Static Validation] (Development - Adding a New Static Validation)
