@@ -11,7 +11,7 @@ For example, if you want to show WSuite elements
 * then methods & tests definitions
 no matter how it is defined in .xtext file, you can do
 
-```scala
+```xtend
 def _createChildren(IOutlineNode parentNode, WSuite it) {
     #[members].children(parentNode)
     parentNode.createEObjectNode(fixture)
