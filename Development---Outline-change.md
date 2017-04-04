@@ -5,6 +5,20 @@ Outline view offers a hierarchical view of Wollok Objects.
 
 If you want to change the default view (that is, all elements are displayed in a hierarchical tree) you can check **WollokDslOutlineTreeProvider** implementation in `org.uqbar.project.wollok.ui.outline` package.
 
+For example, if you want to show WSuite elements 
+* first, the variable declarations
+* then, a fixture if it is present
+* then methods & tests definitions
+no matter how it is defined in .xtext file, you can do
+
+```scala
+def _createChildren(IOutlineNode parentNode, WSuite it) {
+    #[members].children(parentNode)
+    parentNode.createEObjectNode(fixture)
+    #[tests].children(parentNode)
+}
+```
+
 ## Outline elements
 You can customize these properties of each outline element
 * text
