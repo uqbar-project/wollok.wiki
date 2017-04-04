@@ -1,5 +1,5 @@
 
-Quick Fixes are a useful tool in order to accelerate development and learning to the student.
+Quick Fixes are a useful tool in order to accelerate development and learning to students.
 
 ![image](https://cloud.githubusercontent.com/assets/4549002/24683448/74e38d20-1975-11e7-9d1e-a386a37cf89e.png)
 
