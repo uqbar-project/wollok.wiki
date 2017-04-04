@@ -1,0 +1,27 @@
+
+Outline view offers a hierarchical view of Wollok Objects.
+
+TODO: Add an image
+
+If you want to change the default view (that is, all elements are displayed in a hierarchical tree) you can check **WollokDslOutlineTreeProvider** implementation in org.uqbar.project.wollok.ui.outline package.
+
+## Outline elements
+You can customize these properties of each outline element
+* text
+* image
+
+This is achieved in **WollokDslLabelProvider** class in org.uqbar.project.wollok.ui.labeling package, using dispatch methods. For example, if you want to customize the way *Fixture* elements appear, you define 2 dispatch methods:
+
+```scala
+def image(WFixture it) { 'fixture.png' } // fixture.png must be placed in *icons* folder of the same project
+def text(WFixture it) { 'fixture' }
+```
+
+You can also use variables and messages for a certain element:
+
+```scala
+def text(WNamedObject it) { name }
+```
+
+# Further information
+Please see [Xtext Outline documentation](http://www.eclipse.org/Xtext/documentation.html#outline)
