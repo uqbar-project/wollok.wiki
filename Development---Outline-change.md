@@ -12,7 +12,7 @@ You can customize these properties of each outline element
 
 This is achieved in **WollokDslLabelProvider** class in `org.uqbar.project.wollok.ui.labeling` package, using dispatch methods. For example, if you want to customize the way *Fixture* elements appear, you define 2 dispatch methods:
 
-```scala
+```xtend
 def image(WFixture it) { 'fixture.png' } 
     /** fixture.png must be placed in *icons* folder of the same project */
 def text(WFixture it) { 'fixture' }
