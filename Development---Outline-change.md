@@ -1,7 +1,7 @@
 
 Outline view offers a hierarchical view of Wollok Objects.
 
-https://cloud.githubusercontent.com/assets/4549002/24660291/87b35a20-1925-11e7-853f-724901841440.png
+[!image](https://cloud.githubusercontent.com/assets/4549002/24660291/87b35a20-1925-11e7-853f-724901841440.png)
 
 If you want to change the default view (that is, all elements are displayed in a hierarchical tree) you can check **WollokDslOutlineTreeProvider** implementation in `org.uqbar.project.wollok.ui.outline` package.
 
