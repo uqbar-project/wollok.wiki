@@ -39,4 +39,4 @@ def text(WNamedObject it) { name }
 ```
 
 # Further information
-Please see [Xtext Outline documentation](http://www.eclipse.org/Xtext/documentation.html#outline)
+Please see [Xtext Outline documentation](http://www.eclipse.org/Xtext/documentation/310_eclipse_support.html#outline)
