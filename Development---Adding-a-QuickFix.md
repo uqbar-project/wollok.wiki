@@ -9,11 +9,33 @@ There is also an important class: QuickFixUtils in the same package, which provi
 For example extension methods for common tasks when directly manipulating the document text, like adding a variable or defining a new method.
 
 ## An example
-In a method there is an invalid assignment to an unexistent variable. So, Quick Fix should create it.
-In WollokDslQuickfixProvider.
+In a method there is an invalid assignment to an unexistent variable. So, Quick Fix proposes several actions to fix this error.
 
-TODO: Explain the link between WollokDslQuickfixProvider method and its menu.
- 
+1. First of all, we have to catch error reported by Validator
+
+```scala
+@Fix(WollokDslValidator.CLASS_NAME_MUST_START_UPPERCASE)
+```
+Or dig into another kind of error, like unresolved references. It depends on each case.
+
+1. Then, propose a quick fix by adding a menu option with an action that handles the fix.
+For example, if you want to add a local variable to a test, suite, class, wko or unnamed object, you can do this:
+
+```scala
+// create local var
+issueResolutionAcceptor.accept(issue, 'Create local variable', 'Create new local variable.', "variable.gif") [ e, context |
+	val newVarName = xtextDocument.get(issue.offset, issue.length)
+	val firstExpressionInContext = e.firstExpressionInContext
+	context.insertBefore(firstExpressionInContext, VAR + " " + newVarName)
+]
+```
+
+See also 
+
+* WMethodContainerExtensions
+* WollokModelExtensions
+
+both in package org.uqbar.project.wollok.model, project org.uqbar.project.wollok
 
 ## Further information
 Please see [Xtext online documentation](http://www.eclipse.org/Xtext/documentation/310_eclipse_support.html#quick-fixes)
