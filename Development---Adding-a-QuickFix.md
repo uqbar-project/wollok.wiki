@@ -13,7 +13,7 @@ In a method there is an invalid assignment to an unexistent variable. So, Quick 
 
 1. First of all, we have to catch error reported by Validator
 
-```scala
+```xtend
 @Fix(WollokDslValidator.CLASS_NAME_MUST_START_UPPERCASE)
 ```
 Or dig into another kind of error, like unresolved references. It depends on each case.
@@ -21,7 +21,7 @@ Or dig into another kind of error, like unresolved references. It depends on eac
 1. Then, propose a quick fix by adding a menu option with an action that handles the fix.
 For example, if you want to add a local variable to a test, suite, class, wko or unnamed object, you can do this:
 
-```scala
+```xtend
 // create local var
 issueResolutionAcceptor.accept(issue, 'Create local variable', 'Create new local variable.', "variable.gif") [ e, context |
 	val newVarName = xtextDocument.get(issue.offset, issue.length)
