@@ -18,7 +18,7 @@ In a method there is an invalid assignment to an unexistent variable. So, Quick 
 ```
 Or dig into another kind of error, like unresolved references. It depends on each case.
 
-1. Then, propose a quick fix by adding a menu option with an action that handles the fix.
+2. Then, propose a quick fix by adding a menu option with an action that handles the fix.
 For example, if you want to add a local variable to a test, suite, class, wko or unnamed object, you can do this:
 
 ```xtend
@@ -28,6 +28,23 @@ issueResolutionAcceptor.accept(issue, 'Create local variable', 'Create new local
 	val firstExpressionInContext = e.firstExpressionInContext
 	context.insertBefore(firstExpressionInContext, VAR + " " + newVarName)
 ]
+```
+
+You can also hide quick fixes options depending on a certain element. For example, adding an instance variable is not an option if you are in an isolated test definition file:
+
+```xtend
+val targetContext = target.getSelfContext
+val hasMethodContainer = targetContext != null
+...
+// create instance var
+if (hasMethodContainer) {
+	issueResolutionAcceptor.accept(issue, 'Create instance variable', 'Create new instance variable.', "variable.gif") [ e, context |
+	   val newVarName = xtextDocument.get(issue.offset, issue.length)
+	   val declaringContext = e.declaringContext
+	   val firstClassChild = declaringContext.eContents.head
+	   context.insertBefore(firstClassChild, VAR + " " + newVarName)
+        ]
+}
 ```
 
 See also 
