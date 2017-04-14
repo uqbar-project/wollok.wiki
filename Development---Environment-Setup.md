@@ -9,9 +9,9 @@
 ### IDE
 
  * Download Eclipse Neon from http://www.eclipse.org/downloads/
-Select "Eclipse DSL Tools" Installation. 
+  * Select "Eclipse DSL Tools" Installation. 
 
-* Install **XText 2.11* from update site 
+* Install *XText 2.11* from update site 
 ```
 http://download.eclipse.org/modeling/tmf/xtext/updates/composite/releases/
 ```
