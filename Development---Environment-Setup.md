@@ -13,15 +13,15 @@ Select "Eclipse DSL Tools" Installation.
 
 * Install **XText 2.11* from update site 
 ```
-http://www.eclipse.org/Xtext/download.html
+http://download.eclipse.org/modeling/tmf/xtext/updates/composite/releases/
 ```
 
- * Install **xsemantics** plugin from update site (use the version that matches xtext 2.10.0. Currently 1.10)
+ * Install **xsemantics** plugin from update site (use the version that matches xtext 2.11.0. Currently 1.11)
 ```
 http://master.dl.sourceforge.net/project/xsemantics/updates/releases/
 ```
 
- * Install **xpect** from update site (same as for xsemantics). Xpect 0.1.0 Version & JDT Unit Extension 0.1.0.
+ * Install **xpect** from update site (same as for xsemantics). Xpect 0.2.0 Version & JDT Unit Extension 0.1.0.
 ```
 http://www.xpect-tests.org/updatesite/nightly/
 ```
