@@ -8,8 +8,7 @@
 
 ### IDE
 
- * Download Eclipse Neon from http://www.eclipse.org/downloads/
-  * Select "Eclipse DSL Tools" Installation. 
+ * Download Eclipse Neon from http://www.eclipse.org/downloads/ ("Eclipse IDE for Java Developers" should be fine, since "Eclipse DSL Tools" installs 2.10 XText Version which we are not willing to use)
 
 * Install *XText 2.11* from update site 
 ```
