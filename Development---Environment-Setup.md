@@ -1,7 +1,7 @@
 # Preparing the development environment #
 
 ## General requirements
-* Maven 3.2.x
+* Maven 3.2.x (please refer to [installation instructions](https://maven.apache.org/install.html))
 * Java 1.8.x (wollok >= 1.3.0)
 
 ## For Current Wollok Versions
