@@ -31,6 +31,9 @@ http://www.xpect-tests.org/updatesite/nightly/
 
 This should work independently of your IDE (eclipse)
 
+* Install git
+Following [this instructions](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
+
 * Clone the repository
 ```bash 
 # using ssh
