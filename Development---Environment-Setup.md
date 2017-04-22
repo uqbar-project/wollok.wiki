@@ -66,10 +66,19 @@ Default locale: en_US, platform encoding: UTF-8
 
 Then run perform a maven build to run all the tests and make sure it all runs fine
 
-```bash
+``` bash
 cd org.uqbar.project.wollok.releng/
 mvn clean install
 ```
+
+**If you are in a Spanish installation, build will fail**, so you have to manually set english configuration
+
+``` bash
+cd org.uqbar.project.wollok.releng/
+mvn clean install -Duser.language=en -Duser.country=US -Dnl=
+```
+
+
 **You need to have an internet connection for the build, since maven tycho plugins required this :(**
 
 
