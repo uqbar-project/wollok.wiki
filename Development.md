@@ -1,6 +1,8 @@
 # Introductory reading
 
 Wollok is being developed on top of XText stack. So, if you are not familiar with it, maybe it would be a good start to take a look at the following links:
+* [Xtext Notes Written by the Chair (spanish)](https://sites.google.com/site/programacionhm/conceptos/dsls/domainspecificlanguage/dsl---xtext)
+* [Xtext Notes Written by the Chair (english)](http://blog.uqbar-project.org/2015/06/tutorial-language-development-with.html)
 * [Xtext Documentation](https://eclipse.org/Xtext/documentation/)
 * [Xtext in 5 minutes](https://eclipse.org/Xtext/documentation/101_five_minutes.html)
 
