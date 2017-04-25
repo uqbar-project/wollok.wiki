@@ -23,13 +23,16 @@ We use standard open source practices with github.
 1. Commit changes and push the new branch to your repo. You may solve feature in [Wollok or with native code](https://github.com/uqbar-project/wollok/wiki/Developing-a-Wollok-Class)
 1. Then you should [add some tests](https://github.com/uqbar-project/wollok/wiki/Development---Testing).
 1. Once you think it is ok and passes all the tests then **create a Pull Request (PR)** to integrate that branch against our repository's **dev branch**. **IMPORTANT**: If you are solving an issue, please, name the branch & PR with a label "#xxxxx", where xxxxx is the number of github issue. For example: *fix-#1013-removing-elements-of-collection-during-iteration*.
+1. Ask for a reviewer!
 1. Take another issue and start again!!!
 
 **If you have access to our repository then**
 
 1. Same as above but without the need to fork the repository.
-1. Still use feature branches with PR
+1. Put the Issue "in progress" and assign it to you.
+1. Still use feature branches with PR.
 
+In both cases it is important to refer to the issue in the name of the PR or the comment, or something. If you use the #1023 (# and number) all the tools assign the relationship between the issues and the PR.
 
 # Useful sections (How-To's)
 
