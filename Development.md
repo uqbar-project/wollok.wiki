@@ -15,6 +15,7 @@ Wollok is being developed on top of XText stack. So, if you are not familiar wit
 # Contribution workflow
 
 We use standard open source practices with github.
+We are using [Waffle.io](https://waffle.io/uqbar-project/wollok) to handle the issues. To look for an issue to fix, the best thing is looking at the Backlog category on Waffle. The backlog category includes all the issues we think that could be good for the next release.
 
 **If you don't have access to the repository then**
 
