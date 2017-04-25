@@ -19,10 +19,11 @@ We use standard open source practices with github.
 **If you don't have access to the repository then**
 
 1. Fork the repository
-1. Create a feature branch for you to work
+1. Create a feature branch for you to work with a descriptive name.
 1. Commit changes and push the new branch to your repo. You may solve feature in [Wollok or with native code](https://github.com/uqbar-project/wollok/wiki/Developing-a-Wollok-Class)
 1. Then you should [add some tests](https://github.com/uqbar-project/wollok/wiki/Development---Testing).
 1. Once you think it is ok and passes all the tests then **create a Pull Request (PR)** to integrate that branch against our repository's **dev branch**. **IMPORTANT**: If you are solving an issue, please, name the branch & PR with a label "#xxxxx", where xxxxx is the number of github issue. For example: *fix-#1013-removing-elements-of-collection-during-iteration*.
+1. Take another issue and start again!!!
 
 **If you have access to our repository then**
 
