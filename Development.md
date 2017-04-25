@@ -29,8 +29,9 @@ We use standard open source practices with github.
 **If you have access to our repository then**
 
 1. Same as above but without the need to fork the repository.
-1. Put the Issue "in progress" and assign it to you.
+1. Put the Issue "in progress" and assign it to you, and also set the milestone to the future release.
 1. Still use feature branches with PR.
+1. Once you have created the PR, move the issue to "To Check"
 
 In both cases it is important to refer to the issue in the name of the PR or the comment, or something. If you use the #1023 (# and number) all the tools assign the relationship between the issues and the PR.
 
