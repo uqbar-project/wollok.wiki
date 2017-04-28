@@ -54,8 +54,8 @@ class ListTestCase extends AbstractWollokInterpreterTestCase {
 	def void testSize() {
 		'''
 		program p {
-			val numbers = #[23, 2, 1]		
-			this.assertEquals(3, numbers.size())
+			const numbers = #{23, 2, 1}		
+			assert.equals(3, numbers.size())
 		}'''.interpretPropagatingErrors
 	}
 }
@@ -82,8 +82,8 @@ You can use xtend list literals and an similar extension method as the one we've
 	'''
 	program p {
 	    val pepita = new Golondrina()
-            pepita(50)
-            this.assert(pepona.energia() == 50)
+            pepita.volar(40)
+            assert.equals(60,pepita.energia())
 	}'''].interpretPropagatingErrors
     }
 ```
