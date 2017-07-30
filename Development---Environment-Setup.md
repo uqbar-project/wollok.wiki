@@ -75,6 +75,11 @@ Then run perform a maven build to run all the tests and make sure it all runs fi
 cd org.uqbar.project.wollok.releng/
 mvn clean install -Duser.language=en -Duser.country=US -Dnl=
 ```
+> In Eclipse, you could alternatively set the VM arguments. To this aim, go to `Preferences -> Java -> Installed JRE`, then  select the JRE in which the tests are to be run, "Edit" and in the pop-up window, fill the "Default VM Arguments" field.
+> 
+> ``` bash
+> -Duser.language=en -Duser.country=US -Dnl=
+> ```
 
 Otherwise you can build like this:
 
