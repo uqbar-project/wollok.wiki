@@ -107,6 +107,7 @@ Don't worry if errors appear, they will be corrected next step.
 
 - Close Eclipse
 - Add following line to eclipse.ini of your Eclipse installation:
+- Open Eclipse again
 
 ```
 -vmargs
