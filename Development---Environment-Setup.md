@@ -103,6 +103,25 @@ Don't worry if errors appear, they will be corrected next step.
 
 # Settings
 
+## Configuring Eclipse ini file
+
+- Close Eclipse
+- Add following line to eclipse.ini of your Eclipse installation:
+
+```
+-vmargs
+-Dosgi.requiredJavaVersion=1.8
+-XX:+UseG1GC
+-XX:+UseStringDeduplication
+-Dosgi.requiredJavaVersion=1.8
+-Xms256m
+-Xmx1024m
+-Declipse.p2.max.threads=10
+// begin this line should be added
+-Declipse.p2.mirrors=false
+// end this line should be added
+```
+
 ## Target Platform 
 
 Window > Preferences > Find "target" and set "Target Platform" to definition in org.uqbar.project.wollok.targetplatform
