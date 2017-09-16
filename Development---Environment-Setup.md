@@ -117,10 +117,8 @@ Don't worry if errors appear, they will be corrected next step.
 -Dosgi.requiredJavaVersion=1.8
 -Xms256m
 -Xmx1024m
--Declipse.p2.max.threads=10
-// begin this line should be added
--Declipse.p2.mirrors=false
-// end this line should be added
+**-Declipse.p2.max.threads=10**
+**-Declipse.p2.mirrors=false**
 ```
 
 ## Target Platform 
