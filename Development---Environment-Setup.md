@@ -8,7 +8,7 @@
 
 ### IDE
 
- * Download Eclipse Neon from http://www.eclipse.org/downloads/ . "Eclipse IDE for Java Developers" should be fine. Do not install "Eclipse DSL Tools" , because it comes with 2.10 XText Version which we are not willing to use.
+ * Download [Eclipse Neon for Java Developers](https://www.eclipse.org/downloads/packages/release/neon/3) should be fine. Do not install "Eclipse DSL Tools" , because it comes with 2.10 XText Version which we are not willing to use.
 
 * Install *XText 2.11 SDK* and *XTend 2.11 SDK* from update site (be sure to check "show older versions" to see them)
 ```
