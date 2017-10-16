@@ -85,7 +85,7 @@ Otherwise you can build like this:
 
 ``` bash
 cd org.uqbar.project.wollok.releng/
-mvn clean install
+mvn clean install -Darguments='-Dtycho.disableP2Mirrors=true' -Dtycho.disableP2Mirrors=true
 ```
 
 **You need to have an internet connection for the build, since maven tycho plugins required this :(**
