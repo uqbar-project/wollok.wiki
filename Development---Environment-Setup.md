@@ -68,7 +68,7 @@ Default locale: en_US, platform encoding: UTF-8
 ```
 
 * Default locale is en, otherwise your build **will fail** if you are in a Spanish OS installation. That is because some XPECT tests that need a locale validation message.
-* We are telling maven not to use mirrors, because when using *archived* p2 repositories, [a NullPointerException during maven build is thrown](http://fourest.thomas.free.fr/dotclear-1.2.8/index.php?2016/11/09/22-p2-mirrors-error). 
+* We are telling maven not to use mirrors, because when using *archived* p2 repositories, [a NullPointerException is thrown during build](http://fourest.thomas.free.fr/dotclear-1.2.8/index.php?2016/11/09/22-p2-mirrors-error). 
 
 Then run perform a maven build to run all the tests and make sure it all runs fine:
 
