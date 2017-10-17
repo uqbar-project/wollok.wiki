@@ -1,7 +1,7 @@
 # Preparing the development environment #
 
 ## General requirements
-* Maven 3.2.x (please refer to [installation instructions](https://maven.apache.org/install.html))
+* Maven >3.2.x (please refer to [installation instructions](https://maven.apache.org/install.html))
 * Java 1.8.x (wollok >= 1.3.0)
 
 ## For Current Wollok Versions
@@ -50,10 +50,10 @@ git checkout dev
 Be sure that
 
 * you are pointing to a JDK 1.8 in JAVA_HOME environment variable
-* it is recommended to configure MAVEN_OPTS with this setting 
+* you have to configure MAVEN_OPTS with this setting 
 
 ```bash
-MAVEN_OPTS=-Xmx2048m
+MAVEN_OPTS=-Xmx2048m -Duser.language=en -Duser.country=US -Dnl=  -Dfile.encoding=UTF-8 -Darguments='-Dtycho.disableP2Mirrors=true' -Dtycho.disableP2Mirrors=true
 ```
 
 You can check this configuration
@@ -67,25 +67,14 @@ Java home: /usr/lib/jvm/jdk1.8.0_45/jre
 Default locale: en_US, platform encoding: UTF-8
 ```
 
-Then run perform a maven build to run all the tests and make sure it all runs fine. We are telling maven not to use mirrors, because when using *archived* p2 repositories, a NullPointerException is thrown.
+* Default locale is en, otherwise your build **will fail** if you are in a Spanish OS installation. That is because some XPECT tests that need a locale validation message.
+* We are telling maven not to use mirrors, because when using *archived* p2 repositories, [a NullPointerException during maven build is thrown](http://fourest.thomas.free.fr/dotclear-1.2.8/index.php?2016/11/09/22-p2-mirrors-error). 
 
-**If you are in a Spanish installation, build will fail**, so you have to manually set english configuration
-
-``` bash
-cd org.uqbar.project.wollok.releng/
-mvn clean install -Duser.language=en -Duser.country=US -Dnl= -Darguments='-Dtycho.disableP2Mirrors=true' -Dtycho.disableP2Mirrors=true
-```
-> In Eclipse, you could alternatively set the VM arguments. To this aim, go to `Preferences -> Java -> Installed JRE`, then  select the JRE in which the tests are to be run, "Edit" and in the pop-up window, fill the "Default VM Arguments" field.
-> 
-> ``` bash
-> -Duser.language=en -Duser.country=US -Dnl=
-> ```
-
-Otherwise you can build like this:
+Then run perform a maven build to run all the tests and make sure it all runs fine:
 
 ``` bash
 cd org.uqbar.project.wollok.releng/
-mvn clean install -Darguments='-Dtycho.disableP2Mirrors=true' -Dtycho.disableP2Mirrors=true
+mvn clean install
 ```
 
 **You need to have an internet connection for the build, since maven tycho plugins required this :(**
@@ -119,6 +108,14 @@ Don't worry if errors appear, they will be corrected next step.
 -Xmx1024m
 -Declipse.p2.max.threads=10
 -Declipse.p2.mirrors=false
+```
+
+## Setting JRE language in Eclipse
+
+If you are in a spanish OS installation, in Eclipse, you could alternatively set the VM arguments. To this aim, go to `Preferences -> Java -> Installed JRE`, then  select the JRE in which the tests are to be run, "Edit" and in the pop-up window, fill the "Default VM Arguments" field.
+ 
+``` bash
+-Duser.language=en -Duser.country=US -Dnl=
 ```
 
 ## Target Platform 
