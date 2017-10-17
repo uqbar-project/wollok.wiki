@@ -67,7 +67,7 @@ Java home: /usr/lib/jvm/jdk1.8.0_45/jre
 Default locale: en_US, platform encoding: UTF-8
 ```
 
-* Default locale is en, otherwise your build **will fail** if you are in a Spanish OS installation. That is because some XPECT tests that need a locale validation message.
+* Default locale is en, otherwise your build **will fail** if you are in a Spanish OS installation. That is because some XPECT tests need a locale validation message.
 * We are telling maven not to use mirrors, because when using *archived* p2 repositories, [a NullPointerException is thrown during build](http://fourest.thomas.free.fr/dotclear-1.2.8/index.php?2016/11/09/22-p2-mirrors-error). 
 
 Then run perform a maven build to run all the tests and make sure it all runs fine:
@@ -117,6 +117,10 @@ If you are in a spanish OS installation, in Eclipse, you could alternatively set
 ``` bash
 -Duser.language=en -Duser.country=US -Dnl=
 ```
+
+## Default encoding to UTF-8
+
+If you are in a Windows installation, please go to Window > Preferences > Find "encoding" and set all configs to UTF-8.
 
 ## Target Platform 
 
