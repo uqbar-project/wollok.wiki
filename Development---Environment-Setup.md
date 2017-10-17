@@ -67,13 +67,13 @@ Java home: /usr/lib/jvm/jdk1.8.0_45/jre
 Default locale: en_US, platform encoding: UTF-8
 ```
 
-Then run perform a maven build to run all the tests and make sure it all runs fine
+Then run perform a maven build to run all the tests and make sure it all runs fine. We are telling maven not to use mirrors, because when using *archived* p2 repositories, a NullPointerException is thrown.
 
 **If you are in a Spanish installation, build will fail**, so you have to manually set english configuration
 
 ``` bash
 cd org.uqbar.project.wollok.releng/
-mvn clean install -Duser.language=en -Duser.country=US -Dnl=
+mvn clean install -Duser.language=en -Duser.country=US -Dnl= -Darguments='-Dtycho.disableP2Mirrors=true' -Dtycho.disableP2Mirrors=true
 ```
 > In Eclipse, you could alternatively set the VM arguments. To this aim, go to `Preferences -> Java -> Installed JRE`, then  select the JRE in which the tests are to be run, "Edit" and in the pop-up window, fill the "Default VM Arguments" field.
 > 
