@@ -10,7 +10,7 @@ Using the Development Environment, you have to launch WollokDocParser in package
 You must set two configurations:
 
 - **input folder**: generally pointing to `org.uqbar.project.wollok.lib` project, `src/wollok` folder. This configuration has no preffix, you just set it.
-- **output folder**: ideally you should clone [wollok site](https://github.com/uqbar-project/wollok-site), get a local copy and point to that folder. In my case I'm using "home/fernando/workspace/wollok-doc/wollok-site/wollokDoc". If your wollok-site folder is in "~/wollok-site", you must configure your output directory to "~/wollok-site/wollokDoc". This configuration must be set using *-folder* preffix.
+- **output folder**: ideally you should clone [wollok site](https://github.com/uqbar-project/wollok-site), get a local copy and point to that folder. In my case I'm using "home/fernando/workspace/wollok-doc/wollok-site/wollokDoc". If your wollok-site folder is in `"~/wollok-site"`, you must configure your output directory to `"~/wollok-site/wollokDoc"`. This configuration must be set using *-folder* preffix.
 
 ![image](https://user-images.githubusercontent.com/4549002/33188939-e8bd08ac-d07c-11e7-9c3c-058bf8ceaeb1.png)
 
