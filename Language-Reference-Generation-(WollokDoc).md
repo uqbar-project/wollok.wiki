@@ -29,5 +29,12 @@ When you launch generation, the output folder should have this structure:
 
 You **must not** delete js subfolders, otherwise navigation will be broken.
 
+Then, you can start jekyll server and test it:
 
+```bash
+$ cd {root wollok site}  # do not use wollokDoc folder, but root instead
+$ jekyll s -i
+```
+
+# How it is implemented
 
