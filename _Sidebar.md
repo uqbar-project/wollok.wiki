@@ -10,4 +10,6 @@
 
 * [[Deploying Wollok]]
 
+* [Language Reference Generation (WollokDoc)](Language-Reference-Generation-(WollokDoc))
+
 * [How To Edit Wollok Site](https://github.com/uqbar-project/wollok/wiki/Edit-Wollok-Site)
