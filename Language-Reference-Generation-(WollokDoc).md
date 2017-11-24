@@ -38,5 +38,6 @@ $ jekyll s -i
 
 # How it is implemented
 
-![](https://drive.google.com/open?id=14ibTwYKwEYY-IgjpT9HgXBzrPCXCCR3V)
+![wollokdocgenerator](https://user-images.githubusercontent.com/4549002/33192450-732d69f4-d0a1-11e7-9f4e-e0ef43e904e0.png)
+
 
