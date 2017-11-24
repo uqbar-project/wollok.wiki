@@ -38,6 +38,13 @@ $ jekyll s -i
 
 # How it is implemented
 
-![wollokdocgenerator](https://user-images.githubusercontent.com/4549002/33192450-732d69f4-d0a1-11e7-9f4e-e0ef43e904e0.png)
+![wollokdocgenerator 1](https://user-images.githubusercontent.com/4549002/33193069-cf2adbbc-d0a4-11e7-87a4-96c1f77ef6d1.png)
+
+**WollokDocParser** solves the main requirement, it has several methods for describing every class, wko, mixin, method and constructor. Main algorithm is describe here:
+
+- DirExplorer receives input folder and filters .wlk files, according to WollokDocParser.filterWollokElements() closure
+- Then, every .wlk file **is parsed without validation** (since by now game wko's begin with uppercase). There is a new method in WollokChecker for that.
+- Finally, each parsed WFile is transformed to html file. 
+- What about WollokDocs? **MultiLineCommentDocumentationProvider** can obtain previous multiline comments from any EObject (WClass, WNamedObject, WMixin, WMethodDeclaration, WConstructor, etc.)
 
 
