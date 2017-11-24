@@ -38,7 +38,5 @@ $ jekyll s -i
 
 # How it is implemented
 
-- Wollok Checker 
-- WollokDocMainGenerator.xtend
-- WollokDocParser.xtend
-  - DirExplorer.xtend
+![](https://drive.google.com/open?id=14ibTwYKwEYY-IgjpT9HgXBzrPCXCCR3V)
+
