@@ -33,10 +33,14 @@ http://www.xpect-tests.org/updatesite/nightly/
 
  * Install Xtext and XTend 2.13 from the Release update site. Listed [here](http://www.eclipse.org/Xtext/download.html), the update site is: http://download.eclipse.org/modeling/tmf/xtext/updates/composite/releases/
 This should be done through:
-** Choose Help -> Install New Software... from the menu bar and Add....
-** Insert the update site URLs above. This site aggregates all the necessary and optional components and dependencies of Xtext.
-** Select the Xtext SDK from the category Xtext and complete the wizard by clicking the Next button until you can click Finish.
-** After a quick download and a restart of Eclipse, Xtext is ready to use.
+
+ 1. Choose Help -> Install New Software... from the menu bar and Add....
+ 2. Insert the update site URLs above. This site aggregates all the necessary and optional components and dependencies of Xtext.
+ 3. Select the Xtext SDK from the category Xtext and complete the wizard by clicking the Next button until you can click Finish.
+ 4. After a quick download and a restart of Eclipse, Xtext is ready to use.
+
+* Install Xpect from: http://www.xpect-tests.org/
+Using the update site: http://www.xpect-tests.org/updatesite/nightly/
 
 
 # Working with the code #
