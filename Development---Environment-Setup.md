@@ -8,25 +8,7 @@
 
 ### IDE
 
- * Download [Eclipse Neon for Java Developers](https://www.eclipse.org/downloads/packages/release/neon/3) should be fine. Do not install "Eclipse DSL Tools" , because it comes with 2.10 XText Version which we are not willing to use.
-
-* Install *XText 2.11 SDK* and *XTend 2.11 SDK* from update site (be sure to check "show older versions" to see them)
-```
-http://download.eclipse.org/modeling/tmf/xtext/updates/composite/releases/
-```
-
- * Install **xsemantics** plugin from update site (use the version that matches xtext 2.11.0. Currently 1.11)
-```
-http://master.dl.sourceforge.net/project/xsemantics/updates/releases/
-```
-
- * Install **xpect** from update site (same as for xsemantics). Xpect 0.2.0 Version & JDT Unit Extension 0.1.0.
-```
-http://www.xpect-tests.org/updatesite/nightly/
-```
- * You'll need to install some eclipse maven connectors (check below in "importing into the IDE")
-
-## For Oxygen Version (version to come)
+Wollok 1.7 (current build) is based on Eclipse Oxygen.
 
  * Download [Eclipse Oxygen for Java Developers](http://www.eclipse.org/downloads/packages/eclipse-ide-java-developers/oxygen1a) should be fine.
 
@@ -42,6 +24,7 @@ This should be done through:
 * Install "Xpect 0.2.0" from: http://www.xpect-tests.org/
 Using the update site: http://www.xpect-tests.org/updatesite/nightly/
 
+* You'll need to install some eclipse maven connectors (check below in "importing into the IDE")
 
 # Working with the code #
 
