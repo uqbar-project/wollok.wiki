@@ -39,7 +39,7 @@ This should be done through:
  3. Select the "Xtext Complete SDK" and "Xtend IDE" options from the category Xtext and complete the wizard by clicking the Next button until you can click Finish.
  4. After a quick download and a restart of Eclipse, Xtext is ready to use.
 
-* Install Xpect from: http://www.xpect-tests.org/
+* Install "Xpect 0.2.0" from: http://www.xpect-tests.org/
 Using the update site: http://www.xpect-tests.org/updatesite/nightly/
 
 
