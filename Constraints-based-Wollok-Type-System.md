@@ -1,4 +1,4 @@
-Welcome to the Constrained-based Wollok Type System. 
+Welcome to the Constraints-based Wollok Type System. 
 
 # What is a Type System?
 
