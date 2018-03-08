@@ -3,8 +3,9 @@ Welcome to the Constrained-based Wollok Type System.
 # What is a Type System?
 
 > A Type System is a method for reasoning about programs, classifying expressions according to the kinds of values they compute
+
 > -- <cite>Benjamin Pierce, Types and Programming Languages, MIT Press</cite>
-(
+
 
 # Main purpose
 
