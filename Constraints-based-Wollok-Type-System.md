@@ -36,8 +36,15 @@ Number >> "between" === #[Number, Number] => Boolean
 Number % Number => Number
 ```
 
-This DSL is implemented in superclass TypeDeclarations, with methods like operator_doubleArrow, constructor, etc.
+This DSL is implemented in superclass TypeDeclarations, with methods like operator_doubleArrow, constructor, etc. For example:
 
+```xtend
+def operator_doubleArrow(List<? extends TypeAnnotation> parameterTypes, TypeAnnotation returnType) {
+	new MethodTypeDeclaration(parameterTypes, returnType)
+}
+```
+
+In a near future, we could change this behavior replacing it by annotations in lang, lib and other wlk core files.
 
 ## Logger
 
