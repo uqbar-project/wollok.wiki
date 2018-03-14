@@ -12,6 +12,6 @@
 
 * [Language Reference Generation (WollokDoc)](Language-Reference-Generation-(WollokDoc))
 
-* [Wollok Type System](Constrained-based-Wollok-Type-System)
+* [Wollok Type System](Constraints-based-Wollok-Type-System)
 
 * [How To Edit Wollok Site](https://github.com/uqbar-project/wollok/wiki/Edit-Wollok-Site)
