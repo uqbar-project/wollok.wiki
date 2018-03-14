@@ -69,3 +69,13 @@ log4j.logger.org.uqbar.project.wollok.typesystem=DEBUG, stdout
 ## Analysis
 
 ConstraintGenerator is responsible for analysis phase, its main method is **generateVariables**.
+
+When analysing a file (a WFile) there are two steps:
+
+1. Adding globals, like wko and classes.
+2. Whole constraint generation
+
+
+## Type inference
+
+## Error report
