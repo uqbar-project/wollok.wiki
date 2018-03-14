@@ -25,9 +25,19 @@ Main process begins in ConstraintBasedTypeSystem class, in package _org.uqbar.pr
 Initial process involves
 
 - adding all core WKOs, such as assert, void, game, error and Wollok Game keys 
-- a TypeVariablesRegistry is created. This registry is a Map of URI +> TypeVariable associations, populated according the program type declaration.
+- a TypeVariablesRegistry is created. This registry is a Map of URI => TypeVariable associations
+- TypeVariablesRegistry is populated via WollokCoreTypeDeclarations
+- main method in WollokCoreTypeDeclarations is **declarations**, which has a special DSL for defining core (lib) types:
 
- 
+```xtend
+PairType.constructor(Any, Any)
+PairType >> "getKey" === #[] => Any;
+Number >> "between" === #[Number, Number] => Boolean
+Number % Number => Number
+```
+
+This DSL is implemented in superclass TypeDeclarations, with methods like operator_doubleArrow, constructor, etc.
+
 
 ## Logger
 
