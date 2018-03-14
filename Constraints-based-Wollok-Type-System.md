@@ -18,7 +18,14 @@ A type system has several objectives:
 
 # General Overview
 
-Main process begins in ConstraintBasedTypeSystem class, in package org.uqbar.project.wollok.typesystem.constraints.
+Main process begins in ConstraintBasedTypeSystem class, in package _org.uqbar.project.wollok.typesystem.constraints_.
+
+## Initialization
+
+Initial process involves
+
+- adding all core WKOs, such as assert, void, game, error and Wollok Game keys 
+- 
 
 ## Logger
 
