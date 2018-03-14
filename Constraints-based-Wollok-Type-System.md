@@ -70,11 +70,46 @@ log4j.logger.org.uqbar.project.wollok.typesystem=DEBUG, stdout
 
 ConstraintGenerator is responsible for analysis phase, its main method is **generateVariables**.
 
+![wolloktypesystem_analysis](https://user-images.githubusercontent.com/4549002/37430243-524a2ea0-27b0-11e8-84a1-8bcd37d4bc07.png)
+
 When analysing a file (a WFile) there are two steps:
 
 1. Adding globals, like wko and classes.
-2. Whole constraint generation
+2. Whole constraint generation process
 
+```xtend
+def dispatch void generateVariables(WFile it) {
+	eContents.forEach[addGlobals]
+	eContents.forEach[generateVariables]
+}
+```
+
+Constraint generation process traverses AST nodes, with different consequences: for example, if you have a class, you must analyse its 
+
+* hierarchy (parents)
+* mixins
+* members
+* constructors
+
+```xtend
+def dispatch void generateVariables(WClass it) {
+	// TODO Process supertype information: parent and mixins
+	members.forEach[generateVariables]
+	constructors.forEach[generateVariables]
+}
+```
+
+In case of a String literal, like "wollok", you must associate it with String Wollok type.
+
+```xtend
+def dispatch void generateVariables(WStringLiteral it) {
+	newSealed(classType(STRING))
+}
+```
+
+ConstraintGenerator defines the variable generation strategy, which is delegated to TypeVariablesRegistry class.
+
+### Type annotation
 
 ## Type inference
 
