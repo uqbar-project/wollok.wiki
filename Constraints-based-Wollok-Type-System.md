@@ -18,4 +18,20 @@ A type system has several objectives:
 
 # General Overview
 
-Main process begins in ConstraintBasedTypeSystem class.
+Main process begins in ConstraintBasedTypeSystem class, in package org.uqbar.project.wollok.typesystem.constraints.
+
+## Logger
+
+Logger is configured thru log4-normal.properties files. It is important to set **additivity** configuration in order to avoid duplicated logs.
+
+```log4j
+log4j.additivity.org.uqbar=false
+log4j.additivity.org.eclipse=false
+log4j.additivity.org.uqbar.project.wollok.typesystem=false
+```
+
+Default configuration is set to DEBUG, if you want to change severity please pay attention to this line:
+
+```log4j
+log4j.logger.org.uqbar.project.wollok.typesystem=DEBUG, stdout
+```
