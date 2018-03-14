@@ -48,6 +48,8 @@ def operator_doubleArrow(List<? extends TypeAnnotation> parameterTypes, TypeAnno
 
 In a near future, we could change this behavior replacing it by annotations in lang, lib and other wlk core files.
 
+> When does initialization happen? Right now it is a validator, but since Type System must infer all types around the project and not just one file, a [issue was created](https://github.com/uqbar-project/wollok/issues/1349).
+
 ## Logger
 
 Logger is configured thru log4-normal.properties files. It is important to set **additivity** configuration in order to avoid duplicated logs.
@@ -63,3 +65,7 @@ Default configuration is set to DEBUG, if you want to change severity please pay
 ```log4j
 log4j.logger.org.uqbar.project.wollok.typesystem=DEBUG, stdout
 ```
+
+## Analysis
+
+ConstraintGenerator is responsible for analysis phase, its main method is **generateVariables**.
