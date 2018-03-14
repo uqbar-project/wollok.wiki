@@ -22,7 +22,7 @@ Main process begins in ConstraintBasedTypeSystem class, in package _org.uqbar.pr
 
 ## Initialization
 
-![wolloktypesystem_initialization](https://user-images.githubusercontent.com/4549002/37427295-bb629c00-27a7-11e8-96e3-da4ff483aec6.png)
+![wolloktypesystem_initialization 1](https://user-images.githubusercontent.com/4549002/37430061-dea9ddce-27af-11e8-9716-1136f0f39ab6.png)
 
 In initialization process
 
