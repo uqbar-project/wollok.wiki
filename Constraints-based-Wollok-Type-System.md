@@ -25,7 +25,9 @@ Main process begins in ConstraintBasedTypeSystem class, in package _org.uqbar.pr
 Initial process involves
 
 - adding all core WKOs, such as assert, void, game, error and Wollok Game keys 
-- 
+- a TypeVariablesRegistry is created. This registry is a Map of URI +> TypeVariable associations, populated according the program type declaration.
+
+ 
 
 ## Logger
 
