@@ -109,7 +109,11 @@ def dispatch void generateVariables(WStringLiteral it) {
 
 ConstraintGenerator defines the variable generation strategy, which is delegated to TypeVariablesRegistry class.
 
-### Type annotation
+## Type information
+
+![wolloktypesystem_typeinfo](https://user-images.githubusercontent.com/4549002/37432427-0dcd6ede-27b7-11e8-84ea-bf4405bb67fc.png)
+
+
 
 ## Type inference
 
