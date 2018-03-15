@@ -113,7 +113,8 @@ def dispatch void generateVariables(WStringLiteral it) {
 }
 ```
 
-:point_right: > Every grammar element must have its dispatch method generateVariables() defined.
+:point_down:  
+> We should ensure a dispatch method generateVariables() for every Wollok grammar element (WTest, WStringLiteral, WTry, etc.)
 
 ConstraintGenerator defines the variable generation strategy, which is delegated to TypeVariablesRegistry class. Before we go on it is important to study how type information is modeled.
 
