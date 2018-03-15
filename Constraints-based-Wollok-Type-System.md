@@ -54,7 +54,7 @@ def operator_doubleArrow(List<? extends TypeAnnotation> parameterTypes, TypeAnno
 
 In a near future, we could change this behavior replacing it by annotations in lang, lib and other wlk core files.
 
-> When does initialization happen? Right now it is a validator, but since Type System must infer all types around the project and not just one file, a [issue was created](https://github.com/uqbar-project/wollok/issues/1349).
+> When does initialization happen? Right now it is a validator, but since Type System must infer all types around the project and not just one file, [an issue was created](https://github.com/uqbar-project/wollok/issues/1349).
 
 ### Logger
 
@@ -113,12 +113,24 @@ def dispatch void generateVariables(WStringLiteral it) {
 }
 ```
 
-ConstraintGenerator defines the variable generation strategy, which is delegated to TypeVariablesRegistry class.
+:point_right: > Every grammar element must have its dispatch method generateVariables() defined.
 
+ConstraintGenerator defines the variable generation strategy, which is delegated to TypeVariablesRegistry class. Before we go on it is important to study how type information is modeled.
 
 ### Type information model
 
 ![wolloktypesystem_typeinfo](https://user-images.githubusercontent.com/4549002/37432427-0dcd6ede-27b7-11e8-84ea-bf4405bb67fc.png)
+
+Every variable has its type (**TypeVariable** class), which in turn has
+
+- subtypes
+- supertypes
+- type info
+- and owner
+- errors are reported by type system
+
+#### An example
+
 
 
 ## Type inference
