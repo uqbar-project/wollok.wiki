@@ -133,11 +133,48 @@ Every variable has its type (**TypeVariable** class), which in turn has
 
 #### An example
 
-Let's analyze this code
+Let's analyze this Java-like code
 
 ```xtend
 Animal a = new Dog()
 ```
+
+given this hierarchy
+
+![wolloksupertypesandsubtypes](https://user-images.githubusercontent.com/4549002/37484521-8833f836-2867-11e8-891e-bc9e5bdccbe5.png)
+
+- Animal is a **supertype** for _a_, 
+- while Dog is a **subtype** for _a_
+
+In this example
+
+```xtend
+Animal a = if (b) new Dog() else new Cat()
+```
+
+- Animal is a **supertype** for _a_, 
+- while Dog _and_ Cat are **subtypes** for _a_
+
+If we adopt a nominal type, variable _a_ has Animal type. Otherwise, we can use structural types, so variable _a_ can have a set of types: [Dog, Cat]
+
+#### Wollok min and max types
+
+Working in Wollok, we can have this definitions
+
+```javascript
+a = new Dog()
+a = new Cat()
+```
+
+Which types can a adopt? **minTypes** is a set: #{Dog type, Cat type}, determined by assignments. Whilst in this sentence
+
+```javascript
+a.walk()
+```
+
+maximalConcreteTypes are solved. Which types can respond to walk() message? In our example, Dog and Cat. 
+
+#### A (now concrete) example
 
 
 
