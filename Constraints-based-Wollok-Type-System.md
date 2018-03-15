@@ -165,24 +165,32 @@ a = new Dog()
 a = new Cat()
 ```
 
-Which types can a adopt? **minTypes** is a set: #{Dog type, Cat type}, determined by assignments; Whilst in this sentence
+Which types can a adopt? **minTypes** is a set: #{Dog type, Cat type}, determined by assignments; whilst in this sentence
 
 ```javascript
 a.walk()
 ```
 
-maximalConcreteTypes are solved. Which types can respond to walk() message? In our example, Dog and Cat. If we had this sentences:
+**maxTypes** (maximalConcreteTypes) are solved. Which types can respond to walk() message? In our example, Dog and Cat. If we had this sentences:
 
 ```javascript
 a.walk()
 a.meow()
 ```
 
-maximalConcreteTypes has only an element: it must be Cat type. 
+maximalConcreteTypes has only an element: it must be Cat type, according to the messages they send. If you are in a method like this
+
+```javascript
+method doSomething(a) {
+   a.walk() 
+   a.meow()
+}
+```
+
+and there is no assignment, Wollok type system must infer minType based on messages sent (maxTypes). So _variable a_ must be a Cat.
 
 
-#### A (now concrete) example
-
+When **maxType** and **minType** match, then we can **seal** a variable. This implies you don't need to process inference type any longer.
 
 
 ## Type inference
