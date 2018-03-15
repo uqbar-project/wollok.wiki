@@ -209,4 +209,15 @@ For example, these are some of the strategies and stages configured to run:
 | 2            | #[UnifyVariables, SealVariables] |
 | 3            | #[GuessMinTypeFromMaxType] |
 
+Each time you run a stage, some of the strategies can provide new information to the type system.
+If not, we can go to next stage. 
+If there is something new to know, we must start inference process from stage 0 again.
+This process runs until in all stages all strategies find no new information about expression types.
+
+### Inference strategies
+
+SimpleTypeInferenceStrategy is the abstract base class.
+
+// TODO: Class diagram for strategies
+
 ## Error report
