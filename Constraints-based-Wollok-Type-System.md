@@ -18,7 +18,13 @@ A type system has several objectives:
 
 # General Overview
 
-Main process begins in ConstraintBasedTypeSystem class, in package _org.uqbar.project.wollok.typesystem.constraints_.
+Main process begins in ConstraintBasedTypeSystem class, in package _org.uqbar.project.wollok.typesystem.constraints_, and consists in several phases:
+
+* Initialization
+* Analysis
+* Type inference
+
+___
 
 ## Initialization
 
@@ -50,7 +56,7 @@ In a near future, we could change this behavior replacing it by annotations in l
 
 > When does initialization happen? Right now it is a validator, but since Type System must infer all types around the project and not just one file, a [issue was created](https://github.com/uqbar-project/wollok/issues/1349).
 
-## Logger
+### Logger
 
 Logger is configured thru log4-normal.properties files. It is important to set **additivity** configuration in order to avoid duplicated logs.
 
@@ -109,12 +115,14 @@ def dispatch void generateVariables(WStringLiteral it) {
 
 ConstraintGenerator defines the variable generation strategy, which is delegated to TypeVariablesRegistry class.
 
-## Type information
+
+### Type information model
 
 ![wolloktypesystem_typeinfo](https://user-images.githubusercontent.com/4549002/37432427-0dcd6ede-27b7-11e8-84ea-bf4405bb67fc.png)
 
 
-
 ## Type inference
+
+
 
 ## Error report
