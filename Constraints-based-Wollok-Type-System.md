@@ -195,6 +195,18 @@ When **maxType** and **minType** match, then we can **seal** a variable. This im
 
 ## Type inference
 
+After analysis, type inference process is executed through the following steps:
 
+- adding cross reference constraints (for overriding methods and constructor calls)
+- running a list of strategies in different stages (there is a matrix so you can chain a strategy in a specific stage)
+
+For example, these are some of the strategies and stages configured to run:
+
+| Stage        | Strategies           | 
+| ------------ |:-------------:|
+| 0            | #[PropagateMinimalTypes, PropagateMaximalTypes, MaxTypesFromMessages] |
+| 1            | #[OpenMethod] |
+| 2            | #[UnifyVariables, SealVariables] |
+| 3            | #[GuessMinTypeFromMaxType] |
 
 ## Error report
