@@ -133,16 +133,15 @@ Every variable has its type (**TypeVariable** class), which in turn has
 
 #### An example
 
+Given this hierarchy
+
+![wolloksupertypesandsubtypes](https://user-images.githubusercontent.com/4549002/37484521-8833f836-2867-11e8-891e-bc9e5bdccbe5.png)
+
 Let's analyze this Java-like code
 
 ```xtend
 Animal a = new Dog()
 ```
-
-given this hierarchy
-
-![wolloksupertypesandsubtypes](https://user-images.githubusercontent.com/4549002/37484521-8833f836-2867-11e8-891e-bc9e5bdccbe5.png)
-
 - Animal is a **supertype** for _a_, 
 - while Dog is a **subtype** for _a_
 
@@ -166,13 +165,21 @@ a = new Dog()
 a = new Cat()
 ```
 
-Which types can a adopt? **minTypes** is a set: #{Dog type, Cat type}, determined by assignments. Whilst in this sentence
+Which types can a adopt? **minTypes** is a set: #{Dog type, Cat type}, determined by assignments; Whilst in this sentence
 
 ```javascript
 a.walk()
 ```
 
-maximalConcreteTypes are solved. Which types can respond to walk() message? In our example, Dog and Cat. 
+maximalConcreteTypes are solved. Which types can respond to walk() message? In our example, Dog and Cat. If we had this sentences:
+
+```javascript
+a.walk()
+a.meow()
+```
+
+maximalConcreteTypes has only an element: it must be Cat type. 
+
 
 #### A (now concrete) example
 
