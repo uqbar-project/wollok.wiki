@@ -52,7 +52,7 @@ def operator_doubleArrow(List<? extends TypeAnnotation> parameterTypes, TypeAnno
 }
 ```
 
-In a near future, we could change this behavior replacing it by annotations in lang, lib and other wlk core files.
+In a near future, we could change this behavior replacing it by annotations in lang, lib and other wlk core files. Meanwhile we should annotate **all** contructors and methods of all wko, classes and mixins coded in core files. 
 
 > When does initialization happen? Right now it is a validator, but since Type System must infer all types around the project and not just one file, [an issue was created](https://github.com/uqbar-project/wollok/issues/1349).
 
