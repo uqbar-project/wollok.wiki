@@ -13,7 +13,7 @@ A type system has several objectives:
 
 * It can determine whether a program has errors or not (related to __language safety__)
 * It helps to find concepts and abstractions (specially for large systems)
-* They provide important information for documentation tools such as Static Diagram, Outline view, etc. ...
+* They provide important information for documentation tools such as Static Diagram, Outline view, Autocompletion, etc. ...
 * ...and in Wollok language, which has no explicit type annotations, it **is a key tool for type inference**.
 
 # General Overview
@@ -23,6 +23,7 @@ Main process begins in ConstraintBasedTypeSystem class, in package _org.uqbar.pr
 * Initialization
 * Analysis
 * Type inference
+* Error reporting
 
 ___
 
@@ -131,6 +132,12 @@ Every variable has its type (**TypeVariable** class), which in turn has
 - errors are reported by type system
 
 #### An example
+
+Let's analyze this code
+
+```xtend
+Animal a = new Dog()
+```
 
 
 
