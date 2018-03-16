@@ -234,8 +234,8 @@ This process runs until in all stages all strategies find no new information abo
 
 ### Inference strategies
 
-SimpleTypeInferenceStrategy is the abstract base class.
+Inference strategies are classified using the following hierarchy
 
-// TODO: Class diagram for strategies
+![wolloktypesystem_inferencestrategies](https://user-images.githubusercontent.com/4549002/37547722-2972c606-2952-11e8-95e4-04e7256d6d25.png)
 
 ## Error report
