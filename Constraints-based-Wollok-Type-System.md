@@ -117,9 +117,27 @@ def dispatch void generateVariables(WStringLiteral it) {
 :point_down:  
 > We should ensure a dispatch method generateVariables() for every Wollok grammar element (WTest, WStringLiteral, WTry, etc.)
 
-ConstraintGenerator defines the variable generation strategy, which is delegated to TypeVariablesRegistry class. Before we go on it is important to study how type information is modeled.
+For example, if we have this file definition:
+
+```javascript
+object pepita {
+	var energy = 0
+	
+	method fly(kms) {
+		energy = energy - kms
+	}
+}
+```
+
+Corresponding AST will be:
+
+![wolloktypesystem_ast](https://user-images.githubusercontent.com/4549002/37545985-a5113918-2949-11e8-82c5-f258e61854b4.png)
+
+So, there must be a **generateVariables** dispatch method for WFile, WNamedObject, WVariableDeclaration, WMethodDeclaration, etc.
 
 ### Type information model
+
+ConstraintGenerator defines the variable generation strategy, which is delegated to TypeVariablesRegistry class. Before we go on it is important to study how type information is modeled.
 
 ![wolloktypesystem_typeinfo](https://user-images.githubusercontent.com/4549002/37432427-0dcd6ede-27b7-11e8-84ea-bf4405bb67fc.png)
 
