@@ -236,6 +236,8 @@ This process runs until in all stages all strategies find no new information abo
 
 Inference strategies are classified using the following hierarchy
 
-![wolloktypesystem_inferencestrategies](https://user-images.githubusercontent.com/4549002/37547722-2972c606-2952-11e8-95e4-04e7256d6d25.png)
+![wolloktypesystem_inferencestrategies 1](https://user-images.githubusercontent.com/4549002/37547999-bc7bc74e-2953-11e8-93b0-30055683025c.png)
+
+TODO: Explanation of each strategy
 
 ## Error report
