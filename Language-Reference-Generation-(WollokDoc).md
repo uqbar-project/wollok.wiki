@@ -13,6 +13,8 @@ You must set two configurations:
 
 ![image](https://user-images.githubusercontent.com/4549002/44292887-d4c2e200-a25d-11e8-97a7-82f9e5b18b19.png)
 
+> There is a `Generate WollokDoc.launch` file in org.uqbar.project.wollok.launch project, so you should already have this launcher in Run Configurations of your Eclipse
+
 When you launch generation, the output folder should have this structure:
 
 ```
