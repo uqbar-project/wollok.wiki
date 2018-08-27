@@ -8,7 +8,7 @@
 
 ### IDE
 
-#### Wollok 1.6 (current stable build)
+#### Wollok 1.7 (current stable build)
 
 * Download Eclipse Neon for Java Developers should be fine. Do not install "Eclipse DSL Tools" , because it comes with 2.10 XText Version which we are not willing to use.
 
@@ -21,7 +21,7 @@ http://www.xpect-tests.org/updatesite/nightly/
 
 You'll need to install some eclipse maven connectors (check below in "importing into the IDE")
 
-#### Wollok 1.7 (bleeding edge build) is based on Eclipse Oxygen.
+#### Wollok 1.8 (bleeding edge build) is based on Eclipse Oxygen - still not available for deploy
 
  * Download [Eclipse Oxygen for Java Developers](http://www.eclipse.org/downloads/packages/eclipse-ide-java-developers/oxygen1a) should be fine.
 
