@@ -15,3 +15,5 @@
 * [Wollok Type System](Constraints-based-Wollok-Type-System)
 
 * [How To Edit Wollok Site](https://github.com/uqbar-project/wollok/wiki/Edit-Wollok-Site)
+
+* [Troubleshooting](https://github.com/uqbar-project/wollok/wiki/Troubleshooting)
