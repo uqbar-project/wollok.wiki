@@ -1,4 +1,4 @@
-# Wollok hung up while
+# Wollok hung up while building
 Sometimes Wollok can hang up while building. You can see messages like this:
 
 ![Wollok hangs up while building](https://user-images.githubusercontent.com/4633913/45590523-6599e580-b910-11e8-9470-eb790a7c4121.png)
