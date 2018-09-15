@@ -1,3 +1,5 @@
+Read this in [[Español|Troubleshooting-es]]
+
 # Wollok hung up while building
 Sometimes Wollok can hang up while building. You can see messages like this:
 
