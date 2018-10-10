@@ -12,3 +12,11 @@ Still, there have been reported cases in which this has not been enough. In thos
 * Close wollok
 * Look for your workspace metadata directory and delete it. It is a directory named `.metadata`, frequently placed inside the `workspace` directory in your Wollok instalation.
 * Re-open Wollok and re-import all your previous projects using "Import" => "Existing projects"
+
+# Error while pushing to GitHub _"cannot open git-receive-pack"_
+![Error Wollok al hacer Push](https://user-images.githubusercontent.com/4633913/46709738-68d87680-cc1b-11e8-8132-41c71d25285f.png)
+
+This is caused by a problem in Github, which provides an incorrect SSL certificate. To solve this problem, we have to configure our git to allow this certificate:
+* Open preferences via application menu Window => Preferences (or on OSX Eclipse => Settings).
+* Navigate to Team => Git => Configuration
+* Click Add entry..., then put `http.sslVerify` in the key box and `false` in the value box.
