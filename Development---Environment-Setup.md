@@ -64,7 +64,7 @@ Be sure that
 * you have to configure MAVEN_OPTS with this setting 
 
 ```bash
-MAVEN_OPTS=-Xmx2048m -Duser.language=en -Duser.country=US -Dnl=  -Dfile.encoding=UTF-8 -Darguments='-Dtycho.disableP2Mirrors=true' -Dtycho.disableP2Mirrors=true
+MAVEN_OPTS="-Xmx2048m -Duser.language=en -Duser.country=US -Dnl=  -Dfile.encoding=UTF-8 -Darguments='-Dtycho.disableP2Mirrors=true' -Dtycho.disableP2Mirrors=true"
 ```
 
 You can check this configuration
