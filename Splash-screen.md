@@ -19,6 +19,16 @@ You can google images for the selected philosopher, and download it locally. For
 
 Current background used is fondo.jpg file, inside `splash` folder of `org.uqbar.project.wollok.ui` project. But, all graphic designers work is kept in `splash/background` folder of the same project. You can take a look if you want to make changes, or you can provide a new gradient if you dare!
 
+## Things you have to change
+
+- Current Uqbar logo / Uqbar URL
+- Year of release
+- Name of the version
+- A phrase: "Fun with objects"
+- And any other thing you could consider, like a philosopher's citation
+
+
+
 ## Saving Splash screen
 
 When you save the splash, in order to avoid addressing [this issue](https://bugs.eclipse.org/bugs/show_bug.cgi?id=439172) and [also this](https://wiki.eclipse.org/Platform-releng/Updating_Branding), you have to
