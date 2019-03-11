@@ -3,7 +3,7 @@ Every version has a philosopher's name, so before releasing, a new splash screen
 
 ## Fonts you should install
 
-We will work with **Gotham Rounded**, the official font for Wollok, so you should install it from [this URL](http://fontsgeek.com/fonts/Gotham-Rounded-Bold/download). 
+We will work with **Gotham Rounded**, the official font for Wollok, so you should install it locally from [this URL](http://fontsgeek.com/fonts/Gotham-Rounded-Bold/download). 
 
 > Using any other font like serif fonts could result in rough differences between the word "Wollok" and the other paragraphs so there is a strong recommendation of keeping all the fonts the same.
 
