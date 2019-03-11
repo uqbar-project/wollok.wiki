@@ -44,3 +44,12 @@ If you see Splash screen doesn't appear on Windows operating system, and a weird
 ## Pointing to the new Splash Screen
 
 You should make a copy from `splash_xxxxxxx.png` to `splash.bmp` and `splash.png` (both files) in the root folder of `org.uqbar.project.wollok.ui` project. With just that, next time you generate a local product it will show the new splash screen you designed.
+
+To do that, run in console:
+
+```
+cd org.uqbar.project.wollok.releng
+mvn clean install
+```
+
+and then run the generated local product.
