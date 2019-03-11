@@ -11,6 +11,14 @@ We will work with **Gotham Rounded**, the official font for Wollok, so you shoul
 
 The base splash screen can be found at org.uqbar.project.wollok.ui project, file [splash_template_base.xcf](https://github.com/uqbar-project/wollok/blob/dev/org.uqbar.project.wollok.ui/splash/splash_template_base.xcf). You should open it with **Gimp** or any other tool that supports this type of layered image.
 
+## Choosing main image from philosopher
+
+You can google images for the selected philosopher, and download it locally. For example, we've chosen Hypatia. If you get a transparent background in png, it is perfect. Otherwise, you can manipulate any picture using [this technique](https://www.youtube.com/watch?v=jv4-z5L_dlk) (if you don't like indian english, simply follow the steps [from this URL](https://sirarsalih.com/2018/04/23/how-to-make-background-transparent-in-gimp/))
+
+## Changing background
+
+Current background used is fondo.jpg file, inside `splash` folder of `org.uqbar.project.wollok.ui` project. But, all graphic designers work is kept in `splash/background` folder of the same project. You can take a look if you want to make changes, or you can provide a new gradient if you dare!
+
 ## Saving Splash screen
 
 When you save the splash, in order to avoid addressing [this issue](https://bugs.eclipse.org/bugs/show_bug.cgi?id=439172) and [also this](https://wiki.eclipse.org/Platform-releng/Updating_Branding), you have to
