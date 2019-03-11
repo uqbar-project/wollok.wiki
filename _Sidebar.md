@@ -16,4 +16,6 @@
 
 * [How To Edit Wollok Site](https://github.com/uqbar-project/wollok/wiki/Edit-Wollok-Site)
 
+* [Splash screen](Splash screen)
+
 * [Troubleshooting](https://github.com/uqbar-project/wollok/wiki/Troubleshooting)
