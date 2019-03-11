@@ -35,7 +35,10 @@ When you save the splash, in order to avoid addressing [this issue](https://bugs
 
 - use 24 bits (8R 8G 8B)
 - uncheckong Color save (Gimp options by default is to check this configuration)
-- save in png format
+- save in png format, name it `splash_xxxxxx.png`, where `xxxxxx` is the version. In this case, it could be `splash_hypatia.png"
 
 If you see Splash screen doesn't appear on Windows operating system, and a weird red background color in Linux, surely you are not following this advice.
 
+## Pointing to the new Splash Screen
+
+You should make a copy from `splash_xxxxxxx.png` to `splash.bmp` and `splash.png` (both files) in the root folder of `org.uqbar.project.wollok.ui` project. With just that, next time you generate a local product it will show the new splash screen you designed.
