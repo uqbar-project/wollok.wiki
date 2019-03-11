@@ -34,7 +34,7 @@ Current background used is fondo.jpg file, inside `splash` folder of `org.uqbar.
 When you save the splash, in order to avoid addressing [this issue](https://bugs.eclipse.org/bugs/show_bug.cgi?id=439172) and [also this](https://wiki.eclipse.org/Platform-releng/Updating_Branding), you have to
 
 - export it to bmp and png, naming it `splash_xxxxxx.bmp` and `splash_xxxxxx.bmp`, where `xxxxxx` is the version. In this case, it could be `splash_hypatia.png"
-- bpm settings: use 24 bits (8R 8G 8B) and uncheck "Do not write color space information" (Default Gimp configuration is to have this option checked)
+- bpm settings: use 24 bits (R8 G8 B8) and uncheck "Do not write color space information" (Default Gimp configuration is to have this option checked)
 
 ![image](https://user-images.githubusercontent.com/4549002/54160568-ac374b00-442e-11e9-9541-552a5e7edbc9.png)
 
