@@ -20,24 +20,6 @@ http://www.xpect-tests.org/updatesite/nightly/
 
 You'll need to install some eclipse maven connectors (check below in "importing into the IDE")
 
-#### Wollok 1.8 (bleeding edge build) is based on Eclipse Oxygen - still not available for deploy
-
- * Download [Eclipse Oxygen for Java Developers](http://www.eclipse.org/downloads/packages/eclipse-ide-java-developers/oxygen1a) should be fine.
-
-
- * Install Xtext and XTend 2.13 from the Release update site. Listed [here](http://www.eclipse.org/Xtext/download.html), the update site is: http://download.eclipse.org/modeling/tmf/xtext/updates/composite/releases/
-This should be done through:
-
- 1. Choose Help -> Install New Software... from the menu bar and Add....
- 2. Insert the update site URLs above. This site aggregates all the necessary and optional components and dependencies of Xtext.
- 3. Select the "Xtext Complete SDK" and "Xtend IDE" options from the category Xtext and complete the wizard by clicking the Next button until you can click Finish.
- 4. After a quick download and a restart of Eclipse, Xtext is ready to use.
-
-* Install "Xpect 0.2.0" from: http://www.xpect-tests.org/
-Using the update site: http://www.xpect-tests.org/updatesite/nightly/
-
-* You'll need to install some eclipse maven connectors (check below in "importing into the IDE")
-
 # Working with the code #
 
 This should work independently of your IDE (eclipse)
@@ -115,8 +97,8 @@ Don't worry if errors appear, they will be corrected next step.
 -XX:+UseG1GC
 -XX:+UseStringDeduplication
 -Dosgi.requiredJavaVersion=1.8
--Xms256m
--Xmx1024m
+-Xms1024m
+-Xmx1768m
 -Declipse.p2.max.threads=10
 -Declipse.p2.mirrors=false
 ```
@@ -139,6 +121,11 @@ Window > Preferences > Find "target" and set "Target Platform" to definition in 
 
 If there are errors in this target platform definition, you should Edit it, and then Reload it (you must have Internet connection).
 
+## Warning configuration
+
+![image](https://user-images.githubusercontent.com/4549002/59193276-8ddf0980-8b5b-11e9-83e5-fe76f3a039b2.png)
+
+Open `Window > Preferences` menu, search for "Discouraged" and set `Discouraged reference` (third option from `Deprecated and Restricted API` to `Ignore`)
 
 # Running tests
 
