@@ -2,7 +2,7 @@
 
 ## General requirements
 * Maven >3.2.x (please refer to [installation instructions](https://maven.apache.org/install.html))
-* Java 1.8.x (wollok >= 1.3.0)
+* Java 1.8.x
 
 ## For Current Wollok Versions
 
@@ -124,7 +124,7 @@ If there are errors in this target platform definition, you should Edit it, and 
 
 ## Warning configuration
 
-![image](https://user-images.githubusercontent.com/4549002/59193276-8ddf0980-8b5b-11e9-83e5-fe76f3a039b2.png)
+![wollokDevDiscouragedAccess](https://user-images.githubusercontent.com/4549002/59196158-4b6dfa80-8b64-11e9-8dd4-146ab2d0a135.png)
 
 Open `Window > Preferences` menu, search for "Discouraged" and set `Discouraged reference` to `Ignore` (third option from `Deprecated and Restricted API`)
 
