@@ -89,9 +89,8 @@ Don't worry if errors appear, they will be corrected next step.
 
 - Close Eclipse
 - Add following line to eclipse.ini of your Eclipse installation:
-- Open Eclipse again
 
-```
+```ini
 -vmargs
 -Dosgi.requiredJavaVersion=1.8
 -XX:+UseG1GC
@@ -102,6 +101,8 @@ Don't worry if errors appear, they will be corrected next step.
 -Declipse.p2.max.threads=10
 -Declipse.p2.mirrors=false
 ```
+
+- Open Eclipse again
 
 ## Setting JRE language in Eclipse
 
@@ -125,7 +126,7 @@ If there are errors in this target platform definition, you should Edit it, and 
 
 ![image](https://user-images.githubusercontent.com/4549002/59193276-8ddf0980-8b5b-11e9-83e5-fe76f3a039b2.png)
 
-Open `Window > Preferences` menu, search for "Discouraged" and set `Discouraged reference` (third option from `Deprecated and Restricted API` to `Ignore`)
+Open `Window > Preferences` menu, search for "Discouraged" and set `Discouraged reference` to `Ignore` (third option from `Deprecated and Restricted API`)
 
 # Running tests
 
@@ -134,7 +135,7 @@ Run all JUNIt tests from eclipse by right-clicking the "org.uqbar.project.wollok
 If your machine is in a different locale/language than english, then some tests will fail, since they expect english messages.
 To fix that configure the Run Configuration for the test adding the following JVM arguments
 
-```
+```bash
 -Duser.language=en -Duser.country=US -Dnl=
 ```
 
