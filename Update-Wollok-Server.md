@@ -33,10 +33,10 @@ unzip org.uqbar.project.wollok.launch-{version}-wdk.zip
 
 > **Warning:** the current product generation has a bug and does not include the `bin` directory, **do not delete it**, as it contains files that you will need to run the new version. If you delete it by mistake, you'll need to get those files back from the wollok repository.
 
-# Run the server
+## Run the server
   
   ```bin/server.sh```
 
-# Test
+## Test
   
 If you hit `http://ec2-52-43-212-35.us-west-2.compute.amazonaws.com:8080/` with your browser you should see the updated version.
