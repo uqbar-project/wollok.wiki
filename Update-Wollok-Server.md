@@ -40,3 +40,6 @@ unzip org.uqbar.project.wollok.launch-{version}-wdk.zip
 ## Test
   
 If you hit `http://ec2-52-43-212-35.us-west-2.compute.amazonaws.com:8080/` with your browser you should see the updated version.
+
+## Debugging
+In `/var/logs/bin` there are logs for the server.
