@@ -21,7 +21,7 @@ Let's make the overall picture of the whole process:
 
 ![image](https://user-images.githubusercontent.com/4549002/64069963-619fca00-cc2c-11e9-921f-41f58819ea5d.png)
 
-## First part: launching tests (VM 1 firing to VM 2)
+## First part: launching tests (VM 2)
 
 ![Wollok_Testing_Launch](https://user-images.githubusercontent.com/4549002/64067884-d90e3300-cc05-11e9-82ec-f3e6da8e9df7.png)
 
@@ -33,7 +33,7 @@ Before Wollok Launcher starts, we need to setup some things: **WollokLauncherPar
 
 `WollokLauncherModule` has sets the test reporter to the corresponding one:
 
-- `WollokRemoteTestNotifier` if launcher was fired from Wollok IDE
+- `WollokRemoteTestNotifier` if launcher was fired from Wollok IDE (`WollokContextStateNotifier` is responsible for finding the first free port in the VM 1)
 - `WollokConsoleTestsReporter` if launcher was run from wollok-cli
 
 ## Second part: Wollok Launcher (VM 2)
