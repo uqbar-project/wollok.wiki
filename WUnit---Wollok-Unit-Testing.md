@@ -63,6 +63,12 @@ override finished(long timeElapsedInMilliseconds) {
 }
 ```
 
-`remoteTestNotifier` is an instance variable, pointing to `WollokRemoteUITestNotifier` interface.
-Remember, you are still in the launcher VM:
+`remoteTestNotifier` is an instance variable, pointing to `WollokRemoteUITestNotifier` interface. The main implementation is in another project: wollok.ui.launch, in the UI VM (we mean, the VM where Wollok IDE is located):
+
+![image](https://user-images.githubusercontent.com/4549002/64069800-5cd91700-cc28-11e9-8719-c6f03460af94.png)
+
+## Fourth part: UI WUnit
+
+The main view of WUnit -xUnit implementation- is `WollokTestResultView`, an observer of `WollokTestResults` (the view model or application model), which has a container of `WollokTestResult`. Since RMI calls tend to be expensive, an optimization feature added in Wollok Freire sends the final results in a single message: `testResults`. These results are shown in a tree view container implemented by `WTestTreeContentProvider` and `WTestTreeLabelProvider`. It would be nice to extend this view into a multi-level tree, considering nested folders, describe and tests as possible nodes (nowadays only a single level is available).
+
 
