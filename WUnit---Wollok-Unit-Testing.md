@@ -9,7 +9,7 @@ Every time you run a test, a program or REPL console, **you are launching a new 
 
 ### Pros
 
-- You can run any expression with a neverending loop without hanging the original VM
+- You can run any dangerous expression (like a neverending loop) without hanging the original VM. It is a safer approach.
 - It is Xtext recommended architecture
 
 ### Cons
