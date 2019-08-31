@@ -21,7 +21,7 @@ Let's make the overall picture of the whole process:
 
 ![image](https://user-images.githubusercontent.com/4549002/64069963-619fca00-cc2c-11e9-921f-41f58819ea5d.png)
 
-## First part: launching tests
+## First part: launching tests (VM 1 firing to VM 2)
 
 ![Wollok_Testing_Launch](https://user-images.githubusercontent.com/4549002/64067884-d90e3300-cc05-11e9-82ec-f3e6da8e9df7.png)
 
@@ -33,10 +33,10 @@ Before Wollok Launcher starts, we need to setup some things: **WollokLauncherPar
 
 `WollokLauncherModule` has sets the test reporter to the corresponding one:
 
-- `WollokRemoteTestNotifier` if launcher was run from Wollok IDE
+- `WollokRemoteTestNotifier` if launcher was fired from Wollok IDE
 - `WollokConsoleTestsReporter` if launcher was run from wollok-cli
 
-## Second part: Wollok Launcher
+## Second part: Wollok Launcher (VM 2)
 
 Wollok Launcher calls Wollok Interpreter which in turn calls to the `WollokInterpreterEvaluator | WollokLauncherInterpreterEvaluator`. 
 
@@ -69,7 +69,7 @@ protected def WollokObject handleExceptionInTest(Exception e, WTest test) {
 - The same happens if a test has an assertion error or fails
 - There are a lot of notifications for the test reporter inside WollokLauncherInterpreterEvaluator
 
-## Third part: test reporter notification
+## Third part: test reporter notification (VM2 -> VM1)
 
 `WollokRemoteTestReporter` collects every test result until the whole testing process finishes:
 
@@ -85,7 +85,7 @@ override finished(long timeElapsedInMilliseconds) {
 
 ![image](https://user-images.githubusercontent.com/4549002/64069800-5cd91700-cc28-11e9-8719-c6f03460af94.png)
 
-## Fourth part: UI WUnit
+## Fourth part: UI WUnit (VM 1)
 
 The main view of WUnit -xUnit implementation- is `WollokTestResultView`, an observer of `WollokTestResults` (the view model or application model), which has a container of `WollokTestResult`. Since RMI calls tend to be expensive, an optimization feature added in Wollok Freire sends the final results in a single message: `testResults`. These results are shown in a tree view container implemented by `WTestTreeContentProvider` and `WTestTreeLabelProvider`. It would be nice to extend this view into a multi-level tree, considering nested folders, describe and tests as possible nodes (nowadays only a single level is available).
 
