@@ -14,7 +14,7 @@ Every time you run a test, a program or REPL console, **you are launching a new 
 
 ### Cons
 
-- It is resource and time-consuming (at least 5-6 seconds)
+- It is resource and time-consuming (at least 5-6 seconds, **every time you want to run the tests**)
 - It is hard to communicate both VMs. In order to do so, we use a lightweight library called [LipeRMI](http://lipermi.sourceforge.net/)
 
 Let's make the overall picture of the whole process:
