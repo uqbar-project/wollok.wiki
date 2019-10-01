@@ -7,8 +7,9 @@ el constructor de wollok-ts llama al initialize(). Deberíamos hacer en principi
 - `instanceVariables()`
 - `resolve()`
 
-issue asociado: https://github.com/uqbar-project/wollok/issues/378
-**propuesta**: crear una clase ObjectMirror que reciba un objeto y al que le pueda invocar esos tres mensajes. Eliminarlos de la implementación de `lang.wlk`
+### Action Items
+- issue asociado: https://github.com/uqbar-project/wollok/issues/378
+- **propuesta**: crear una clase ObjectMirror que reciba un objeto y al que le pueda invocar esos tres mensajes. Eliminarlos de la implementación de `lang.wlk`
 
 ### Diagrama dinámico
 - `shortDescription()`       ==> ver si podemos evitarlo en el diagrama dinámico
