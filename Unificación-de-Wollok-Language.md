@@ -1,4 +1,4 @@
-## OBJECT
+## Object
 
 el constructor de wollok-ts llama al initialize(). Deberíamos hacer en principio eso... en lugar de mágicamente llamar al initialize
 
@@ -6,6 +6,8 @@ el constructor de wollok-ts llama al initialize(). Deberíamos hacer en principi
 - `instanceVariableFor()` => mudarlo a un ObjectMirror?
 - `instanceVariables()`   => mudarlo a un ObjectMirror?
 - `resolve()`             => mudarlo a un ObjectMirror?
+
+issue asociado: https://github.com/uqbar-project/wollok/issues/378
 
 ### Diagrama dinámico
 - `shortDescription()`       ==> ver si podemos evitarlo en el diagrama dinámico
@@ -18,7 +20,7 @@ el constructor de wollok-ts llama al initialize(). Deberíamos hacer en principi
 - `generateDoesNotUnderstandMessage`: falta en wollok-ts, es para mostrar un mensaje de error piola (no está este método pero hay otros con diferentes parámetros)
 - `checkNotNull`: falta en wollok-ts (muestra un mensaje piola cuando un parámetro es nulo, NicoS no se qué tiene en mente)
 
-=============================================================================
+___
 
 ## PAIR
 
