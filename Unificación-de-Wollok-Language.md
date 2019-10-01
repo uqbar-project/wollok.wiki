@@ -3,11 +3,12 @@
 el constructor de wollok-ts llama al initialize(). Deberíamos hacer en principio eso... en lugar de mágicamente llamar al initialize
 
 ### Introspección
-- `instanceVariableFor()` => mudarlo a un ObjectMirror?
-- `instanceVariables()`   => mudarlo a un ObjectMirror?
-- `resolve()`             => mudarlo a un ObjectMirror?
+- `instanceVariableFor()`
+- `instanceVariables()`
+- `resolve()`
 
 issue asociado: https://github.com/uqbar-project/wollok/issues/378
+**propuesta**: crear una clase ObjectMirror que reciba un objeto y al que le pueda invocar esos tres mensajes. Eliminarlos de la implementación de `lang.wlk`
 
 ### Diagrama dinámico
 - `shortDescription()`       ==> ver si podemos evitarlo en el diagrama dinámico
@@ -17,15 +18,18 @@ issue asociado: https://github.com/uqbar-project/wollok/issues/378
 - `simplifiedToSmartString()` => volarlo?
 - `internalToSmartString()`   => volarlo?
 
-- `generateDoesNotUnderstandMessage`: falta en wollok-ts, es para mostrar un mensaje de error piola (no está este método pero hay otros con diferentes parámetros)
-- `checkNotNull`: falta en wollok-ts (muestra un mensaje piola cuando un parámetro es nulo, NicoS no se qué tiene en mente)
+issue asociado: https://github.com/uqbar-project/wollok/issues/1822
+**propuesta**: sacar los atributos, abrir un issue para mejorar el assertion error en los tests (para que no aparezca "expected pepita but found pepita")
+
+- `generateDoesNotUnderstandMessage`: falta en wollok-ts, es para mostrar un mensaje de error piola (no está este método pero hay otros con diferentes parámetros). 
+- `checkNotNull`: falta en wollok-ts (muestra un mensaje piola cuando un parámetro es nulo, NicoS no se qué tiene en mente). 
 
 ___
 
-## PAIR
+## Pair
 
 - representación vieja en ambas versiones
-- equals falta en wollok-ts
+- equals falta en wollok-ts.
 
 =============================================================================
 
