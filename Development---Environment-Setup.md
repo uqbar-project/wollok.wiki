@@ -13,7 +13,7 @@
 * Download Eclipse Neon for Java Developers should be fine. Do not install "Eclipse DSL Tools" , because it comes with 2.10 XText Version which we are not willing to use.
 
 * Install XText Complete SDK 2.11 and XTend IDE 2.11 from update site. 
-  To do so, go to "Help" -> "Install New Software" and add this URL:  http://download.eclipse.org/modeling/tmf/xtext/updates/composite/releases/, be sure to check "show older versions" to see them).
+  To do so, go to "Help" -> "Install New Software" and add this URL:  http://download.eclipse.org/modeling/tmf/xtext/updates/composite/releases/, be sure to uncheck _"Show only the latest versions of available software"_ to see them).
 
 * Install xpect from update site (same as for xsemantics). Xpect 0.2.0 Version & JDT Unit Extension 0.1.0.
 http://www.xpect-tests.org/updatesite/nightly/
