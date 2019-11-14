@@ -60,8 +60,19 @@ Java home: /usr/lib/jvm/jdk1.8.0_45/jre
 Default locale: en_US, platform encoding: UTF-8
 ```
 
-* Default locale is en, otherwise your build **will fail** if you are in a Spanish OS installation. That is because some XPECT tests need a locale validation message.
+* Default locale is `en`, otherwise your build **will fail** if you are in a Spanish OS installation. That is because some XPECT tests need a locale validation message.
 * We are telling maven not to use mirrors, because when using *archived* p2 repositories, [a NullPointerException is thrown during build](http://fourest.thomas.free.fr/dotclear-1.2.8/index.php?2016/11/09/22-p2-mirrors-error). 
+
+## Pointing to wollok-language repo
+
+Since 1.9.1 version, to add a reference to the [wollok-language](https://github.com/uqbar-project/wollok-language), link `.wlk` files and access to sanity tests, you must do this:
+
+```bash
+./wollokInstall.sh   # Linux
+wollokInstall.bat    # Windows
+```
+
+## Run Maven Build
 
 Then run perform a maven build to run all the tests and make sure it all runs fine:
 
