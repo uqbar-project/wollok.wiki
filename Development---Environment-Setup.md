@@ -72,6 +72,22 @@ Since 1.9.1 version, to add a reference to the [wollok-language](https://github.
 wollokInstall.bat    # Windows
 ```
 
+This will create a subfolder `wollok-language` inside your wollok file system.
+
+```bash
++ wollok
+  + org.uqbar.project.wollok
+  + org.uqbar.project.wollok.lib
+    + link to lang.wlk
+    + link to game.wlk
+    + ... etc ...
+  + wollok-language
+    + src
+    + test
+      + sanity
+        + (subfolders with a lot of .wtest files)
+```
+
 ## Run Maven Build
 
 Then run perform a maven build to run all the tests and make sure it all runs fine:
