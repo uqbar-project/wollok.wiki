@@ -8,7 +8,7 @@
 
 ### IDE
 
-#### Wollok 1.7 (current stable build)
+#### Wollok 1.9 (current stable build)
 
 * Download Eclipse Neon for Java Developers should be fine. Do not install "Eclipse DSL Tools" , because it comes with 2.10 XText Version which we are not willing to use.
 
