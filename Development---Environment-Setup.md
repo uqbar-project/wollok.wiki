@@ -88,6 +88,8 @@ This will create a subfolder `wollok-language` inside your wollok file system.
         + (subfolders with a lot of .wtest files)
 ```
 
+You don't have to do anything else, it'll work. If you want to make changes to sanity tests or .wlk core libraries, you'll have to push in the corresponding repository. Wollok Xtext will link .wlk files to reflect core library changes into Runtime Application and future releases.
+
 ## Run Maven Build
 
 Then run perform a maven build to run all the tests and make sure it all runs fine:
