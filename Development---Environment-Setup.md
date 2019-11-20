@@ -14,6 +14,7 @@ Wollok 2.0 is planned to run on
 
 Some useful links to recreate a new environment
 
+- [P2 FAQ](https://wiki.eclipse.org/Equinox/p2/FAQ)
 - [Babel download page](https://www.eclipse.org/babel/downloads.php) & [Babel repository](https://download.eclipse.org/technology/babel/update-site/R0.17.0/2019-06/features/)
 - [Xtext Continuous Integration](https://www.eclipse.org/Xtext/documentation/350_continuous_integration.html)
 - [What's a Tycho Target Platform](https://wiki.eclipse.org/Tycho/Target_Platform)
