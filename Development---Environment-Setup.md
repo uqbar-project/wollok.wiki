@@ -9,6 +9,8 @@
 Wollok 2.0 is planned to run on
 
 - Eclipse 2019-09
+- Xtext - Xtend 2.19.0
+- Xpect 0.2.0 release 201907
 
 Some useful links to recreate a new environment
 
