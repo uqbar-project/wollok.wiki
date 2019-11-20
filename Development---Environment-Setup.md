@@ -4,6 +4,20 @@
 * Maven >3.2.x (please refer to [installation instructions](https://maven.apache.org/install.html))
 * Java 1.8.x
 
+## New Upcoming Version
+
+Wollok 2.0 is planned to run on
+
+- Eclipse 2019-09
+
+Some useful links to recreate a new environment
+
+- [Babel download page](https://www.eclipse.org/babel/downloads.php) & [Babel repository](https://download.eclipse.org/technology/babel/update-site/R0.17.0/2019-06/features/)
+- [Xtext Continuous Integration](https://www.eclipse.org/Xtext/documentation/350_continuous_integration.html)
+- [What's a Tycho Target Platform](https://wiki.eclipse.org/Tycho/Target_Platform)
+- [Updating Tycho repositories for Target Platform](https://www.eclipse.org/Xtext/documentation/350_continuous_integration.html)
+- [Xpect new hidden repository](https://ci.eclipse.org/xpect/job/Xpect/job/master/19/artifact/org.eclipse.xpect.releng/p2-repository/target/repository/)
+
 ## For Current Wollok Versions
 
 ### IDE
