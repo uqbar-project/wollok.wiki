@@ -21,6 +21,9 @@ Some useful links to recreate a new environment
 - [Updating Tycho repositories for Target Platform](https://www.eclipse.org/Xtext/documentation/350_continuous_integration.html)
 - [Xpect new hidden repository](https://ci.eclipse.org/xpect/job/Xpect/job/master/19/artifact/org.eclipse.xpect.releng/p2-repository/target/repository/)
 
+Maven: -Dtycho.disableP2Mirrors=false configure back to normal
+
+
 ## For Current Wollok Versions
 
 ### IDE
