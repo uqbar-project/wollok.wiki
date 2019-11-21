@@ -25,7 +25,7 @@ Some useful links to recreate a new environment
 ### Maven installation
 
 - Maven: -Dtycho.disableP2Mirrors=false configure back to normal? Not yet confirmed
-- [Eclipse Bundles Migration Support](https://help.eclipse.org/2019-09/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fporting%2F4.12%2Ffaq.html)
+- [Eclipse Bundles Migration Support](https://help.eclipse.org/2019-09/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fporting%2F4.12%2Ffaq.html) ([and previous one](https://help.eclipse.org/2019-09/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fporting%2F4.12%2Ffaq.html))
 
 ## For Current Wollok Versions
 
