@@ -12,9 +12,9 @@ Wollok 2.0 is planned to run on
 - [Xtext - Xtend 2.19.0](http://download.eclipse.org/modeling/tmf/xtext/updates/composite/releases/)
 - [Xpect 0.2.0 release 201907](https://ci.eclipse.org/xpect/job/Xpect/job/master/19/artifact/org.eclipse.xpect.releng/p2-repository/target/repository/)
 
-- [Eclipse Bundles Migration Support](https://help.eclipse.org/2019-09/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fporting%2F4.12%2Ffaq.html)
-
 Some useful links to recreate a new environment
+
+### Eclipse
 
 - [P2 FAQ](https://wiki.eclipse.org/Equinox/p2/FAQ)
 - [Babel download page](https://www.eclipse.org/babel/downloads.php) & [Babel repository](https://download.eclipse.org/technology/babel/update-site/R0.17.0/2019-06/features/)
@@ -25,8 +25,7 @@ Some useful links to recreate a new environment
 ### Maven installation
 
 - Maven: -Dtycho.disableP2Mirrors=false configure back to normal? Not yet confirmed
-- [The problem with ecf.httpClient](https://help.eclipse.org/2019-09/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fporting%2F4.12%2Ffaq.html)
-
+- [Eclipse Bundles Migration Support](https://help.eclipse.org/2019-09/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fporting%2F4.12%2Ffaq.html)
 
 ## For Current Wollok Versions
 
