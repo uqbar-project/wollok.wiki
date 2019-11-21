@@ -8,9 +8,9 @@
 
 Wollok 2.0 is planned to run on
 
-- Eclipse 2019-09
-- Xtext - Xtend 2.19.0
-- Xpect 0.2.0 release 201907
+- [Eclipse 2019-09](https://www.eclipse.org/downloads/), for Java Developers
+- [Xtext - Xtend 2.19.0](http://download.eclipse.org/modeling/tmf/xtext/updates/composite/releases/)
+- [Xpect 0.2.0 release 201907](https://ci.eclipse.org/xpect/job/Xpect/job/master/19/artifact/org.eclipse.xpect.releng/p2-repository/target/repository/)
 
 Some useful links to recreate a new environment
 
@@ -19,7 +19,6 @@ Some useful links to recreate a new environment
 - [Xtext Continuous Integration](https://www.eclipse.org/Xtext/documentation/350_continuous_integration.html)
 - [What's a Tycho Target Platform](https://wiki.eclipse.org/Tycho/Target_Platform)
 - [Updating Tycho repositories for Target Platform](https://www.eclipse.org/Xtext/documentation/350_continuous_integration.html)
-- [Xpect new hidden repository](https://ci.eclipse.org/xpect/job/Xpect/job/master/19/artifact/org.eclipse.xpect.releng/p2-repository/target/repository/)
 
 Maven: -Dtycho.disableP2Mirrors=false configure back to normal
 
