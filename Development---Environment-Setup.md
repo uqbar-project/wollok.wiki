@@ -20,7 +20,10 @@ Some useful links to recreate a new environment
 - [What's a Tycho Target Platform](https://wiki.eclipse.org/Tycho/Target_Platform)
 - [Updating Tycho repositories for Target Platform](https://www.eclipse.org/Xtext/documentation/350_continuous_integration.html)
 
-Maven: -Dtycho.disableP2Mirrors=false configure back to normal
+### Maven installation
+
+- Maven: -Dtycho.disableP2Mirrors=false configure back to normal? Not yet confirmed
+- [The problem with ecf.httpClient](https://help.eclipse.org/2019-09/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fporting%2F4.12%2Ffaq.html)
 
 
 ## For Current Wollok Versions
