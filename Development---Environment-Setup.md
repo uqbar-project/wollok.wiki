@@ -14,6 +14,11 @@ Wollok 2.0 is planned to run on
 
 Some useful links to recreate a new environment
 
+### Upgrading components
+
+- [Xtext Release Notes](https://www.eclipse.org/Xtext/releasenotes.html)
+- [Eclipse Bundles Migration Support](https://help.eclipse.org/2019-09/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fporting%2F4.12%2Ffaq.html) ([and previous one](https://help.eclipse.org/2019-09/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fporting%2F4.12%2Ffaq.html))
+
 ### Eclipse
 
 - [P2 FAQ](https://wiki.eclipse.org/Equinox/p2/FAQ)
@@ -21,11 +26,7 @@ Some useful links to recreate a new environment
 - [Xtext Continuous Integration](https://www.eclipse.org/Xtext/documentation/350_continuous_integration.html)
 - [What's a Tycho Target Platform](https://wiki.eclipse.org/Tycho/Target_Platform)
 - [Updating Tycho repositories for Target Platform](https://www.eclipse.org/Xtext/documentation/350_continuous_integration.html)
-
-### Maven installation
-
 - Maven: -Dtycho.disableP2Mirrors=false configure back to normal? Not yet confirmed
-- [Eclipse Bundles Migration Support](https://help.eclipse.org/2019-09/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fporting%2F4.12%2Ffaq.html) ([and previous one](https://help.eclipse.org/2019-09/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fporting%2F4.12%2Ffaq.html))
 
 ## For Current Wollok Versions
 
