@@ -11,22 +11,24 @@ Wollok 2.0 is planned to run on
 - [Eclipse 2019-09](https://www.eclipse.org/downloads/), for Java Developers
 - [Xtext - Xtend 2.19.0](http://download.eclipse.org/modeling/tmf/xtext/updates/composite/releases/)
 - [Xpect 0.2.0 release 201907](https://ci.eclipse.org/xpect/job/Xpect/job/master/19/artifact/org.eclipse.xpect.releng/p2-repository/target/repository/)
+- Maven: `-Dtycho.disableP2Mirrors=true` is no longer required. In fact, it should be forced to `false`, otherwise build will fail.
 
-Some useful links to recreate a new environment
+### Problems that we encounter
 
-### Upgrading components
+- [Maven build failed](https://www.eclipse.org/forums/index.php/t/1096837/): since 4.10 Eclipse will not generate 32-bits product, so any class with a dependency to `Eclipse platform bundle` (like wollok.ui which has a dependency with SWT classes) will cause Maven build to fail.
+- [New Eclipse product built locally crashed at startup](https://bugs.eclipse.org/bugs/show_bug.cgi?id=543428): this happened because `equinox.ds` bundle replaced with `felix.scr` new one. Had to modify wollok_product.product file.
 
+### Some useful links to recreate a new environment
+
+- [Xtext Continuous Integration](https://www.eclipse.org/Xtext/documentation/350_continuous_integration.html)
 - [Xtext Release Notes](https://www.eclipse.org/Xtext/releasenotes.html)
 - [Eclipse Bundles Migration Support](https://help.eclipse.org/2019-09/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fporting%2F4.12%2Ffaq.html) ([and previous one](https://help.eclipse.org/2019-09/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fporting%2F4.12%2Ffaq.html))
 
-### Eclipse
+And also take a look at:
 
 - [P2 FAQ](https://wiki.eclipse.org/Equinox/p2/FAQ)
 - [Babel download page](https://www.eclipse.org/babel/downloads.php) & [Babel repository](https://download.eclipse.org/technology/babel/update-site/R0.17.0/2019-06/features/)
-- [Xtext Continuous Integration](https://www.eclipse.org/Xtext/documentation/350_continuous_integration.html)
 - [What's a Tycho Target Platform](https://wiki.eclipse.org/Tycho/Target_Platform)
-- [Updating Tycho repositories for Target Platform](https://www.eclipse.org/Xtext/documentation/350_continuous_integration.html)
-- Maven: -Dtycho.disableP2Mirrors=false configure back to normal? Not yet confirmed
 
 ## For Current Wollok Versions
 
