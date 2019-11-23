@@ -9,7 +9,7 @@
 Wollok 2.0 is planned to run on
 
 - [Eclipse 2019-09](https://www.eclipse.org/downloads/), for Java Developers
-- Help > Install New Software, use these two dependencies (follow the links below)
+- Help > Install New Software, use these two dependencies (follow the links below, be sure to uncheck _"Show only the latest versions of available software"_ to see them)
   - [Xtext - Xtend 2.19.0](http://download.eclipse.org/modeling/tmf/xtext/updates/composite/releases/)
   - [Xpect 0.2.0 release 201907](https://ci.eclipse.org/xpect/job/Xpect/job/master/19/artifact/org.eclipse.xpect.releng/p2-repository/target/repository/)
 - Maven: `-Dtycho.disableP2Mirrors=true` is no longer required. In fact, it should be forced to `false`, otherwise build will fail.
