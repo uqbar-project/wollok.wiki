@@ -17,6 +17,7 @@ Wollok 2.0 is planned to run on
 ### Problems that we encounter
 
 - [Maven build failed](https://www.eclipse.org/forums/index.php/t/1096837/): since 4.10 Eclipse will not generate 32-bits product, so any class with a dependency to `Eclipse platform bundle` (like wollok.ui which has a dependency with SWT classes) will cause Maven build to fail.
+- [Maven build failed in Travis - Linux using GTK headless with SWT](https://developer.ibm.com/answers/questions/163273/orgeclipseswtswterror-no-more-handles-gtk-init-che/), added [Travis config](https://docs.travis-ci.com/user/gui-and-headless-browsers/#using-xvfb-directly) setting the DISPLAY environment variable
 - [New Eclipse product built locally crashed at startup](https://bugs.eclipse.org/bugs/show_bug.cgi?id=543428): this happened because `equinox.ds` bundle replaced with `felix.scr` new one. Had to modify wollok_product.product file.
 
 ### Some useful links to recreate a new environment
