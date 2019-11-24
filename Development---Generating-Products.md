@@ -8,7 +8,7 @@ cd org.uqbar.project.wollok.releng
 mvn clean install
 ```
 
-`MAVEN_OPTS` environment variable should have been set according to [development environment setup]()
+`MAVEN_OPTS` environment variable should have been set according to [Developer Environment Setup](https://github.com/uqbar-project/wollok/wiki/Development---Environment-Setup).
 
 Then generate the product by packaging with our two profiles
 
