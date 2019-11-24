@@ -156,12 +156,15 @@ Don't worry if errors appear, they will be corrected next step.
 -Xms1024m
 -Xmx1768m
 -Declipse.p2.max.threads=10
--Declipse.p2.mirrors=false
 ```
+
+Configuration `-Declipse.p2.mirrors=false` is no longer required.
 
 - Open Eclipse again
 
-## Setting JRE language in Eclipse
+## Eclipse settings
+
+### JRE language
 
 If you are in a spanish OS installation, in Eclipse, you could alternatively set the VM arguments. To this aim, go to `Preferences -> Java -> Installed JRE`, then  select the JRE in which the tests are to be run, "Edit" and in the pop-up window, fill the "Default VM Arguments" field.
  
@@ -169,11 +172,11 @@ If you are in a spanish OS installation, in Eclipse, you could alternatively set
 -Duser.language=en -Duser.country=US -Dnl=
 ```
 
-## Default encoding to UTF-8
+### Default encoding to UTF-8
 
 If you are in a Windows installation, please go to Window > Preferences > Find "encoding" and set all configs to UTF-8.
 
-## Target Platform 
+### Target Platform 
 
 Window > Preferences > Find "target" and set "Target Platform" to definition in org.uqbar.project.wollok.targetplatform
 
@@ -183,7 +186,11 @@ If there are errors in this target platform definition, you should Edit it, and 
 
 ![wollokDevDiscouragedAccess](https://user-images.githubusercontent.com/4549002/59196158-4b6dfa80-8b64-11e9-8dd4-146ab2d0a135.png)
 
-Open `Window > Preferences` menu, search for "Discouraged" and set `Discouraged reference` to `Ignore` (third option from `Deprecated and Restricted API`)
+Open `Window > Preferences` menu, search for "Discouraged" and set `Discouraged reference` to `Ignore` (third option from `Deprecated and Restricted API`, in Eclipse 2019-xx you have a search input)
+
+Also set to ignore `Unexported package` to avoid confusing warnings:
+
+![WollokPluginConfiguration](https://user-images.githubusercontent.com/4549002/69489837-6f48a280-0e5d-11ea-8914-037a78baf322.png)
 
 # Running tests
 
