@@ -60,7 +60,8 @@ And **Travis already knows how to do this automatically when we push a tag**.
 
 So **TO RELEASE YOU JUST NEED TO DO THE FOLLOWING**:
 
-_(Note: Eventually this may be done automatically by maven release plugin. But currently that is not working so here we are like doing the release manually)_
+In a regular maven project this would have been done automatically by the release plugin. But we are not using that, so you need to update the version to the next one in a lot of places (poms but also MANIFEST.MF, feature.xml, etc). So for that we have created a simple small bash script called `changeVersions.sh`.
+
 
 ```bash
 # As we work on dev branch 
@@ -73,7 +74,7 @@ git co master
 git pull
 
 # update versions, in root folder of wollok development branch
-changeVersions.sh 1.2.0    # wait a bit since changing Maven files takes a long time
+./changeVersions.sh 1.2.0    # wait a bit since changing Maven files takes a long time
 git add .
 git ci -m "Releasing v1.2.0"
 git push
@@ -92,9 +93,7 @@ Notes:
 
 ## Prepare next development version
 
-Once you have released you need to prepare the code base to work on the next version.
-In a regular maven project this would have been done automatically by the release plugin. But we are not using that, so you need to update the version to the next one in a lot of places (poms but also MANIFEST.MF, feature.xml, etc).
-So for that we have created a simple small bash script.
+Once you have released you need to prepare the code base to work on the next version. You could run here `changeVersions.sh` script, or wait until next release.
 
 Example
 ```bash
