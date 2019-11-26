@@ -10,14 +10,13 @@ This artifact is therefore the entry point to perform all the tasks like running
 ## Build
 
 Wollok build is headless through [maven](http://maven.apache.org) and tycho plugin.
-The build produces 3 different artifacts:
-* **Update Site:** to be published through HTTP and accessed by eclipse applications to install Wollok in your own eclipse
-* **WDK:** a tar.gz file which only contains the interpreter, the checker and some command line tools but not the IDE.
-* **Products:** the IDE + WDK for all SO and architectures.
+The build produces different artifacts:
 
-Releasing means uploading this artifacts to make them publicly available for download.
-For that we are using an FTP server.
-Update sites are no different from the other artifacts. They are just files and folders that need to be exposed by a webserver.
+* **Update Site:** to be published through HTTP and accessed by eclipse applications to install Wollok in your own eclipse
+* **Products:** the IDE + WDK for all SO and architectures.
+* **wollok-cli:** Command Line Interface for running wollok instructions. See [wollok-cli page](https://github.com/uqbar-project/wollok-cli)
+
+Releasing means uploading this artifacts to make them publicly available for download. For that we are using an FTP server. Update sites are no different from the other artifacts. They are just files and folders that need to be exposed by a webserver.
 
 ## Maven Profiles
 
@@ -26,7 +25,8 @@ The current maven build won't create neither publish this artifacts. To do that 
 * **uploadRepo**: creates the **update sites** and publish them.
 * **uploadProducts**: creates *the standalone products* (all architectures), plus *the WDKs* and publish them.
 
-So a sample build would be 
+So a sample build would be
+
 ```bash
 cd org.uqbar.project.wollok.releng
 mvn clean install -P "uploadRepo,uploadProducts"
@@ -38,7 +38,7 @@ _NOTICE: you are not supposed to perform this command locally in your machine. I
 
 Travis will do different things depending on the branches/tags
 * **dev branch:** will create and publish the update site under the specific URL [http://update.uqbar.org/wollok/dev](http://update.uqbar.org/wollok/dev)
-* **tags with the form vX.Y.Z:** will create a formal "release" by publishing all three artifacts (wdk, update sites and products. The update site URL for this is [http://update.uqbar.org/wollok/stable](http://update.uqbar.org/wollok/stable)
+* **tags with the form vX.Y.Z:** will create a formal "release" by publishing all artifacts (update sites, wollok-cli and products. The update site URL for this is [http://update.uqbar.org/wollok/stable](http://update.uqbar.org/wollok/stable)
 * **any other branch:** will just build (compile, and tests) but won't create neither publish the artifacts
 
 ### Tag convention
@@ -47,6 +47,8 @@ In order to release and publish the artifacts you must create a tag with the fol
 ```
   vX.Y.Z
 ```
+
+since 2019, we adhere to [**semantic versioning**](https://semver.org/), so if you wonder which version should you define, post a question in wollok-dev google group.
 
 For example
 ```
