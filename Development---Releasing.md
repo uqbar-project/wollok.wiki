@@ -72,10 +72,8 @@ _(Note: Eventually this may be done automatically by maven release plugin. But c
 git co master
 git pull
 
-# fix version in poms
-cd org.uqbar.project.wollok.releng
-mvn org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion=1.2.0
-cd ..
+# update versions, in root folder of wollok development branch
+changeVersions.sh 1.2.0    # wait a bit since changing Maven files takes a long time
 git add .
 git ci -m "Releasing v1.2.0"
 git push
@@ -107,15 +105,6 @@ git co dev
 git pull
 git merge master
 git push
-
-# change versions to the future one
-cd org.uqbar.project.wollok.releng
-mvn org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion=1.3.0-SNAPSHOT
-cd ..
-./changeVersions.sh "1.3.0"
-
-git add .
-git ci -m "Preparing next development version 1.3.0"
-git push
 ```
+
 And make sure that Travis builds the changes correctly !
