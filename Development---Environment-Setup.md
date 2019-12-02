@@ -20,7 +20,7 @@ Wollok 2.0 is planned to run on
 - [Maven build failed in Travis - Linux using GTK headless with SWT](https://developer.ibm.com/answers/questions/163273/orgeclipseswtswterror-no-more-handles-gtk-init-che/), added [Travis config](https://docs.travis-ci.com/user/gui-and-headless-browsers/#using-xvfb-directly) setting the DISPLAY environment variable
 - [New Eclipse product built locally crashed at startup](https://bugs.eclipse.org/bugs/show_bug.cgi?id=543428): this happened because `equinox.ds` bundle replaced with `felix.scr` new one. Had to modify wollok_product.product file.
 
-### Some useful links to recreate a new environment
+### Some useful links to recreate a new environment (TODO: Migrate to a new page)
 
 - [Xtext Continuous Integration](https://www.eclipse.org/Xtext/documentation/350_continuous_integration.html)
 - [Xtext Release Notes](https://www.eclipse.org/Xtext/releasenotes.html)
