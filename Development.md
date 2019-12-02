@@ -7,24 +7,6 @@ Wollok is being developed on top of XText stack. So, if you are not familiar wit
 * [Xtext Notes Written by the Chair (english)](http://blog.uqbar-project.org/2015/06/tutorial-language-development-with.html)
 * [Xtext in 5 minutes](https://eclipse.org/Xtext/documentation/101_five_minutes.html)
 
-# Wollok Design
-
-* [Interpreter Design](Development---Design---Interpreter)
-* [Natives Objects Implementation](Development---Design---Natives-Mechanism-Implementation)
-
-# Wollok Architecture
-
-Since 2020 (Wollok 2.0 I), we have new architecture:
-
-![Wollok Development Architecture](https://user-images.githubusercontent.com/4549002/69925567-a3404b00-148f-11ea-964b-518fefb0b4f8.png)
-
-This repo contains the Xtext implementation of Wollok Language, which is stored in a different github repository:
-
-- [Wollok Language](https://github.com/uqbar-project/wollok-language) contains `src` core libraries, such as lang, lib, game, etc. as well as sanity tests and examples, but is implementation-agnostic
-- **Wollok Xtext** has the JDK + Xtext implementation of Wollok Language in `org.uqbar.project.wollok.lib` folder
-
-You must install development environment and run either `wollokInstall.sh` or `wollokInstall.bat` script, which will clone recursively Wollok-Language github repository and link the core library files to `org.uqbar.project.wollok.lib`. Any change you do in `lang.wlk`, `lib.wlk` or any core library file, will be directly linked to `wollok-language` subfolder. You must take into account that you should create two separate PRs for any change involving a language change, and register that change in the CHANGELOG file.
-
 # Contribution workflow
 
 We use standard open source practices with github.
@@ -50,6 +32,39 @@ We are using [Github projects](https://github.com/uqbar-project/wollok/projects/
 1. Once you have created the PR, move the issue to "To Check"
 
 > In both cases it is important to refer to the issue in a single commit, and also in the PR, using `#number_of_github_issue`. For example: *fix-#1013-removing-elements-of-collection-during-iteration*. This will relate the github issue with the corresponding commit and PR, fostering traceability.
+
+# Wollok Design
+
+* [Interpreter Design](Development---Design---Interpreter)
+* [Natives Objects Implementation](Development---Design---Natives-Mechanism-Implementation)
+
+# Wollok Architecture
+
+Since 2020 (Wollok 2.0 I), we have new architecture:
+
+![Wollok Development Architecture](https://user-images.githubusercontent.com/4549002/69925567-a3404b00-148f-11ea-964b-518fefb0b4f8.png)
+
+This repo contains the Xtext implementation of Wollok Language, which is stored in a different github repository:
+
+- [Wollok Language](https://github.com/uqbar-project/wollok-language) contains `src` core libraries, such as lang, lib, game, etc. as well as sanity tests and examples, but is implementation-agnostic
+- **Wollok Xtext** has the JDK + Xtext implementation of Wollok Language in `org.uqbar.project.wollok.lib` folder
+
+You must install development environment and run either `wollokInstall.sh` or `wollokInstall.bat` script, which will clone recursively Wollok-Language github repository and link the core library files to `org.uqbar.project.wollok.lib`. Any change you do in `lang.wlk`, `lib.wlk` or any core library file, will be directly linked to `wollok-language` subfolder. You must take into account that you should create two separate PRs for any change involving a language change, and register that change in the CHANGELOG file.
+
+## Full lifecycle of a change
+
+Lets say you must add a parameter to a native method of a class in `lang.wlk`. Expected tasks should be the followings, assuming we are solving issue 2140:
+
+- Checkout `dev` branch, pull latest remote changes, create a new branch `fix-#2140-adding-parameter-to-foobar`
+- Go to `lang.wlk` file, add parameter in `foobar` class. This could be done either from `wollok-language` or `org.uqbar.project.wollok.lib`, because they are linked together, but we recommend using `wollok-language`
+- Go to `org.uqbar.project.wollok.lib`, `src/wollok/WFoobar.xtend` class and modify native implementation
+- Go to `wollok-language` and change the tests according to the new expected parameter.
+- Run the sanity tests from Wollok Xtext (you can also run it using wollok-cli from wollok-language folder: `WOLLOK_DEV_ROOT=../ wollok test -dontValidate`)
+- Change any Xtext tests associated with `foobar` class
+- Run all the tests, they should end succesfully
+- Open a PR for `wollok-language`
+- Open a second PR for `wollok-xtext`
+- Link both PRs
 
 # Useful sections (How-To's)
 
