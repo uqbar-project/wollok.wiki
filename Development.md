@@ -36,7 +36,7 @@ We are using [Github projects](https://github.com/uqbar-project/wollok/projects/
 1. Create a feature branch for you to work with a descriptive name.
 1. Commit changes and push the new branch to your repo. You may solve feature in [Wollok or with native code](https://github.com/uqbar-project/wollok/wiki/Developing-a-Wollok-Class)
 1. Then you should [add some tests](https://github.com/uqbar-project/wollok/wiki/Development---Testing).
-1. Once you think it is ok and passes all the tests then **create a Pull Request (PR)** to integrate that branch against our repository's **dev branch**. **IMPORTANT**: If you are solving an issue, please, name the branch & PR with a label "#xxxxx", where xxxxx is the number of github issue. For example: *fix-#1013-removing-elements-of-collection-during-iteration*.
+1. Once you think it is ok and passes all the tests then **create a Pull Request (PR)** to integrate that branch against our repository's **dev branch**. 
 1. Ask for a reviewer!
 1. Take another issue and start again!!!
 
@@ -49,7 +49,7 @@ We are using [Github projects](https://github.com/uqbar-project/wollok/projects/
 1. Still use feature branches with PR.
 1. Once you have created the PR, move the issue to "To Check"
 
-In both cases it is important to refer to the issue in the name of the PR or the comment, or something. If you use the #1023 (# and number) all the tools assign the relationship between the issues and the PR.
+> In both cases it is important to refer to the issue in a single commit, and also in the PR, using `#number_of_github_issue`. For example: *fix-#1013-removing-elements-of-collection-during-iteration*. This will relate the github issue with the corresponding commit and PR, fostering traceability.
 
 # Useful sections (How-To's)
 
