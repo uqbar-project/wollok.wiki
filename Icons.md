@@ -1,8 +1,6 @@
-# Create the .icns file for Linux/MacOS product
+# Create the .icns file for MacOS product
 
 In order to create the product icon file (icns) for MacOS you should do the following
-
-### On MacOS
 
 ```bash
 cd  org.uqbar.project.wollok.ui/icons
@@ -11,7 +9,7 @@ iconutil -c icns wollok-logo.iconset
 
 Follow this [tutorial](http://blog.macsales.com/28492-create-your-own-custom-icons-in-10-7-5-or-later)
 
-### On Linux
+# Create the .icns file for Linux product
 
 First install the tool
 ```sudo apt-get install icnsutils```
