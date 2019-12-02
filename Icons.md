@@ -1,4 +1,4 @@
-# Create the .icns file for *nix product
+# Create the .icns file for Linux/MacOS product
 
 In order to create the product icon file (icns) for MacOS you should do the following
 
