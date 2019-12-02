@@ -47,9 +47,9 @@ You should make a copy from `splash_xxxxxxx.png` to `splash.bmp` and `splash.png
 
 To do that, run in console:
 
-```
+```bash
 cd org.uqbar.project.wollok.releng
 mvn clean install -o # -o stands for offline
 ```
 
-and then run the generated local product.
+and then run the generated local product from the root folder, `org.uqbar.project.wollok.updatesite/target/products` and selecting your right Operating System final product.
