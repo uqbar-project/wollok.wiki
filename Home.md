@@ -7,6 +7,14 @@ This wiki contains documentation for developing Wollok programming language. If 
 * [Installing the Development Environment](https://github.com/uqbar-project/wollok/wiki/Development---Environment-Setup), prior to the development process
 * [[Development]]: information for developing the wollok language itself (if you want to contribute to wollok)
 
+# External development tools
+
+As Wollok has evolved a lot since its creation, we have different repositories you may take a look to contribute:
+
+- [Wollok CLI](https://github.com/uqbar-project/wollok-cli)
+- [Wollok public site](https://github.com/uqbar-project/wollok-site)
+
+
 # Versions
 
 * [[1.5 Epicuro|Wollok-v1.5-Epicuro]]
