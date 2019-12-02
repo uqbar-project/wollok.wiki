@@ -4,6 +4,7 @@ This wiki contains documentation for developing Wollok programming language. If 
 
 # Sections
 
+* [Installing the Development Environment](https://github.com/uqbar-project/wollok/wiki/Development---Environment-Setup), prior to the development process
 * [[Development]]: information for developing the wollok language itself (if you want to contribute to wollok)
 
 # Versions
