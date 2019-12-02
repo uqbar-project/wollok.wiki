@@ -28,7 +28,7 @@ You must install development environment and run either `wollokInstall.sh` or `w
 # Contribution workflow
 
 We use standard open source practices with github.
-We are using [Github projects](https://github.com/uqbar-project/wollok/projects/1) to handle the issues. To look for an issue to fix, the best thing is looking at the Backlog category on Waffle. The backlog category includes all the issues we think that could be good for the next release.
+We are using [Github projects](https://github.com/uqbar-project/wollok/projects/1) to handle the issues. To look for an issue to fix, the best thing is looking at the **Ready to develop** category (avoid the column `Rainy day fund / Discuss`).
 
 **If you don't have access to the repository then**
 
@@ -39,6 +39,8 @@ We are using [Github projects](https://github.com/uqbar-project/wollok/projects/
 1. Once you think it is ok and passes all the tests then **create a Pull Request (PR)** to integrate that branch against our repository's **dev branch**. **IMPORTANT**: If you are solving an issue, please, name the branch & PR with a label "#xxxxx", where xxxxx is the number of github issue. For example: *fix-#1013-removing-elements-of-collection-during-iteration*.
 1. Ask for a reviewer!
 1. Take another issue and start again!!!
+
+... or ask for permissions to **fernando.dodino@gmail.com**
 
 **If you have access to our repository then**
 
