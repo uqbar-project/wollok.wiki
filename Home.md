@@ -13,7 +13,8 @@ As Wollok has evolved a lot since its creation, we have different repositories y
 
 - [Wollok CLI](https://github.com/uqbar-project/wollok-cli)
 - [Wollok public site](https://github.com/uqbar-project/wollok-site)
-
+  - If you want to collaborate with Wollok Site, you should go to [this repo](https://github.com/uqbar-project/wollok-site).
+  - There's a [Wiki documentation page](https://github.com/uqbar-project/wollok-site/wiki/Home---How-to-Edit-Wollok-Site).
 
 # Versions
 
