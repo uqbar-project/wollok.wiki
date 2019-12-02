@@ -23,7 +23,7 @@ This repo contains the Xtext implementation of Wollok Language, which is stored 
 - [Wollok Language](https://github.com/uqbar-project/wollok-language) contains `src` core libraries, such as lang, lib, game, etc. as well as sanity tests and examples, but is implementation-agnostic
 - **Wollok Xtext** has the JDK + Xtext implementation of Wollok Language in `org.uqbar.project.wollok.lib` folder
 
-In order to run, you must install development environment and run either `wollokInstall.sh` or `wollokInstall.bat` script, which will clone recursively Wollok-Language github repository and link the core library files to `org.uqbar.project.wollok.lib`. Any change you do in `lang.wlk`, `lib.wlk` or any core library file, will be directly linked to `wollok-language` subfolder. You must take into account that you should create two separate PRs for any change involving a language change, and register that change in the CHANGELOG file.
+You must install development environment and run either `wollokInstall.sh` or `wollokInstall.bat` script, which will clone recursively Wollok-Language github repository and link the core library files to `org.uqbar.project.wollok.lib`. Any change you do in `lang.wlk`, `lib.wlk` or any core library file, will be directly linked to `wollok-language` subfolder. You must take into account that you should create two separate PRs for any change involving a language change, and register that change in the CHANGELOG file.
 
 # Contribution workflow
 
