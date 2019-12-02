@@ -55,20 +55,29 @@ You must install development environment and run either `wollokInstall.sh` or `w
 
 Lets say you must add a parameter to a native method of a class in `lang.wlk`. Expected tasks should be the followings, assuming we are solving issue 2140:
 
-a. Checkout `dev` branch, pull latest remote changes, create a new branch `fix-#2140-adding-parameter-to-foobar`
-b. Go to `lang.wlk` file, add parameter in `foobar` class. This could be done either from `wollok-language` or `org.uqbar.project.wollok.lib`, because they are linked together, but we recommend using `wollok-language`
-c. Go to `org.uqbar.project.wollok.lib`, `src/wollok/WFoobar.xtend` class and modify native implementation
-d. Go to `wollok-language` and change the tests according to the new expected parameter.
-e. Run the sanity tests from Wollok Xtext (you can also run it using wollok-cli from wollok-language folder: `WOLLOK_DEV_ROOT=../ wollok test -dontValidate`)
-f. Change any Xtext tests associated with `foobar` class
-g. Run all the tests, they should end succesfully
-h. Open a PR for `wollok-language`, adding it also to the CHANGELOG file
-i. Open a second PR for `wollok-xtext`
-j. Link both PRs
+- Checkout `dev` branch, pull latest remote changes, create a new branch `fix-#2140-adding-parameter-to-foobar`
+- Go to `lang.wlk` file, add parameter in `foobar` class. This could be done either from `wollok-language` or `org.uqbar.project.wollok.lib`, because they are linked together, but we recommend using `wollok-language`
+- Go to `org.uqbar.project.wollok.lib`, `src/wollok/WFoobar.xtend` class and modify native implementation
+- Go to `wollok-language` and change the tests according to the new expected parameter.
+- Run the sanity tests from Wollok Xtext (you can also run it using wollok-cli from wollok-language folder: `WOLLOK_DEV_ROOT=../ wollok test -dontValidate`)
+- Change any Xtext tests associated with `foobar` class
+- Run all the tests, they should end succesfully
+- Open a PR for `wollok-language`, adding it also to the CHANGELOG file
+- Open a second PR for `wollok-xtext`
+- Link both PRs
 
-If a change does not involve a core library file, you can skip the wollok-language part (sections b, c will be another xtext project, d.
+## Lifecycle of a change (only xtext implementation)
 
-If a change does not involve xtext implementation, then you should create only a wollok-language PR but you should be aware
+If a change does not involve a core library file, or it involves a change for the autocomplete, formatter, validator, testing or any other component, then you should'n be aware of wollok-language functionality, resulting in less tasks:
+
+- Checkout `dev` branch, pull latest remote changes, create a new branch `fix-#2140-validate-wko`
+- Modify xtext classes
+- Run all the tests, they should end succesfully
+- Open a PR for `wollok-xtext`
+
+## Lifecycle of a wollok language change
+
+If a change does not involve xtext implementation, then you should create only a wollok-language PR but you should be aware of running sanity tests from Xtext or wollok-cli.
 
 # Useful sections (How-To's)
 
