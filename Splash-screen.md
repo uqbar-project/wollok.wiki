@@ -49,7 +49,7 @@ To do that, run in console:
 
 ```
 cd org.uqbar.project.wollok.releng
-mvn clean install
+mvn clean install -o # -o stands for offline
 ```
 
 and then run the generated local product.
