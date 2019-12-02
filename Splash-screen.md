@@ -52,4 +52,4 @@ cd org.uqbar.project.wollok.releng
 mvn clean install -o # -o stands for offline
 ```
 
-and then run the generated local product from the root folder, `org.uqbar.project.wollok.updatesite/target/products` and selecting your right Operating System final product.
+Then go to the root folder, `org.uqbar.project.wollok.updatesite/target/products`, select the folder for your current Operating System and run `wollok` executable product.
