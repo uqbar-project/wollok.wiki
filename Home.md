@@ -15,8 +15,8 @@ This wiki contains documentation for developing Wollok programming language. If 
 * [[1.1 Aristoteles|Wollok-v1.1---Aristoteles]]
 
 
-# The (possible) future of Wollok
+# Current work
 
-We write down long-term ideas and development lines as "epic" issues.
+- [Backlog](https://github.com/uqbar-project/wollok/projects/1)
+- [2020 Roadmap](https://docs.google.com/document/d/1M8suCfdetT12YIb62VzORnpesRW2DKrm8hS01dqIPlc/edit)
 
-[See here](https://github.com/uqbar-project/wollok/issues?q=is%3Aopen+is%3Aissue+label%3Aepic)
