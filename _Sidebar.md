@@ -1,8 +1,6 @@
 * [[Home]]
 
-* [[WDK - Wollok Development Kit]]
-
-* [Developer Environment Setup](https://github.com/uqbar-project/wollok/wiki/Development---Environment-Setup)
+* [Installing Developer Environment](https://github.com/uqbar-project/wollok/wiki/Development---Environment-Setup)
 
 * [Development](Development)
 
