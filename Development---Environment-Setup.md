@@ -1,10 +1,10 @@
 # Preparing the development environment #
 
+If you want to refer to Wollok based on Eclipse Neon, please refer to [this historical page](https://github.com/uqbar-project/wollok/wiki/Development-Environment---Eclipse-Neon-4.6.3)
+
 ## General requirements
 * Maven >3.2.x (please refer to [installation instructions](https://maven.apache.org/install.html))
 * Java 1.8.x
-
-## New Upcoming Version
 
 Wollok 2.0 is planned to run on
 
@@ -20,35 +20,9 @@ Wollok 2.0 is planned to run on
 - [Maven build failed in Travis - Linux using GTK headless with SWT](https://developer.ibm.com/answers/questions/163273/orgeclipseswtswterror-no-more-handles-gtk-init-che/), added [Travis config](https://docs.travis-ci.com/user/gui-and-headless-browsers/#using-xvfb-directly) setting the DISPLAY environment variable
 - [New Eclipse product built locally crashed at startup](https://bugs.eclipse.org/bugs/show_bug.cgi?id=543428): this happened because `equinox.ds` bundle replaced with `felix.scr` new one. Had to modify wollok_product.product file.
 
-### Some useful links to recreate a new environment (TODO: Migrate to a new page)
-
-- [Xtext Continuous Integration](https://www.eclipse.org/Xtext/documentation/350_continuous_integration.html)
-- [Xtext Release Notes](https://www.eclipse.org/Xtext/releasenotes.html)
-- [Eclipse Bundles Migration Support](https://help.eclipse.org/2019-09/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fporting%2F4.12%2Ffaq.html) ([and previous one](https://help.eclipse.org/2019-09/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fporting%2F4.12%2Ffaq.html))
-
-And also take a look at:
-
-- [P2 FAQ](https://wiki.eclipse.org/Equinox/p2/FAQ)
-- [Babel download page](https://www.eclipse.org/babel/downloads.php) & [Babel repository](https://download.eclipse.org/technology/babel/update-site/R0.17.0/2019-06/features/)
-- [What's a Tycho Target Platform](https://wiki.eclipse.org/Tycho/Target_Platform)
-
-## For Current Wollok Versions
-
-### IDE
-
-#### Wollok 1.9 (current stable build)
-
-* Download Eclipse Neon for Java Developers should be fine. Do not install "Eclipse DSL Tools" , because it comes with 2.10 XText Version which we are not willing to use.
-
-* Install XText Complete SDK 2.11 and XTend IDE 2.11 from update site. 
-  To do so, go to "Help" -> "Install New Software" and add this URL:  http://download.eclipse.org/modeling/tmf/xtext/updates/composite/releases/, be sure to uncheck _"Show only the latest versions of available software"_ to see them).
-
-* Install xpect from update site (same as for xsemantics). Xpect 0.2.0 Version & JDT Unit Extension 0.1.0.
-http://www.xpect-tests.org/updatesite/nightly/
-
 You'll need to install some eclipse maven connectors (check below in "importing into the IDE")
 
-# Working with the code #
+## Download the source code
 
 This should work independently of your IDE (eclipse)
 
@@ -56,12 +30,14 @@ This should work independently of your IDE (eclipse)
 Following [this instructions](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
 
 * Clone the repository
+
 ```bash 
 # using ssh
 git clone git@github.com:uqbar-project/wollok.git
 # or https
 git clone https://github.com/uqbar-project/wollok.git
 ```
+
 * Switch to "dev" branch, which is our main development branch. We don't directly modify the "master" branch
 
 ```bash
@@ -74,10 +50,12 @@ Be sure that
 * you have to configure MAVEN_OPTS with this setting 
 
 ```bash
-MAVEN_OPTS="-Xmx2048m -Duser.language=en -Duser.country=US -Dnl=  -Dfile.encoding=UTF-8 -Darguments='-Dtycho.disableP2Mirrors=true' -Dtycho.disableP2Mirrors=true"
+MAVEN_OPTS="-Xmx2048m -Duser.language=en -Duser.country=US -Dnl=  -Dfile.encoding=UTF-8"
 ```
 
-You can check this configuration
+> Previously, it was required to add a `-Darguments='-Dtycho.disableP2Mirrors=true' -Dtycho.disableP2Mirrors=true`, in order to tell maven not to use mirrors: using *archived* p2 repositories, [a NullPointerException was thrown during build](http://fourest.thomas.free.fr/dotclear-1.2.8/index.php?2016/11/09/22-p2-mirrors-error). This error was fixed, so please **avoid this configuration if setted because this will cause Wollok build to fail**.
+
+## Check configuration
 
 ```bash
 fernando@dodain-pc ~ $ mvn -v
@@ -88,12 +66,11 @@ Java home: /usr/lib/jvm/jdk1.8.0_45/jre
 Default locale: en_US, platform encoding: UTF-8
 ```
 
-* Default locale is `en`, otherwise your build **will fail** if you are in a Spanish OS installation. That is because some XPECT tests need a locale validation message.
-* We are telling maven not to use mirrors, because when using *archived* p2 repositories, [a NullPointerException is thrown during build](http://fourest.thomas.free.fr/dotclear-1.2.8/index.php?2016/11/09/22-p2-mirrors-error). 
+* Default locale should be `en`, otherwise your build **will fail** if you are in a Spanish OS installation. That is because some XPECT tests need a locale validation message.
 
 ## Pointing to wollok-language repo
 
-Since 1.9.1 version, to add a reference to the [wollok-language](https://github.com/uqbar-project/wollok-language), link `.wlk` files and access to sanity tests, you must do this:
+Since 1.9.2 version, to add a reference to the [wollok-language](https://github.com/uqbar-project/wollok-language), link `.wlk` files and access to sanity tests, you must do this:
 
 ```bash
 ./wollokInstall.sh   # Linux
@@ -116,7 +93,7 @@ This will create a subfolder `wollok-language` inside your wollok file system.
         + (subfolders with a lot of .wtest files)
 ```
 
-You don't have to do anything else, it'll work. If you want to make changes to sanity tests or .wlk core libraries, you'll have to push in the corresponding repository. Wollok Xtext will link .wlk files to reflect core library changes into Runtime Application and future releases.
+You don't have to do anything else, it'll work. If you want to make changes to sanity tests or .wlk core libraries, you'll have to push in the corresponding repository. Wollok Xtext will link .wlk files to reflect core library changes into Runtime Application and future releases. For further instructions, please refer to [development page](https://github.com/uqbar-project/wollok/wiki/Development).
 
 ## Run Maven Build
 
@@ -129,20 +106,17 @@ mvn clean install
 
 **You need to have an internet connection for the build, since maven tycho plugins required this :(**
 
-
-# Importing the code into the IDE #
+## Importing the code into the IDE
 
 After you have built it with maven you can import all the projects into eclipse by using the **"Import existing Maven project"** option and selecting all the projects in the repository.
 
-There will be a couple (3?) of pom files with errors similar to "Plugin Execution not covered...". That's because you need to install some extensions (connectors) to eclipse's maven plugin. Hit CTRL+1 or right-click and select "Discover m2e connectors". Then select it and install it. You need to do this for: 
+There will be a couple (3) of pom files with errors similar to "Plugin Execution not covered...". That's because you need to install some extensions (connectors) to eclipse's maven plugin. Hit CTRL+1 or right-click and select "Discover m2e connectors". Then select it and install it. You need to do this for: 
 * **Tycho**, 
 * **buildhelper**, etc. 
 
-Don't worry if errors appear, they will be corrected next step.
+## Settings
 
-# Settings
-
-## Configuring Eclipse ini file
+### Configuring Eclipse ini file
 
 - Close Eclipse
 - Add following line to eclipse.ini of your Eclipse installation:
@@ -158,7 +132,7 @@ Don't worry if errors appear, they will be corrected next step.
 -Declipse.p2.max.threads=10
 ```
 
-Configuration `-Declipse.p2.mirrors=false` is no longer required.
+Configuration `-Declipse.p2.mirrors=false` is no longer required and **it's not recommended**.
 
 - Open Eclipse again
 
@@ -180,7 +154,7 @@ If you are in a Windows installation, please go to Window > Preferences > Find "
 
 Window > Preferences > Find "target" and set "Target Platform" to definition in org.uqbar.project.wollok.targetplatform
 
-If there are errors in this target platform definition, you should Edit it, and then Reload it (you must have Internet connection).
+It will take a long time and will change from 0% to 95% suddenly. Don't worry, it is the expected behavior.
 
 ## Warning configuration
 
@@ -192,16 +166,17 @@ Also set to ignore `Unexported package` to avoid confusing warnings:
 
 ![WollokPluginConfiguration](https://user-images.githubusercontent.com/4549002/69489837-6f48a280-0e5d-11ea-8914-037a78baf322.png)
 
-# Running tests
+## Running tests
 
 Run all JUNIt tests from eclipse by right-clicking the "org.uqbar.project.wollok.test" project.
 
-If your machine is in a different locale/language than english, then some tests will fail, since they expect english messages.
-To fix that configure the Run Configuration for the test adding the following JVM arguments
+If your machine is in a different locale/language than english, then some tests will fail, since they expect english messages. To fix that configure the Run Configuration for the test adding the following JVM arguments
 
 ```bash
 -Duser.language=en -Duser.country=US -Dnl=
 ```
+
+Right now, if you run all the tests, all Xpect tests will fail. You have to manually run all Xpect tests in a second step, and they will pass succesfully. We'll try to fix it but it's a hard work to do (you won't encounter this problem in Travis or AppVeyor build).
 
 # Running an embedded Wollok environment
 
