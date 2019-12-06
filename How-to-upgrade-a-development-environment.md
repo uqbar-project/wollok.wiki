@@ -19,7 +19,7 @@ As a rule of thumb, we always prefer Eclipse for Java Developers because Eclipse
 
 ## Xpect
 
-For Xpect, you can refer to the [Jenkins nightly build](https://ci.eclipse.org/xpect/job/Xpect/job/master/lastSuccessfulBuild/artifact/org.eclipse.xpect.releng/p2-repository/target/repository/), [this is the main page](https://ci.eclipse.org/xpect/job/Xpect/job/master/)
+- you can refer to the [Jenkins nightly build](https://ci.eclipse.org/xpect/job/Xpect/job/master/lastSuccessfulBuild/artifact/org.eclipse.xpect.releng/p2-repository/target/repository/), [this is the main page](https://ci.eclipse.org/xpect/job/Xpect/job/master/)
 
 ## Generating a new product
 
