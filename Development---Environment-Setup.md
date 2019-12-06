@@ -9,18 +9,15 @@ If you want to refer to Wollok based on Eclipse Neon, please refer to [this hist
 Wollok 2.0 is planned to run on
 
 - [Eclipse 2019-09](https://www.eclipse.org/downloads/), for Java Developers
-- Help > Install New Software, use these two dependencies (follow the links below, be sure to uncheck _"Show only the latest versions of available software"_ to see them)
+- Help > Install New Software, use these two dependencies (follow the links below rightclicking and copying the URL, be sure to uncheck _"Show only the latest versions of available software"_ to see them)
   - [Xtext - Xtend 2.19.0](http://download.eclipse.org/modeling/tmf/xtext/updates/composite/releases/)
   - [Xpect 0.2.0 release 201907](https://ci.eclipse.org/xpect/job/Xpect/job/master/19/artifact/org.eclipse.xpect.releng/p2-repository/target/repository/)
-- Maven: `-Dtycho.disableP2Mirrors=true` is no longer required. In fact, it should be forced to `false`, otherwise build will fail.
 
 ### Problems that we encounter
 
 - [Maven build failed for project with SWT dependencies](https://www.eclipse.org/forums/index.php/t/1096837/): since 4.10 Eclipse will not generate 32-bits product, so any class with a dependency to `Eclipse platform bundle` (like wollok.ui which has a dependency with SWT classes) will cause Maven build to fail. Solution was to remove 32-bits products.
 - [Maven build failed in Travis - Linux using GTK headless with SWT](https://developer.ibm.com/answers/questions/163273/orgeclipseswtswterror-no-more-handles-gtk-init-che/), added [Travis config](https://docs.travis-ci.com/user/gui-and-headless-browsers/#using-xvfb-directly) setting the DISPLAY environment variable
 - [New Eclipse product built locally crashed at startup](https://bugs.eclipse.org/bugs/show_bug.cgi?id=543428): this happened because `equinox.ds` bundle replaced with `felix.scr` new one. Had to modify wollok_product.product file.
-
-You'll need to install some eclipse maven connectors (check below in "importing into the IDE")
 
 ## Download the source code
 
@@ -158,13 +155,14 @@ It will take a long time and will change from 0% to 95% suddenly. Don't worry, i
 
 ## Warning configuration
 
+* Open `Window > Preferences` menu, search for "Discouraged" and set `Discouraged reference` to `Ignore` (third option from `Deprecated and Restricted API`, in Eclipse 2019-xx you have a search input)
+
 ![wollokDevDiscouragedAccess](https://user-images.githubusercontent.com/4549002/59196158-4b6dfa80-8b64-11e9-8dd4-146ab2d0a135.png)
 
-Open `Window > Preferences` menu, search for "Discouraged" and set `Discouraged reference` to `Ignore` (third option from `Deprecated and Restricted API`, in Eclipse 2019-xx you have a search input)
-
-Also set to ignore `Unexported package` to avoid confusing warnings:
+* Also set to ignore `Unexported package` to avoid confusing warnings:
 
 ![WollokPluginConfiguration](https://user-images.githubusercontent.com/4549002/69489837-6f48a280-0e5d-11ea-8914-037a78baf322.png)
+
 
 ## Running tests
 
