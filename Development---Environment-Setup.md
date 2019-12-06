@@ -174,7 +174,11 @@ If your machine is in a different locale/language than english, then some tests 
 -Duser.language=en -Duser.country=US -Dnl=
 ```
 
+### Oh no, my tests are failing! (take it easy)
+
 Right now, if you run all the tests, all Xpect tests will fail. You have to manually run all Xpect tests in a second step, and they will pass succesfully. We'll try to fix it but it's a hard work to do (you won't encounter this problem in Travis or AppVeyor build).
+
+![wollokTest2Times](https://user-images.githubusercontent.com/4549002/70363346-c63f7600-1866-11ea-8504-dcc0f4bccca6.gif)
 
 # Running an embedded Wollok environment
 
