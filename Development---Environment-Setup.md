@@ -4,7 +4,7 @@ If you want to refer to Wollok based on Eclipse Neon, please refer to [this hist
 
 ## General requirements
 * Maven >3.2.x (please refer to [installation instructions](https://maven.apache.org/install.html))
-* Java 1.8.x
+* Java 1.8.x (maybe we can upgrade the version in a near future)
 
 Wollok 2.0 is planned to run on
 
