@@ -35,4 +35,4 @@ And also take a look at:
 
 - [P2 FAQ](https://wiki.eclipse.org/Equinox/p2/FAQ)
 - [Babel download page](https://www.eclipse.org/babel/downloads.php) & [Babel repository](https://download.eclipse.org/technology/babel/update-site/R0.17.0/2019-06/features/). Babel has the translation for spanish products.
-
+- [This video explaining integration among Maven, Tycho, p2 and target platforms](https://www.youtube.com/watch?v=9ycwjX6z_3g)
