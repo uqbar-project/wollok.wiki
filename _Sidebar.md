@@ -2,6 +2,8 @@
 
 * [Installing Development Environment](https://github.com/uqbar-project/wollok/wiki/Development---Environment-Setup)
 
+* [Upgrade a Development Environment](https://github.com/uqbar-project/wollok/wiki/How-to-upgrade-a-development-environment)
+
 * [Development](Development)
 
 * [Testing Wollok](https://github.com/uqbar-project/wollok/wiki/Development---Testing)
