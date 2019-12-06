@@ -1,6 +1,6 @@
 * [[Home]]
 
-* [Installing Developer Environment](https://github.com/uqbar-project/wollok/wiki/Development---Environment-Setup)
+* [Installing Development Environment](https://github.com/uqbar-project/wollok/wiki/Development---Environment-Setup)
 
 * [Development](Development)
 
