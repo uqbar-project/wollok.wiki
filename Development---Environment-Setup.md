@@ -183,3 +183,5 @@ Right now, if you run all the tests, all Xpect tests will fail. You have to manu
 # Running an embedded Wollok environment
 
 If you want to test Wollok environment from a User point of view, go to org.uqbar.project.wollok.ui, open plugin.xml file and in Overview Tab (first of all) > Launch an Eclipse application (or Launch an Eclipse application in Debug mode). This opens a new environment in User mode.
+
+![runningWollokEnv](https://user-images.githubusercontent.com/4549002/70363476-4c5bbc80-1867-11ea-8744-178a266cd5fe.gif)
