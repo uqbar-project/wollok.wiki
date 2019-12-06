@@ -4,7 +4,12 @@ In order to prepare a new development environment you should find
 - the latest version of Xtext
 - any new version of Xpect
 
-This is the easy part, at least the two ones.
+This is the easy part, at least the two ones, because you can refer to
+
+- [Eclipse Download page](https://www.eclipse.org/downloads/)
+- [Xtext release update site](https://www.eclipse.org/Xtext/download.html)
+
+For Xpect, you can refer to the [Jenkins nightly build](https://ci.eclipse.org/xpect/job/Xpect/job/master/lastSuccessfulBuild/artifact/org.eclipse.xpect.releng/p2-repository/target/repository/), [this is the main page](https://ci.eclipse.org/xpect/job/Xpect/job/master/)
 
 ## Useful tips for upgrading a development environment
 
