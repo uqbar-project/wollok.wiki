@@ -4,39 +4,9 @@
 * Maven >3.2.x (please refer to [installation instructions](https://maven.apache.org/install.html))
 * Java 1.8.x
 
-## New Upcoming Version
+## IDE
 
-Wollok 2.0 is planned to run on
-
-- [Eclipse 2019-09](https://www.eclipse.org/downloads/), for Java Developers
-- Help > Install New Software, use these two dependencies (follow the links below, be sure to uncheck _"Show only the latest versions of available software"_ to see them)
-  - [Xtext - Xtend 2.19.0](http://download.eclipse.org/modeling/tmf/xtext/updates/composite/releases/)
-  - [Xpect 0.2.0 release 201907](https://ci.eclipse.org/xpect/job/Xpect/job/master/19/artifact/org.eclipse.xpect.releng/p2-repository/target/repository/)
-- Maven: `-Dtycho.disableP2Mirrors=true` is no longer required. In fact, it should be forced to `false`, otherwise build will fail.
-
-### Problems that we encounter
-
-- [Maven build failed for project with SWT dependencies](https://www.eclipse.org/forums/index.php/t/1096837/): since 4.10 Eclipse will not generate 32-bits product, so any class with a dependency to `Eclipse platform bundle` (like wollok.ui which has a dependency with SWT classes) will cause Maven build to fail. Solution was to remove 32-bits products.
-- [Maven build failed in Travis - Linux using GTK headless with SWT](https://developer.ibm.com/answers/questions/163273/orgeclipseswtswterror-no-more-handles-gtk-init-che/), added [Travis config](https://docs.travis-ci.com/user/gui-and-headless-browsers/#using-xvfb-directly) setting the DISPLAY environment variable
-- [New Eclipse product built locally crashed at startup](https://bugs.eclipse.org/bugs/show_bug.cgi?id=543428): this happened because `equinox.ds` bundle replaced with `felix.scr` new one. Had to modify wollok_product.product file.
-
-### Some useful links to recreate a new environment (TODO: Migrate to a new page)
-
-- [Xtext Continuous Integration](https://www.eclipse.org/Xtext/documentation/350_continuous_integration.html)
-- [Xtext Release Notes](https://www.eclipse.org/Xtext/releasenotes.html)
-- [Eclipse Bundles Migration Support](https://help.eclipse.org/2019-09/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fporting%2F4.12%2Ffaq.html) ([and previous one](https://help.eclipse.org/2019-09/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fporting%2F4.12%2Ffaq.html))
-
-And also take a look at:
-
-- [P2 FAQ](https://wiki.eclipse.org/Equinox/p2/FAQ)
-- [Babel download page](https://www.eclipse.org/babel/downloads.php) & [Babel repository](https://download.eclipse.org/technology/babel/update-site/R0.17.0/2019-06/features/)
-- [What's a Tycho Target Platform](https://wiki.eclipse.org/Tycho/Target_Platform)
-
-## For Current Wollok Versions
-
-### IDE
-
-#### Wollok 1.9 (current stable build)
+### Wollok 1.9 (stable build until dec 2019)
 
 * Download Eclipse Neon for Java Developers should be fine. Do not install "Eclipse DSL Tools" , because it comes with 2.10 XText Version which we are not willing to use.
 
@@ -91,7 +61,7 @@ Default locale: en_US, platform encoding: UTF-8
 * Default locale is `en`, otherwise your build **will fail** if you are in a Spanish OS installation. That is because some XPECT tests need a locale validation message.
 * We are telling maven not to use mirrors, because when using *archived* p2 repositories, [a NullPointerException is thrown during build](http://fourest.thomas.free.fr/dotclear-1.2.8/index.php?2016/11/09/22-p2-mirrors-error). 
 
-## Pointing to wollok-language repo
+## Pointing to wollok-language repo (Wollok 1.9.1>)
 
 Since 1.9.1 version, to add a reference to the [wollok-language](https://github.com/uqbar-project/wollok-language), link `.wlk` files and access to sanity tests, you must do this:
 
@@ -187,10 +157,6 @@ If there are errors in this target platform definition, you should Edit it, and 
 ![wollokDevDiscouragedAccess](https://user-images.githubusercontent.com/4549002/59196158-4b6dfa80-8b64-11e9-8dd4-146ab2d0a135.png)
 
 Open `Window > Preferences` menu, search for "Discouraged" and set `Discouraged reference` to `Ignore` (third option from `Deprecated and Restricted API`, in Eclipse 2019-xx you have a search input)
-
-Also set to ignore `Unexported package` to avoid confusing warnings:
-
-![WollokPluginConfiguration](https://user-images.githubusercontent.com/4549002/69489837-6f48a280-0e5d-11ea-8914-037a78baf322.png)
 
 # Running tests
 
