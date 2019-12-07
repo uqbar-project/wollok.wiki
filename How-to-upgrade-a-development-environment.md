@@ -33,14 +33,19 @@ So, if you want to succesfully build a product, you must look for the latest bun
 
 You can point to [this commit](https://github.com/uqbar-project/wollok/commit/a39851aa595d49def9c25ae3286fa958d96e5e07) as the first step to collect the files you should review whenever you want to upgrade.
 
+### Target platform file
+
+In `org.uqbar.project.wollok.targetplatform/org.uqbar.project.wollok.targetplatform.target` file you locate `p2` repositories and bundle jars, specially Xtext, [EMF (Eclipse Modeling Framework)](https://www.eclipse.org/Xtext/documentation/308_emf_integration.html), MWE/MWE2 (Modeling Workflow Engine), Xpand & Eclipse components (like SWT, GEF), and also JUnit, Xtend, EGit, Xpect... You must take care of locations & versions, based on [this recommendations](https://www.eclipse.org/Xtext/documentation/350_continuous_integration.html#maven-tycho-hints).
+
+Since p2 repositories may vary from one version to another, you must take a look at [Eclipse Bundles Migration Support](https://help.eclipse.org/2019-09/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fporting%2F4.12%2Ffaq.html) ([and previous one](https://help.eclipse.org/2019-09/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fporting%2F4.12%2Ffaq.html)).
+
+### Maven files
 - `org.uqbar.project.wollok.releng/pom.xml`: upgrade Xtext & Tycho versions for main **release engineering** (releng) project
-- `org.uqbar.project.wollok.targetplatform/org.uqbar.project.wollok.targetplatform.target`: in the **target platform** file you locate `p2` repositories and bundle jars, specially Xtext, [EMF (Eclipse Modeling Framework)](https://www.eclipse.org/Xtext/documentation/308_emf_integration.html), MWE/MWE2 (Modeling Workflow Engine), Xpand & Eclipse components (like SWT, GEF), and also JUnit, Xtend, EGit, Xpect... You must take care of locations & versions, based on [this recommendations](https://www.eclipse.org/Xtext/documentation/350_continuous_integration.html#maven-tycho-hints)
 
 ## Additional information
 
 These are _must-see_ pages if you plan to release new products:
 
-- [Eclipse Bundles Migration Support](https://help.eclipse.org/2019-09/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fporting%2F4.12%2Ffaq.html) ([and previous one](https://help.eclipse.org/2019-09/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fporting%2F4.12%2Ffaq.html))
 - [Xtext Continuous Integration](https://www.eclipse.org/Xtext/documentation/350_continuous_integration.html)
 - [Xtext Release Notes](https://www.eclipse.org/Xtext/releasenotes.html)
 
