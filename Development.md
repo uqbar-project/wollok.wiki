@@ -51,7 +51,7 @@ This repo contains the Xtext implementation of Wollok Language, which is stored 
 
 You must install development environment and run either `wollokInstall.sh` or `wollokInstall.bat` script, which will clone recursively Wollok-Language github repository and link the core library files to `org.uqbar.project.wollok.lib`. Any change you do in `lang.wlk`, `lib.wlk` or any core library file, will be directly linked to `wollok-language` subfolder. You must take into account that you should create two separate PRs for any change involving a language change, and register that change in the CHANGELOG file.
 
-## Full lifecycle of a change
+# Lifecycle of a change (both Wollok Xtext & language implementations)
 
 Lets say you must add a parameter to a native method of a class in `lang.wlk`. Expected tasks should be the followings, assuming we are solving issue 2140:
 
