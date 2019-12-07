@@ -33,7 +33,8 @@ So, if you want to succesfully build a product, you must look for the latest bun
 
 You can point to [this commit](https://github.com/uqbar-project/wollok/commit/a39851aa595d49def9c25ae3286fa958d96e5e07) as the first step to collect the files you should review whenever you want to upgrade.
 
-- **TODO**: List of files... MANIFEST.MF, pom.xml, wollok.product, target.platform
+- `org.uqbar.project.wollok.releng/pom.xml`: upgrade Xtext & Tycho versions for main **release engineering** (releng) project
+- `org.uqbar.project.wollok.targetplatform/org.uqbar.project.wollok.targetplatform.target`: in the **target platform** file you locate `p2` repositories and bundle jars, specially Xtext, [EMF (Eclipse Modeling Framework)](https://www.eclipse.org/Xtext/documentation/308_emf_integration.html), MWE/MWE2 (Modeling Workflow Engine), Xpand & Eclipse components (like SWT, GEF), and also JUnit, Xtend, EGit, Xpect... You must take care of locations & versions, based on [this recommendations](https://www.eclipse.org/Xtext/documentation/350_continuous_integration.html#maven-tycho-hints)
 
 ## Additional information
 
