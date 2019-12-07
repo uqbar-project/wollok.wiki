@@ -36,11 +36,11 @@ You can point to [this commit](https://github.com/uqbar-project/wollok/commit/a3
 ### Target platform file
 
 - `org.uqbar.project.wollok.targetplatform/`
-  - org.uqbar.project.wollok.targetplatform.target` 
+  - `org.uqbar.project.wollok.targetplatform.target`
 
 In this **target platform** file you locate `p2` repositories and bundle jars, specially Xtext, [EMF (Eclipse Modeling Framework)](https://www.eclipse.org/Xtext/documentation/308_emf_integration.html), MWE/MWE2 (Modeling Workflow Engine), Xpand & Eclipse components (like SWT, GEF), and also JUnit, Xtend, EGit, Xpect... You must take care of locations & versions, based on [this recommendations](https://www.eclipse.org/Xtext/documentation/350_continuous_integration.html#maven-tycho-hints).
 
-You must take a look at [Eclipse Bundles Migration Support](https://help.eclipse.org/2019-09/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fporting%2F4.12%2Ffaq.html) ([here's an example of a previous one](https://help.eclipse.org/2019-09/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fporting%2F4.12%2Ffaq.html)). There it explains every change made in 
+To accomplish that you should take a look at [Eclipse Bundles Migration Support](https://help.eclipse.org/2019-09/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fporting%2F4.12%2Ffaq.html) ([here's an example of a previous one](https://help.eclipse.org/2019-09/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fporting%2F4.12%2Ffaq.html)). You'll find there FAQs, incompatibilities,a and advises for migrations from latest version to the new one. If you are upgrading from 4.8 to 4.12, you should take a look at 4.9, 4.10, 4.11 & 4.12 release notes.
 
 ### Maven files
 
