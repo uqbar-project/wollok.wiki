@@ -25,6 +25,10 @@ As a rule of thumb, we always prefer Eclipse for Java Developers because Eclipse
 
 Eclipse uses p2 repositories which contain **bundles** of jars, and Wollok uses [Tycho](https://wiki.eclipse.org/Tycho/Target_Platform) as a plugin for using those p2 repositories in a **target platform** and generate the final product (so you don't have to sync Maven and p2 repositories).
 
+So, if you want to succesfully build a product, you must look for the latest bundles and the right p2 repositories (common failure is that you are looking for a newer version of a component in an old repository, or you try to use two versions of the same component)
+
+- **TODO:** add an image
+
 These are _must-see_ pages if you plan to release new products:
 
 - [Eclipse Bundles Migration Support](https://help.eclipse.org/2019-09/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fporting%2F4.12%2Ffaq.html) ([and previous one](https://help.eclipse.org/2019-09/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fporting%2F4.12%2Ffaq.html))
