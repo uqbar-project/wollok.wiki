@@ -29,6 +29,14 @@ So, if you want to succesfully build a product, you must look for the latest bun
 
 - **TODO:** add an image
 
+## Which files you should take into account
+
+You can point to [this commit](https://github.com/uqbar-project/wollok/commit/a39851aa595d49def9c25ae3286fa958d96e5e07) as the first step to collect the files you should review whenever you want to upgrade.
+
+- **TODO**: List of files... MANIFEST.MF, pom.xml, wollok.product, target.platform
+
+## Additional information
+
 These are _must-see_ pages if you plan to release new products:
 
 - [Eclipse Bundles Migration Support](https://help.eclipse.org/2019-09/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fporting%2F4.12%2Ffaq.html) ([and previous one](https://help.eclipse.org/2019-09/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fporting%2F4.12%2Ffaq.html))
