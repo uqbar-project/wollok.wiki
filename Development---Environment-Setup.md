@@ -74,23 +74,7 @@ Since 1.9.2 version, to add a reference to the [wollok-language](https://github.
 wollokInstall.bat    # Windows
 ```
 
-This will create a subfolder `wollok-language` inside your wollok file system.
-
-```bash
-+ wollok
-  + org.uqbar.project.wollok
-  + org.uqbar.project.wollok.lib
-    + link to lang.wlk
-    + link to game.wlk
-    + ... etc ...
-  + wollok-language
-    + src
-    + test
-      + sanity
-        + (subfolders with a lot of .wtest files)
-```
-
-You don't have to do anything else, it'll work. If you want to make changes to sanity tests or .wlk core libraries, you'll have to push in the corresponding repository. Wollok Xtext will link .wlk files to reflect core library changes into Runtime Application and future releases. For further instructions, please refer to [development page](https://github.com/uqbar-project/wollok/wiki/Development).
+This will create a subfolder `wollok-language` inside your wollok file system. If you want to learn more, please refer to the [development page](https://github.com/uqbar-project/wollok/wiki/Development)
 
 ## Run Maven Build
 
