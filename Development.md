@@ -42,7 +42,7 @@ We are using [Github projects](https://github.com/uqbar-project/wollok/projects/
 
 Since 2020 (Wollok 2.0 I), we have new architecture:
 
-![Wollok Development Architecture](https://user-images.githubusercontent.com/4549002/69925567-a3404b00-148f-11ea-964b-518fefb0b4f8.png)
+![Wollok Development Architecture](https://user-images.githubusercontent.com/4549002/70379283-972e1080-1909-11ea-85b7-fceae26d37cf.png)
 
 This repo contains the Xtext implementation of Wollok Language, which is stored in a different github repository:
 
