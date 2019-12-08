@@ -27,7 +27,7 @@ Eclipse uses p2 repositories which contain **bundles** of jars, and Wollok uses 
 
 So, if you want to succesfully build a product, you must look for the latest bundles and the right p2 repositories (common failure is that you are looking for a newer version of a component in an old repository, or you try to use two versions of the same component)
 
-- **TODO:** add an image
+![Maven, Tycho   P2 Architecture for Wollok](https://user-images.githubusercontent.com/4549002/70382168-e0945500-1935-11ea-89fd-0d4eff5466ef.png)
 
 ## Which files you should take into account
 
