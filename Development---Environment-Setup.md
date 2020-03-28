@@ -8,7 +8,7 @@ If you want to refer to Wollok based on Eclipse Neon, please refer to [this hist
 
 Wollok 2.0 is planned to run on
 
-- [Eclipse 2019-12](https://www.eclipse.org/downloads/packages/release/2019-12/r), for Java Developers
+- [Eclipse 2020-03](https://www.eclipse.org/downloads/packages/release/2020-03/r/eclipse-ide-java-developers), for Java Developers
 - Help > Install New Software, use these two dependencies (follow the links below rightclicking and copying the link address, be sure to uncheck _"Show only the latest versions of available software"_ to see them)
   - [Xtext - Xtend 2.20.0](http://download.eclipse.org/modeling/tmf/xtext/updates/composite/releases/)
   - [Xpect 0.2.0 release 201907](https://ci.eclipse.org/xpect/job/Xpect/job/master/19/artifact/org.eclipse.xpect.releng/p2-repository/target/repository/)
