@@ -29,16 +29,39 @@ ssh-keygen -t rsa -b 4096 -C wollokcli@gmail.com
 ```
 
 - `.gitignore` ignores `wolloksite_rsa`, `wolloksite_rsa.pub`, `wollokcli_rsa` and `wollokcli_rsa.pub` files
-- upload public keys as Deploy Key on each repository (`Settings > Deploy Keys`)
-  - https://github.com/uqbar-project/wollok-cli/settings/keys, Add Deploy Key, **Title:** Github Actions Deploy Key, copy the public key, don't forget to click on `Allow write access`
-  - https://github.com/uqbar-project/wollok-site/settings/keys, same procedure
+- upload public keys as Deploy Key on each repository
+  - [Settings > Deploy Keys for Wollok CLI](https://github.com/uqbar-project/wollok-cli/settings/keys), Add Deploy Key, **Title:** Github Action Public Key for wollok-site bot, copy the public key, don't forget to click on `Allow write access`, Save
+  - [Settings > Deploy Keys for Wollok site](https://github.com/uqbar-project/wollok-site/settings/keys), same procedure
 
-- la clave privada se encriptó con una password mediante `travis encrypt-file`, eso generó los dos archivos `.enc` que se guardaron en github
-- la password con la que se encriptó se guardó mediante `travis encrypt` que agregó una configuración `env:global:secure` que en el build de travis se asigna a una variable de entorno `travis_key_password` con la que se desencriptan los archivos que contienen la clave privada
-- en el archivo `ssh_config` están las dos configuraciones: wollok_cli y wollok_site, que permiten que clonemos los repos utilizando esos usuarios creados específicamente haciendo
+- private key should be encrypted and pushed to Wollok github repository
+
+```bash
+openssl enc -aes-128-ctr -K $KEY -iv $IV -d -in wollokcli_rsa -out wollokcli_key.enc
+
+openssl enc -aes-128-ctr -K $KEY -iv $IV -d -in wolloksite_rsa -out wolloksite_key.enc
+```
+
+Choose your `$KEY` with an 32-hexadecimal long number (0123456789abcdef0123456789abcdef)
+Same for `$IV`, it should have 32 positions.
+
+- Add both `$KEY` and `$IV` as repository secrets. Go to [this page](https://github.com/uqbar-project/wollok/settings/secrets/actions), and click on `New repository secret` on the right corner (up). On name, we use `WOLLOK_CLI_KEY`, `WOLLOK_CLI_IV`, `WOLLOK_SITE_KEY` and `WOLLOK_SITE_IV`, copy the corresponding values defined previously)
+
+- We decrypt `enc` files using credentials stored as repository secrets on `build.yml`
+
+## Maven Settings file
+
+We encrypt `settings.xml` using
+
+```bash
+openssl enc -aes-256-cbc -pbkdf2 -in settings.xml -out settings.xml.enc -pass pass:$PASSWORD
+```
+
+Then it is decrypted on `build.yml` according to the `SETTINGS_GPG_TOKEN` as repository secret.
+
+## Github config
+
+`ssh_config` adds a wollok_site and a wollok_cli config, in order to clone / push as different users:
 
 ```bash
 git clone git@wollok_site:uqbar-project/wollok-site.git
 ```
-
-- eso permite hacer push a ambos repositorios una vez generados los nuevos jars y los wollokdoc de la biblioteca de Wollok
