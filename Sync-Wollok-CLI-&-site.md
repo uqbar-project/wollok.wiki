@@ -56,7 +56,7 @@ We encrypt `settings.xml` using
 openssl enc -aes-256-cbc -pbkdf2 -in settings.xml -out settings.xml.enc -pass pass:$PASSWORD
 ```
 
-Then it is decrypted on `build.yml` according to the `SETTINGS_GPG_TOKEN` as repository secret.
+Then it is decrypted on `build.yml` according to the `SETTINGS_GPG_TOKEN` as repository secret (you must store `$PASSWORD` chosen in that secret before).
 
 ## Github config
 
