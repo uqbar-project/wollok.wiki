@@ -15,6 +15,7 @@ The build produces different artifacts:
 * **Update Site:** to be published through HTTP and accessed by eclipse applications to install Wollok in your own eclipse
 * **Products:** the IDE + WDK for all SO and architectures.
 * **wollok-cli:** Command Line Interface for running wollok instructions. See [wollok-cli page](https://github.com/uqbar-project/wollok-cli)
+* **wollok-site:** [Wollok main site](www.wollok.org/)
 
 Releasing means uploading this artifacts to make them publicly available for download. For that we are using an FTP server. Update sites are no different from the other artifacts. They are just files and folders that need to be exposed by a webserver.
 
@@ -109,3 +110,16 @@ git push
 ```
 
 And make sure that Travis builds the changes correctly !
+
+## Wollok CLI
+
+- A new [branch](https://github.com/uqbar-project/wollok-cli/branches) will be created by wollokcli-bot, generate a new PR and check if everything goes smooth
+- Accept the PR
+
+## Wollok Site
+
+- A new [branch](https://github.com/uqbar-project/wollok-site/branches) will be created by wolloksite-bot, generate a new PR and check if everything goes smooth
+- You have to change Download / Instalación page, updating to the current release
+- You should also take care of the News / Novedades page
+- Add new content and accept the PR
+
