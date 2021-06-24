@@ -13,7 +13,10 @@ The base splash screen can be found at org.uqbar.project.wollok.ui project, file
 
 ## Choosing main image from philosopher
 
-You can google images for the selected philosopher, and download it locally. For example, we've chosen Hypatia. If you get a transparent background in png, it is perfect. Otherwise, you can manipulate any picture using [this technique](https://www.youtube.com/watch?v=jv4-z5L_dlk) (if you don't like indian english, simply follow the steps [from this URL](https://sirarsalih.com/2018/04/23/how-to-make-background-transparent-in-gimp/))
+You can google images for the selected philosopher, and download it locally. For example, we've chosen Hypatia. If you get a transparent background in png, it is perfect. Otherwise, you can manipulate any picture using
+
+- [Remove background site](https://www.remove.bg/upload)
+- [this technique](https://www.youtube.com/watch?v=jv4-z5L_dlk) (if you don't like indian english, simply follow the steps [from this URL](https://sirarsalih.com/2018/04/23/how-to-make-background-transparent-in-gimp/))
 
 ## Changing background
 
