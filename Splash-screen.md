@@ -20,7 +20,7 @@ You can google images for the selected philosopher, and download it locally. For
 
 ## Changing background
 
-Current background used is fondo.jpg file, inside `splash` folder of `org.uqbar.project.wollok.ui` project. But, all graphic designers work is kept in `splash/background` folder of the same project. You can take a look if you want to make changes, or you can provide a new gradient if you dare!
+Current background used is `nuevoFondo.jpg` file, inside `splash` folder of `org.uqbar.project.wollok.ui` project. But, all graphic designers work is kept in `splash/background` folder of the same project. You can take a look if you want to make changes, or you can provide a new gradient if you dare!
 
 ## Things you have to change
 
@@ -37,7 +37,7 @@ Current background used is fondo.jpg file, inside `splash` folder of `org.uqbar.
 When you save the splash, in order to avoid addressing [this issue](https://bugs.eclipse.org/bugs/show_bug.cgi?id=439172) and [also this](https://wiki.eclipse.org/Platform-releng/Updating_Branding), you have to
 
 - export it to bmp and png, naming it `splash_xxxxxx.bmp` and `splash_xxxxxx.bmp`, where `xxxxxx` is the version. In this case, it could be `splash_hypatia.png"
-- bpm settings: use 24 bits (R8 G8 B8) and uncheck "Do not write color space information" (Default Gimp configuration is to have this option checked)
+- bmp settings: use 24 bits (R8 G8 B8) and uncheck "Do not write color space information" (Default Gimp configuration is to have this option checked)
 
 ![image](https://user-images.githubusercontent.com/4549002/54160568-ac374b00-442e-11e9-9541-552a5e7edbc9.png)
 
