@@ -3,8 +3,10 @@
 If you want to refer to Wollok based on Eclipse Neon, please refer to [this historical page](https://github.com/uqbar-project/wollok/wiki/Development-Environment---Eclipse-Neon-4.6.3)
 
 ## General requirements
-* Maven >3.2.x (please refer to [installation instructions](https://maven.apache.org/install.html))
+* Maven **3.3.9** (please refer to [installation instructions](https://maven.apache.org/install.html))
 * Java 1.8.x (maybe we can upgrade the version in a near future)
+
+> Please, don't use latest releases of Maven. They really suck, and makes you get stuck in the middle of the first build. There's also a problem while trying to compile using xtend-maven-build: 3.3.9 is the preferred Maven version.
 
 Wollok 2.0 is planned to run on
 
