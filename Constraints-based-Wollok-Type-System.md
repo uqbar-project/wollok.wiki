@@ -1,4 +1,4 @@
-Welcome to the Constraints-based Wollok Type System. 
+Welcome to the Constraints-based Wollok Type System. [Paper aquí](http://esug.org/data/ESUG2014/IWST/Papers/iwst2014_An%20extensible%20constraint-based%20type%20inference%20algorithm%20for%20object-oriented%20dynamic%20languages%20supporting%20blocks%20and%20generic%20types.pdf)
 
 # What is a Type System?
 
